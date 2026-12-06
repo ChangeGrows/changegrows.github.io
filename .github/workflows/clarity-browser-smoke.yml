@@ -1,0 +1,28 @@
+name: Clarity live browser smoke tests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - name: Verify live Clarity guest workflows and account UI
+        run: python scripts/clarity-browser-smoke.py
+      - name: Save Clarity browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clarity-live-browser-checks
+          path: clarity-browser-report/
+          retention-days: 7
