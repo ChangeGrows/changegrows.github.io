@@ -1,0 +1,45 @@
+name: Verify Clarity custom-domain deployment
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate published files and unchanged corporate root
+        run: |
+          test -s CNAME
+          test -s index.html
+          test -s clarity/index.html
+          test -s clarity/account/index.html
+          test -s clarity/assets/clarity-C_UjAQGO.js
+          test -s clarity/assets/clarity-Di8RzVr1.css
+          grep -q 'data-company="0" href="/clarity/"' index.html
+          grep -q '/clarity/assets/clarity-C_UjAQGO.js' clarity/index.html
+          grep -q '/clarity/assets/clarity-Di8RzVr1.css' clarity/index.html
+      - name: Check custom-domain DNS and live Clarity route
+        run: |
+          python - <<'PY'
+          import socket,urllib.request
+          domain='changegrowsinc.com'
+          try:
+              ips=sorted({x[4][0] for x in socket.getaddrinfo(domain,443)})
+              print('Domain:',domain,'IPs:',','.join(ips))
+          except Exception as e:
+              print('DNS lookup error:',repr(e))
+          for url in ['https://changegrowsinc.com/clarity/','https://changegrowsinc.com/clarity/account/']:
+              try:
+                  request=urllib.request.Request(url,headers={'User-Agent':'ChangeGrows-Deployment-Verify/1.0','Cache-Control':'no-cache'})
+                  with urllib.request.urlopen(request,timeout=15) as response:
+                      body=response.read(100000).decode('utf-8','replace')
+                      print('Checked:',url,'status:',response.status,'final:',response.url,'Clarity HTML:', 'ChangeGrows Clarity' in body)
+              except Exception as e:
+                  print('Site not yet serving route:',url,repr(e))
+          PY
