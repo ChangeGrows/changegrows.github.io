@@ -30,7 +30,7 @@ with sync_playwright() as playwright:
     page.screenshot(path=str(ARTIFACTS / "02-saved-dataset.png"))
 
     page.get_by_role("button", name="Workspace & Projects", exact=True).click()
-    page.get_by_role("heading", name="Workspace & Projects", exact=True).wait_for(timeout=10000)
+    page.get_by_role("heading", name="Workspace & Projects", exact=True, level=1).wait_for(timeout=10000)
     page.get_by_placeholder("Give this project a name").fill("CI project")
     page.get_by_role("button", name="Save as project").click()
     page.get_by_text("CI project").first.wait_for(timeout=10000)
