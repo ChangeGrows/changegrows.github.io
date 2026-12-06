@@ -19,11 +19,11 @@ jobs:
           test -s index.html
           test -s clarity/index.html
           test -s clarity/account/index.html
-          test -s clarity/assets/clarity-C_UjAQGO.js
-          test -s clarity/assets/clarity-Di8RzVr1.css
+          find clarity/assets -name '*.js' -size +1c | grep -q .
+          find clarity/assets -name '*.css' -size +1c | grep -q .
           grep -q 'data-company="0" href="/clarity/"' index.html
-          grep -q '/clarity/assets/clarity-C_UjAQGO.js' clarity/index.html
-          grep -q '/clarity/assets/clarity-Di8RzVr1.css' clarity/index.html
+          grep -Eq '/clarity/assets/[^" ]+\\.js' clarity/index.html
+          grep -Eq '/clarity/assets/[^" ]+\\.css' clarity/index.html
       - name: Check custom-domain DNS and live Clarity route
         run: |
           python - <<'PY'
