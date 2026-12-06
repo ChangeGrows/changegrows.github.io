@@ -2,22 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,follow">
-  <meta http-equiv="refresh" content="0;url=https://changegrows-boho.sh24dywbws.workers.dev/boho/">
-  <title>Opening Boho AI | ChangeGrows</title>
-  <script>
-    // GitHub Pages currently serves ChangeGrowsInc.com; forward this one
-    // company entry point to the fully independent Boho application.
-    // Preserve the query/fragment for auth recovery and deep links.
-    location.replace("https://changegrows-boho.sh24dywbws.workers.dev/boho/" + location.search + location.hash);
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315e40">
+  <meta name="description" content="Meet Boho AI, your thoughtful AI companion from ChangeGrows. Try a conversation before signing up.">
+  <meta name="robots" content="index,follow">
+  <title>Boho AI | ChangeGrows</title>
+  <link rel="icon" type="image/svg+xml" href="https://changegrows-boho.sh24dywbws.workers.dev/boho/boho-favicon.svg">
+  <style>
+    html,body,#root{width:100%;min-height:100%;margin:0}
+    body{background:#fffefa;color:#315e40;font:16px/1.5 system-ui,-apple-system,sans-serif}
+    .launch-loading{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+    .launch-loading p{font-size:13px;color:#697b6a}
+  </style>
 </head>
-<body>
-  <main style="max-width:36rem;margin:15vh auto;padding:1.5rem;font:16px/1.6 system-ui,sans-serif">
-    <h1>Opening Boho AI</h1>
-    <p>Boho has her own independent application.</p>
-    <p><a href="https://changegrows-boho.sh24dywbws.workers.dev/boho/">Continue to Boho AI</a></p>
-  </main>
+<body data-boho-gateway="github-pages">
+  <div id="root"><main class="launch-loading" role="status"><div><strong>Boho AI</strong><p>Opening Boho…</p></div></main></div>
+  <script type="module">
+    // The corporate domain is hosted by GitHub Pages. The application modules
+    // and chat/private APIs live on a separate secured ChangeGrows Worker.
+    // There is no redirect: the customer stays on changegrowsinc.com/boho.
+    const trusted='https://changegrows-boho.sh24dywbws.workers.dev';
+    try{
+      const response=await fetch(trusted+'/boho/boho-launch.json',{cache:'no-store',mode:'cors',redirect:'error'});
+      if(!response.ok)throw Error('Unavailable');
+      const manifest=await response.json();
+      if(manifest.version!==1||!manifest.entry?.startsWith(trusted+'/boho/assets/')||!Array.isArray(manifest.styles)||manifest.styles.length===0||manifest.styles.some(url=>typeof url!=='string'||!url.startsWith(trusted+'/boho/assets/')))throw Error('Invalid Boho application manifest');
+      for(const url of manifest.styles){
+        const link=document.createElement('link');
+        link.rel='stylesheet';link.href=url;link.crossOrigin='anonymous';
+        document.head.append(link);
+      }
+      await import(manifest.entry);
+    }catch{
+      document.getElementById('root').innerHTML='<main class="launch-loading"><div><strong>Boho is having trouble opening.</strong><p><a href="'+trusted+'/boho/">Open Boho directly</a></p></div></main>';
+    }
+  </script>
 </body>
 </html>
