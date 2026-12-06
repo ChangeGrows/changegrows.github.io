@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - run: pip install playwright==1.56.0
-      - name: Verify homepage navigation and official address
+      - name: Verify homepage navigation to boho.chat
         run: |
           python - <<'PY'
           from playwright.sync_api import sync_playwright
@@ -20,12 +20,12 @@ jobs:
               page=browser.new_page()
               page.on("pageerror",lambda e: print("PAGE ERROR:",e))
               page.goto("https://changegrowsinc.com/",wait_until="domcontentloaded")
-              link=page.locator('a[href="/boho/"]').first
+              link=page.locator('a[href="https://boho.chat/"]').first
               link.click()
               page.wait_for_timeout(8000)
               print("FINAL URL:",page.url)
               print("BODY:",page.locator("body").inner_text()[:1200])
-              assert page.url.rstrip("/")=="https://changegrowsinc.com/boho"
+              assert page.url.rstrip("/")=="https://boho.chat"
               assert "having trouble opening" not in page.locator("body").inner_text()
               assert "Opening Boho…" not in page.locator("body").inner_text()
               assert page.get_by_text("New chat",exact=True).first.is_visible()
