@@ -1,0 +1,39 @@
+name: Audit ChangeGrows /boho domain routing
+on:
+  push:
+    paths:
+      - '.github/workflows/boho-routing-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check actual public DNS and homepage/Boho server
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "=== Public authoritative nameservers ==="
+          dig +short NS changegrowsinc.com | sort
+          echo "=== Public apex A and AAAA records ==="
+          dig +short A changegrowsinc.com
+          dig +short AAAA changegrowsinc.com
+          echo "=== Main site response ==="
+          curl -sS --max-time 20 -D /tmp/boho-home-headers -o /tmp/boho-home.html https://changegrowsinc.com/
+          grep -iE '^(server:|cf-ray:|content-type:|location:)' /tmp/boho-home-headers || true
+          echo "=== Boho official path response ==="
+          code=$(curl -sS --max-time 20 -D /tmp/boho-entry-headers -o /tmp/boho-entry.html -w '%{http_code}' https://changegrowsinc.com/boho/)
+          echo "HTTP code: $code"
+          grep -iE '^(server:|cf-ray:|content-type:|location:)' /tmp/boho-entry-headers || true
+          if grep -q 'Opening Boho AI' /tmp/boho-entry.html; then
+            echo "::notice::GitHub Pages serves a redirect gateway, not the same-origin Boho application."
+          elif grep -q 'id="root"' /tmp/boho-entry.html; then
+            echo "::notice::Same-origin Boho application shell reached."
+          else
+            echo "::warning::Boho route serves neither the verified gateway nor the app."
+          fi
+          if grep -iq '^server: GitHub.com' /tmp/boho-entry-headers; then
+            echo "::notice::GitHub Pages is answering directly; Cloudflare Worker routes cannot intercept this hostname until traffic is proxied through an active Cloudflare zone."
+          fi
