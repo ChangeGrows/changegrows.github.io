@@ -1,0 +1,56 @@
+name: Verify Clarity live deployment
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'clarity/**'
+      - 'CNAME'
+      - '.github/workflows/verify-clarity-live.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compiled Clarity files
+        shell: bash
+        run: |
+          test -s clarity/index.html
+          test -s clarity/account/index.html
+          test -s clarity/assets/*.js
+          test -s clarity/assets/*.css
+          grep -q '/clarity/assets/' clarity/index.html
+          grep -q 'changegrowsinc.com' CNAME
+      - name: Check deployed custom domain serves the real app
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, sys, time
+          checks = [
+            ("https://changegrowsinc.com/", "CHANGEGROWS"),
+            ("https://changegrowsinc.com/clarity/", "ChangeGrows Clarity"),
+            ("https://changegrowsinc.com/clarity/account/", "ChangeGrows Clarity")
+          ]
+          all_good=True
+          for url, expected in checks:
+            try:
+              req=urllib.request.Request(url,headers={"User-Agent":"ChangeGrows-Clarity-ReleaseCheck/1.0"})
+              with urllib.request.urlopen(req,timeout=18) as resp:
+                body=resp.read(300000).decode("utf-8","replace")
+                ok=resp.status==200 and expected.lower() in body.lower()
+                print(f"{url}: status={resp.status}; actual-Clarity-page={ok}")
+                if not ok: all_good=False
+            except Exception as exc:
+              print(f"{url}: NOT AVAILABLE ({type(exc).__name__}: {exc})")
+              all_good=False
+          if not all_good:
+            print("DEPLOYMENT NOT VERIFIED: check DNS, GitHub Pages settings and routing.")
+            sys.exit(1)
+          print("Clarity custom-domain release verified.")
+          PY
