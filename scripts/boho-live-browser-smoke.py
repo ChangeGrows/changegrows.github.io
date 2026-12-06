@@ -30,6 +30,17 @@ with sync_playwright() as playwright:
     assert page.locator('input[type="email"]').count() == 0, "Sign in must be optional"
     print("PASS: Account sign-in is optional and dismissible")
 
+    # Exercise a real anonymous inference request through the independent
+    # Worker. This consumes one of the runner's three daily guest messages.
+    page.get_by_role("button", name="Explain a difficult concept").click()
+    page.locator('[data-boho-message-role="user"]').get_by_text("Explain a difficult concept", exact=True).wait_for(timeout=90000)
+    reply = page.locator('[data-boho-message-role="assistant"]').last
+    reply.wait_for(timeout=90000)
+    assert reply.inner_text().strip(), "Guest reply must contain generated content"
+    assert page.url.startswith(URL), "The AI response must not navigate away from ChangeGrows"
+    page.screenshot(path=str(REPORT / "02-guest-reply.png"), full_page=True)
+    print("PASS: Real anonymous AI response delivered without registration")
+
     if errors:
         raise AssertionError("Client runtime errors: " + " | ".join(errors))
     browser.close()
