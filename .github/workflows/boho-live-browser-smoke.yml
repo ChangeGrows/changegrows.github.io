@@ -1,0 +1,30 @@
+name: Boho official-domain guest browser smoke
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'boho/index.html'
+      - 'scripts/boho-live-browser-smoke.py'
+      - '.github/workflows/boho-live-browser-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - name: Test official ChangeGrows /boho page in Chrome
+        run: python scripts/boho-live-browser-smoke.py
+      - name: Save guest experience screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boho-official-domain-browser-check
+          path: boho-browser-report/
+          retention-days: 7
