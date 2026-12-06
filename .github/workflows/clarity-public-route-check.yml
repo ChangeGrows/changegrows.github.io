@@ -23,6 +23,7 @@ jobs:
           find clarity/assets -name '*.css' -size +1c | grep -q .
           grep -q 'data-company="0" href="/clarity/"' index.html
           grep -q '/clarity/assets/' clarity/index.html
+          grep -q '/clarity/assets/' clarity/index.html
       - name: Check custom-domain DNS and live Clarity route
         run: |
           python - <<'PY'
