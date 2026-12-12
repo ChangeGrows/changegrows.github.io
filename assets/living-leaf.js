@@ -2,6 +2,10 @@
 (() => {
   'use strict';
   const host = document.querySelector('[data-living-leaf]');
+  const epochKey='changegrows.corporate.leaf.start.v1';
+  let origin=Date.now();
+  try { const saved=Number(sessionStorage.getItem(epochKey)); if(saved>0 && saved<=origin) origin=saved; else sessionStorage.setItem(epochKey,String(origin)); } catch(e) {} 
+  document.documentElement.style.setProperty('--cg-spectrum-delay',(-((Date.now()-origin)%24000)/1000)+'s');
   if (!host) return;
   const canvas = host.querySelector('canvas');
   if (!canvas) return;
@@ -14,7 +18,7 @@
   const painters = sheets.map(c => { c.width=W; c.height=H; return c.getContext('2d'); });
   const mask = document.createElement('canvas'); mask.width=W; mask.height=H;
   const maskCtx = mask.getContext('2d', { willReadFrequently:true });
-  let points = [], ready=false, running=false, raf=0, clock=0, last=0;
+  let points = [], ready=false, running=false, raf=0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const seed = (a,b=0) => { const x=Math.sin(a*127.1+b*78.7)*43758.5453123; return x-Math.floor(x); };
   const grad = (ctx,stops) => { const g=ctx.createLinearGradient(0,10,W,H-10); stops.forEach((v,i)=>g.addColorStop(i/(stops.length-1),v));ctx.fillStyle=g;ctx.fillRect(0,0,W,H); };
@@ -115,8 +119,8 @@
   canvas.width=W;canvas.height=H;
   function render(now){
     if(!running)return;
-    const elapsed=(now-clock)%(PERIOD*scenes.length),index=Math.floor(elapsed/PERIOD),p=(elapsed%PERIOD)/PERIOD;
-    const name=scenes[index],t=now/1000, q=Math.sin(Math.PI*p), spread=q*q;
+    const elapsed=(Date.now()-origin)%(PERIOD*scenes.length),index=Math.floor(elapsed/PERIOD),p=(elapsed%PERIOD)/PERIOD;
+    const name=scenes[index],t=(Date.now()-origin)/1000, q=Math.sin(Math.PI*p), spread=q*q;
     screen.clearRect(0,0,W,H);
     // Independent physical fragments, never clipped to the logo.
     const sx=.72,sy=.72,ox=W*.14,oy=H*.14;
@@ -145,7 +149,7 @@
     raf=requestAnimationFrame(render);
   }
   function stop(){running=false;cancelAnimationFrame(raf);}
-  function start(){stop();if(!ready)return;clock=performance.now();if(reduced.matches){screen.clearRect(0,0,W,H);paint(painters[0],'glass',0);screen.drawImage(sheets[0],0,0);return;}if(document.hidden)return;running=true;raf=requestAnimationFrame(render);}
+  function start(){stop();if(!ready)return;if(reduced.matches){screen.clearRect(0,0,W,H);paint(painters[0],'glass',0);screen.drawImage(sheets[0],0,0);return;}if(document.hidden)return;running=true;raf=requestAnimationFrame(render);}
   reduced.addEventListener?.('change',start);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
 })();
