@@ -40,7 +40,33 @@ function sculpturalScene(film){
  frame=requestAnimationFrame(draw);return canvas;
 }
 
+function motionArtwork(film){
+ const c=document.createElement('canvas');c.width=1030;c.height=600;c.className='cg-gallery-artwork';c.setAttribute('aria-hidden','true');
+ const g=c.getContext('2d'),mode=film.motion,colors=film.colors;let start=performance.now();
+ function draw(now){
+ if(!c.isConnected){if(now-start<500)requestAnimationFrame(draw);return}
+ if(document.hidden||!onscreen||reduce.matches){requestAnimationFrame(draw);return}
+ const t=(now-start)/1000,w=1030,h=600;g.fillStyle=colors[0];g.fillRect(0,0,w,h);
+ for(let i=0;i<84;i++){
+ const a=i*2.39996+t*.35,r=30+Math.sqrt(i)*49,x=515+Math.cos(a)*r,y=300+Math.sin(a)*r*.65;
+ g.save();g.translate(x,y);g.rotate(a+t*.4);g.fillStyle=colors[1+i%(colors.length-1)];g.strokeStyle=g.fillStyle;g.lineWidth=3+i%7;
+ switch(mode%9){
+ case 0:g.beginPath();g.arc(0,0,8+i%23,0,Math.PI*2);g.fill();break;
+ case 1:g.fillRect(-20,-20,40+12*Math.sin(t*3+i),40);break;
+ case 2:g.beginPath();g.ellipse(0,0,60,12+8*Math.sin(t*2+i),0,0,Math.PI*2);g.stroke();break;
+ case 3:g.beginPath();g.moveTo(-40,25);g.lineTo(0,-45);g.lineTo(40,25);g.closePath();g.fill();break;
+ case 4:g.beginPath();g.moveTo(-70,0);g.bezierCurveTo(-20,-65,20,65,70,0);g.stroke();break;
+ case 5:g.fillRect(-3,-65,6,130);g.beginPath();g.arc(0,-65,8,0,7);g.fill();break;
+ case 6:g.beginPath();for(let j=0;j<6;j++){let b=j*Math.PI/3;g.lineTo(Math.cos(b)*35,Math.sin(b)*35)}g.closePath();g.stroke();break;
+ case 7:g.font='bold 42px sans-serif';g.fillText('✳',-20,15);break;
+ case 8:g.beginPath();g.arc(0,0,35,0,Math.PI*(1.1+.5*Math.sin(t*2+i)));g.stroke();break;
+ }g.restore();
+ }requestAnimationFrame(draw);
+ }requestAnimationFrame(draw);return c;
+}
+
 function makeMedia(film) {
+ if(Number.isInteger(film.motion))return motionArtwork(film);
  if(film.id==='01-liquid-chrome')return sculpturalScene(film);
  const node=document.createElement(film.rendered?'video':'img');
  node.className='cg-gallery-artwork';node.setAttribute('aria-hidden','true');
@@ -82,7 +108,7 @@ function resume(){if(disposed||!visible||!onscreen||reduce.matches||!films.lengt
 function pause(){clear();for(const layer of layers)for(const v of layer.querySelectorAll('video'))v.pause()}
 fetch('/assets/leaf-gallery/manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('gallery manifest '+r.status);return r.json()}).then(manifest=>{
  films=(manifest.films||[]).filter(f=>f.poster&&f.seconds>0);
- if(films.length!==12)throw Error('expected twelve curated gallery films');
+ if(!films.length)throw Error('empty gallery');
  const first=films[0];
  prepare(first,layers[0],()=>{
   if(disposed)return;
