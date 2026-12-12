@@ -1,0 +1,116 @@
+{
+  "version": "gallery-1",
+  "leaf": "/assets/changegrows-leaf.svg",
+  "loop": true,
+  "transitionMs": 900,
+  "films": [
+    {
+      "id": "01-liquid-chrome",
+      "title": "Liquid chrome — tides of silver",
+      "kind": "material",
+      "seconds": 5.5,
+      "poster": "/assets/leaf-gallery/01-liquid-chrome.svg",
+      "webm": "/assets/leaf-gallery/renders/01-liquid-chrome.webm",
+      "mp4": "/assets/leaf-gallery/renders/01-liquid-chrome.mp4"
+    },
+    {
+      "id": "02-opal-refraction",
+      "title": "Opal — light suspended in glass",
+      "kind": "material",
+      "seconds": 5.5,
+      "poster": "/assets/leaf-gallery/02-opal-refraction.svg",
+      "webm": "/assets/leaf-gallery/renders/02-opal-refraction.webm",
+      "mp4": "/assets/leaf-gallery/renders/02-opal-refraction.mp4"
+    },
+    {
+      "id": "03-kintsugi-porcelain",
+      "title": "Kintsugi — the beauty of repair",
+      "kind": "material",
+      "seconds": 6,
+      "poster": "/assets/leaf-gallery/03-kintsugi-porcelain.svg",
+      "webm": "/assets/leaf-gallery/renders/03-kintsugi-porcelain.webm",
+      "mp4": "/assets/leaf-gallery/renders/03-kintsugi-porcelain.mp4"
+    },
+    {
+      "id": "04-rose-copper",
+      "title": "Copper — molten warmth and shadow",
+      "kind": "material",
+      "seconds": 5.5,
+      "poster": "/assets/leaf-gallery/04-rose-copper.svg",
+      "webm": "/assets/leaf-gallery/renders/04-rose-copper.webm",
+      "mp4": "/assets/leaf-gallery/renders/04-rose-copper.mp4"
+    },
+    {
+      "id": "05-cathedral-glass",
+      "title": "Cathedral — luminous stained glass",
+      "kind": "material",
+      "seconds": 6,
+      "poster": "/assets/leaf-gallery/05-cathedral-glass.svg",
+      "webm": "/assets/leaf-gallery/renders/05-cathedral-glass.webm",
+      "mp4": "/assets/leaf-gallery/renders/05-cathedral-glass.mp4"
+    },
+    {
+      "id": "06-silk-origami",
+      "title": "Origami — folds of light and silk",
+      "kind": "material",
+      "seconds": 6,
+      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
+      "webm": "/assets/leaf-gallery/renders/06-silk-origami.webm",
+      "mp4": "/assets/leaf-gallery/renders/06-silk-origami.mp4"
+    },
+    {
+      "id": "07-first-bloom",
+      "title": "The first bloom — life finding light",
+      "kind": "story",
+      "seconds": 7,
+      "poster": "/assets/leaf-gallery/07-first-bloom.svg",
+      "webm": "/assets/leaf-gallery/renders/07-first-bloom.webm",
+      "mp4": "/assets/leaf-gallery/renders/07-first-bloom.mp4"
+    },
+    {
+      "id": "08-city-awakens",
+      "title": "A city wakes — from one light to many",
+      "kind": "story",
+      "seconds": 7,
+      "poster": "/assets/leaf-gallery/08-city-awakens.svg",
+      "webm": "/assets/leaf-gallery/renders/08-city-awakens.webm",
+      "mp4": "/assets/leaf-gallery/renders/08-city-awakens.mp4"
+    },
+    {
+      "id": "09-lights-at-home",
+      "title": "A light left on — belonging",
+      "kind": "story",
+      "seconds": 7,
+      "poster": "/assets/leaf-gallery/09-lights-at-home.svg",
+      "webm": "/assets/leaf-gallery/renders/09-lights-at-home.webm",
+      "mp4": "/assets/leaf-gallery/renders/09-lights-at-home.mp4"
+    },
+    {
+      "id": "10-constellation",
+      "title": "Constellation — we grow together",
+      "kind": "story",
+      "seconds": 7,
+      "poster": "/assets/leaf-gallery/10-constellation.svg",
+      "webm": "/assets/leaf-gallery/renders/10-constellation.webm",
+      "mp4": "/assets/leaf-gallery/renders/10-constellation.mp4"
+    },
+    {
+      "id": "11-crystal-prism",
+      "title": "Crystal — a spectrum held in space",
+      "kind": "material",
+      "seconds": 5.5,
+      "poster": "/assets/leaf-gallery/11-crystal-prism.svg",
+      "webm": "/assets/leaf-gallery/renders/11-crystal-prism.webm",
+      "mp4": "/assets/leaf-gallery/renders/11-crystal-prism.mp4"
+    },
+    {
+      "id": "12-family-tree",
+      "title": "Family tree — every branch a possibility",
+      "kind": "story",
+      "seconds": 7,
+      "poster": "/assets/leaf-gallery/12-family-tree.svg",
+      "webm": "/assets/leaf-gallery/renders/12-family-tree.webm",
+      "mp4": "/assets/leaf-gallery/renders/12-family-tree.mp4"
+    }
+  ]
+}
