@@ -1,0 +1,38 @@
+/* Living Leaf: ChangeGrows's original dual-leaf silhouette */
+.cg-living-leaf{width:min(26vw,240px);height:clamp(115px,17vw,190px);position:relative;isolation:isolate;margin:0 auto 24px;flex:none;filter:drop-shadow(0 0 35px rgba(127,193,234,.28));transition:filter 2s ease}
+.cg-living-leaf::before{content:"";position:absolute;inset:0;background:url('/assets/changegrows-leaf.svg') center/contain no-repeat;opacity:.10;filter:invert(1)}
+.cg-leaf-scene{position:absolute;inset:0;overflow:hidden;isolation:isolate;-webkit-mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;background:#1d3040}
+.cg-leaf-layer{position:absolute;inset:-16%;opacity:0;transform:scale(1.025);transition:opacity 2.3s ease,transform 8s ease;will-change:opacity,transform}
+.cg-leaf-layer.is-active{opacity:1;transform:scale(1)}
+.cg-leaf-layer::before,.cg-leaf-layer::after{content:"";position:absolute;inset:0;pointer-events:none}
+.cg-nature{background:radial-gradient(ellipse at 20% 70%,#c5f9a3 0%,transparent 36%),linear-gradient(145deg,#0d443c,#49ae68 48%,#ccf08a)}
+.cg-nature::before{background:repeating-linear-gradient(115deg,transparent 0 17px,rgba(230,255,221,.18) 18px,transparent 20px);animation:cg-breathe 7s ease-in-out infinite}
+.cg-nature::after{background:radial-gradient(circle at 27% 20%,#eaffff 0 2px,transparent 4px),radial-gradient(circle at 73% 42%,#d8fbff 0 3px,transparent 5px),radial-gradient(circle at 47% 78%,#fff 0 2px,transparent 4px)}
+.cg-glass{background:radial-gradient(ellipse at 30% 20%,#fff8 0%,transparent 45%),conic-gradient(from 45deg at 40% 50%,#9ceafb,#a1acfa,#e4b8ff,#a6f0c9,#ffffff,#9ceafb)}
+.cg-glass::after{inset:8%;border:2px solid #ffffff7c;border-radius:45%;filter:blur(4px);transform:rotate(-24deg)}
+.cg-pixel{background:linear-gradient(125deg,#131933,#36345f)}
+.cg-pixel::before{background-image:linear-gradient(90deg,#67dcff 45%,transparent 45%),linear-gradient(90deg,transparent 45%,#ffb86b 45% 75%,transparent 75%),linear-gradient(90deg,#bf9eff 25%,transparent 25%);background-size:24px 24px,33px 33px,18px 18px;animation:cg-pixels 5s steps(12,end) infinite}
+.cg-tech{background:radial-gradient(circle,#198da1,#0d1629 68%)}
+.cg-tech::before{background:repeating-linear-gradient(90deg,transparent 0 18px,#53f0eb44 19px,#53f0eb44 20px,transparent 21px 37px),repeating-linear-gradient(0deg,transparent 0 24px,#79e1ff44 25px,transparent 27px 49px);transform:rotate(18deg);animation:cg-breathe 5s ease-in-out infinite}
+.cg-tech::after{background:radial-gradient(circle at 20% 30%,#aaffff 0 3px,transparent 4px),radial-gradient(circle at 76% 65%,#aaffff 0 4px,transparent 5px)}
+.cg-cosmic{background:radial-gradient(ellipse at 70% 30%,#c596ff,#373d86 35%,#0b1028 76%)}
+.cg-cosmic::before{background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#a0cdff 1px,transparent 2px);background-size:13px 21px,29px 19px;animation:cg-drift 10s linear infinite}
+.cg-liquid{background:linear-gradient(120deg,#eac1fa,#9173fa,#f49bb3,#f7ac60,#ffdc71,#80dc9d,#68c4f5,#eac1fa);background-size:500% 500%;animation:cg-flow 7s ease-in-out infinite}
+.cg-botanical{background:linear-gradient(135deg,#103d3d,#287a54,#9add89)}
+.cg-botanical::before{background:repeating-radial-gradient(ellipse at 35% 85%,transparent 0 13px,#b3e68e80 14px 16px,transparent 18px 35px);transform:rotate(-25deg);animation:cg-breathe 6s ease-in-out infinite}
+.cg-botanical::after{background:radial-gradient(circle at 25% 32%,#eac8fa 0 6px,transparent 7px),radial-gradient(circle at 70% 55%,#ffe1b5 0 5px,transparent 6px),radial-gradient(circle at 48% 70%,#f6bbd2 0 4px,transparent 5px)}
+.cg-paper{background:linear-gradient(132deg,#f4cdac 0 25%,#dbafdd 25% 45%,#81acc9 45% 68%,#f0db9c 68%)}
+.cg-paper::after{background:repeating-linear-gradient(135deg,transparent 0 28px,#0002 29px,#fff5 31px,transparent 33px 58px)}
+.cg-characters{background:linear-gradient(130deg,#161e31,#3e355c)}
+.cg-characters::before{background:radial-gradient(circle at 23% 38%,#b7b8fa 0 17px,transparent 18px),radial-gradient(circle at 73% 35%,#ffbd67 0 17px,transparent 18px),radial-gradient(circle at 50% 72%,#8ee3c9 0 16px,transparent 17px)}
+.cg-characters::after{background:radial-gradient(circle at 19% 36%,#15182a 0 2px,transparent 3px),radial-gradient(circle at 27% 36%,#15182a 0 2px,transparent 3px),radial-gradient(circle at 69% 34%,#15182a 0 2px,transparent 3px),radial-gradient(circle at 77% 34%,#15182a 0 2px,transparent 3px)}
+.cg-golden{background:radial-gradient(ellipse at 18% 16%,#fff7d5,#f9c876 37%,#ac654e 70%,#342b3e)}
+.cg-golden::before{background:linear-gradient(120deg,transparent 35%,#fff8 49%,transparent 60%);animation:cg-drift 6s ease-in-out infinite}
+.cg-leaf-ambient{position:absolute;inset:-30%;z-index:-1;filter:blur(60px);opacity:.35;background:radial-gradient(ellipse,#638ca9,transparent 65%);animation:cg-ambient 28s ease-in-out infinite}
+@keyframes cg-breathe{50%{opacity:.5;transform:scale(1.08)}}
+@keyframes cg-pixels{50%{transform:translate(8px,-8px)}}
+@keyframes cg-drift{50%{transform:translate(12px,-10px)}}
+@keyframes cg-flow{50%{background-position:100% 70%}}
+@keyframes cg-ambient{33%{background:radial-gradient(ellipse,#8572af,transparent 65%)}66%{background:radial-gradient(ellipse,#9b8264,transparent 65%)}}
+@media(prefers-reduced-motion:reduce){.cg-leaf-layer,.cg-leaf-layer::before,.cg-leaf-layer::after,.cg-leaf-ambient{animation:none!important;transition:none!important}}
+@media(max-width:650px){.cg-living-leaf{width:200px;height:120px;margin-bottom:22px}}
