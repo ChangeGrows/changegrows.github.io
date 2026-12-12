@@ -85,7 +85,7 @@ def test_gallery_assets(chromium):
     for film in FILMS:
         url=BASE+film["poster"]
         result=page.evaluate("""async url => {
-          const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');
+          const img=new Image();img.src=url;await img.decode();const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');
           c.width=1030;c.height=600;const ctx=c.getContext('2d',{willReadFrequently:true});
           ctx.drawImage(img,0,0,1030,600);
           const sample=ctx.getImageData(0,0,1030,600).data;
