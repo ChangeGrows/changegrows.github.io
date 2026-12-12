@@ -144,7 +144,7 @@
     }ctx.restore();
     // Pressed flower petals become pools of wet watercolor pigment.
     if(p>.4){const v=ease((p-.4)/.6);source('watercolor',time);ctx.save();
-      ctx.beginPath();ctx.ellipse(CX,CY,390*v,235*v,0,0,TAU);ctx.clip();ctx.drawImage(surface,0,0);ctx.restore();
+      ctx.beginPath();ctx.ellipse(CX,CY,W*.75*v,H*.80*v,0,0,TAU);ctx.clip();ctx.drawImage(surface,0,0);ctx.restore();
     }
   }
   function fracture(time,p){
@@ -189,11 +189,17 @@
       const q=ease(p/.42);halves('origami',time,-.04-q*.42,.04+q*.42,1-q*.24);
     }else{
       const q=ease((p-.42)/.58);
-      butterflyScene(time,1-q*.25,-26*(1-q));
-      // Paper-fold ridges trace the wing boundary while opening.
-      ctx.save();ctx.globalAlpha=1-q;
-      stroke(ctx,[[CX,413],[260,233],[270,180]],'#fff7e8',4);
-      stroke(ctx,[[CX,413],[576,218],[549,169]],'#fff7e8',4);
+      // One continuous pair of folded physical wings: butterfly pigments
+      // travel outward along the unfolding paper rather than popping in.
+      halves('origami',time,-.46+q*.35,.46-q*.35,.76+q*.24);
+      ctx.save();
+      ctx.beginPath();ctx.rect(CX-W*.62*q,0,W*1.24*q,H);
+      ctx.clip();
+      butterflyScene(time,.25+q*.75,-26*(1-q));
+      ctx.restore();
+      ctx.save();ctx.globalAlpha=(1-q)*.68;
+      stroke(ctx,[[CX,413],[260,233],[270,180]],'#fff7e8',3);
+      stroke(ctx,[[CX,413],[576,218],[549,169]],'#fff7e8',3);
       ctx.restore();
     }
   }
@@ -203,10 +209,12 @@
     if(p<.52){const fly=ease(p/.52);ctx.save();ctx.translate(0,-fly*60);ctx.scale(1,1-fly*.09);butterflyScene(time,1+fly*.3);ctx.restore()}
     else{
       const grow=ease((p-.52)/.48);
-      source('garden',time);
-      ctx.save();ctx.beginPath();ctx.rect(0,H*(1-grow),W,H*grow);ctx.clip();ctx.drawImage(surface,0,0);ctx.restore();
-      stroke(ctx,[[CX,470],[CX-8,450-grow*125],[CX-43,350-grow*85]],'#aef6a0',4*grow);
-      for(let j=0;j<3;j++)livingFlower(CX+(-1+j)*105,320-grow*140,14, grow,time,j);
+      // The same butterfly lifts away while the actual garden artwork
+      // grows upward from the stem. The last frame equals the next hold.
+      ctx.save();ctx.globalAlpha=1-ease((p-.52)/.40);
+      ctx.translate(0,-60-grow*80);butterflyScene(time);ctx.restore();
+      ctx.save();ctx.beginPath();ctx.rect(0,H*(1-grow),W,H*grow);ctx.clip();
+      scene('garden',time);ctx.restore();
     }
   }
   function watercolorToStars(time,p){
@@ -216,7 +224,7 @@
     ctx.save();ctx.globalAlpha=1-q;
     ctx.translate(CX,CY);ctx.rotate(q*.14);ctx.scale(1-q*.13,1-q*.08);ctx.translate(-CX,-CY);ctx.drawImage(surface,0,0);ctx.restore();
     source('starlight',time);
-    ctx.save();ctx.beginPath();ctx.arc(CX,CY,Math.max(.1,395*q),0,TAU);ctx.clip();ctx.drawImage(surface,0,0);ctx.restore();
+    ctx.save();ctx.beginPath();ctx.arc(CX,CY,Math.max(.1,W*.8*q),0,TAU);ctx.clip();ctx.drawImage(surface,0,0);ctx.restore();
     if(q>.10&&q<.95)for(let i=0;i<23;i++){const angle=i*2.399+time*.1,r=105+q*210*hash(i,4);
       const x=CX+Math.cos(angle)*r,y=CY+Math.sin(angle)*r*.6;
       stroke(ctx,[[x-4,y],[x+4,y]],'#f8ebff88',1.8);
