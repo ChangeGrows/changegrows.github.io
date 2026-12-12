@@ -126,7 +126,8 @@ def setup(film,frames,fps):
     scene.render.image_settings.file_format='PNG'
     scene.render.image_settings.color_mode='RGBA'
     scene.render.film_transparent=True
-    scene.view_settings.view_transform='AgX'
+    try:scene.view_settings.view_transform='AgX'
+    except TypeError:scene.view_settings.view_transform='Filmic'
     scene.frame_start=1;scene.frame_end=frames;scene.render.fps=fps
     world=bpy.data.worlds.new('Dark gallery studio');scene.world=world
     world.use_nodes=True;world.node_tree.nodes["Background"].inputs["Color"].default_value=(.007,.009,.015,1)
