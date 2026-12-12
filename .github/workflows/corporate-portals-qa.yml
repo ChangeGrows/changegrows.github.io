@@ -23,8 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate portal JavaScript syntax
-        run: node --input-type=module --check < corporate/portal.js
+      - name: Validate portal and public inquiry JavaScript syntax
+        run: |
+          node --input-type=module --check < corporate/portal.js
+          node --input-type=module --check < corporate/inquiries.js
       - name: Validate pages and navigation
         run: |
           node --input-type=module <<'JS'
@@ -43,6 +45,9 @@ jobs:
           }
           assert.ok(fs.readFileSync('careers/index.html','utf8').includes('/careers/apply/'));
           assert.ok(fs.readFileSync('investors/index.html','utf8').includes('/investors/portal/'));
+          assert.ok(fs.readFileSync('investors/inquiries/index.html','utf8').includes('id="investor-inquiry"'));
+          assert.ok(fs.readFileSync('investors/inquiries/index.html','utf8').includes('/corporate/inquiries.js'));
+          assert.ok(fs.readFileSync('corporate/inquiries.js','utf8').includes('corporate_submit_investor_inquiry'));
           const js=fs.readFileSync('corporate/portal.js','utf8');
           for(const entity of ['corporate_applications','corporate_investor_inquiries','corporate_investor_documents','corporate_interviews','corporate_jobs','corporate_portal_role']){
             assert.ok(js.includes(entity),'missing '+entity);
