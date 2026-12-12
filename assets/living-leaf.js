@@ -163,7 +163,12 @@
   svg.onload=()=>{
     // The official SVG fits precisely in this drawing viewport, with no extra
     // internal scaling. This corrects the tiny leaf in the previous engine.
-    maskCtx.drawImage(svg,0,0,W,H);
+    // Fit the real leaf shape against the complete canvas, avoiding the
+    // misleading transparent margins that made the displayed mark tiny.
+    // The SVG's viewBox has the original 1030:600 ratio.
+    const safeInset=4;
+    maskCtx.clearRect(0,0,W,H);
+    maskCtx.drawImage(svg,safeInset,safeInset,W-safeInset*2,H-safeInset*2);
     const data=maskCtx.getImageData(0,0,W,H).data;
     for(let y=2;y<H;y+=5)for(let x=2;x<W;x+=5)if(data[(y*W+x)*4+3]>160)pts.push({x,y});
     ready=true;root.classList.add('is-ready');resume();
