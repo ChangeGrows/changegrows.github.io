@@ -174,12 +174,12 @@
 .cg-orange-home.cg-solar-world .cg-orange-top a{color:#f2f3f6;text-shadow:none}
 .cg-orange-home.cg-solar-world .cg-orange-bottom small{color:#a6aab5}
 .cg-orange-home.cg-solar-world .cg-orange-brandmark{
- background:linear-gradient(110deg,#eff2f7 5%,#a3afc5 43%,#f2dce8 72%,#b7c5d9 100%);
+ background:linear-gradient(110deg,#ffcc70 5%,#ffa36c 29%,#ef7095 53%,#c14dad 75%,#7739a5 100%);
  filter:none;
 }
 .cg-orange-home.cg-solar-world .cg-orange-boho{border-color:#777c88;color:#f2f3f6}
 .cg-orange-home.cg-solar-world .cg-orange-sculpture canvas{
- filter:drop-shadow(0 0 19px rgba(153,176,223,.12));
+ filter:drop-shadow(0 0 19px rgba(214,88,170,.16));
 }
 @media(prefers-reduced-motion:reduce){
  .cg-orange-home.cg-solar-world .cg-world-gradient:first-child{animation:none;transition:none}
@@ -227,16 +227,18 @@
   // moving over the surfaces, never in the surrounding background.
   float interference=.5+.5*sin(10.6*ndv+line*2.6+time*.48);
   float prism=.5+.5*sin(line*3.8-time*.29+sin(vP.y*3.4));
-  vec3 ice=vec3(.55,.70,.93);
-  vec3 lavender=vec3(.79,.68,.95);
-  vec3 pearl=vec3(.96,.87,.79);
-  vec3 pink=vec3(.95,.63,.75);
-  vec3 spectral=mix(ice,lavender,smoothstep(.08,.82,interference));
-  spectral=mix(spectral,pearl,smoothstep(.35,.95,prism)*.55);
-  spectral=mix(spectral,pink,smoothstep(.7,1.,interference)*.28);
-  vec3 c=mix(vec3(.67,.71,.77),spectral,.73);
-  c=c*diffuse + spec*vec3(1.,.96,.95)*.83;
-  c+=fresnel*mix(vec3(.37,.49,.74),spectral,.46)*.65;
+  vec3 gold=vec3(1.,.57,.12);
+  vec3 orange=vec3(1.,.28,.10);
+  vec3 rose=vec3(.94,.08,.30);
+  vec3 violet=vec3(.29,.035,.66);
+  float hue=.5+.5*sin(vP.y*1.45+vP.x*.8+time*.24);
+  vec3 spectral=mix(gold,orange,smoothstep(0.,.34,hue));
+  spectral=mix(spectral,rose,smoothstep(.25,.67,hue));
+  spectral=mix(spectral,violet,smoothstep(.60,1.,hue));
+  spectral=mix(spectral,mix(gold,rose,prism),interference*.15);
+  vec3 c=spectral*(.55+.45*diffuse);
+  c+=spec*vec3(1.,.82,.65)*.40;
+  c+=fresnel*spectral*.48;
   gl_FragColor=vec4(c,.89+fresnel*.1);
   #include <colorspace_fragment>
  }`});
