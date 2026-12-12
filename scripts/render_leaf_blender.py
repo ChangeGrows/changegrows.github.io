@@ -134,10 +134,7 @@ def setup(film,frames,fps):
     leaf=leaf_object()
     m, mapping=material(film)
     leaf.data.materials.append(m)
-    # Subtle sculpture roll: the silhouette does not change geometry.
-    for frame,rx,ry in [(1,-.045,-.08),(frames//2,.038,.075),(frames,-.045,-.08)]:
-        leaf.rotation_euler=(rx,ry,0)
-        leaf.keyframe_insert(data_path="rotation_euler",frame=frame)
+    # Keep the camera-facing silhouette absolutely fixed; animate only the material.
     for frame,dx in [(1,0),(frames,1.8)]:
         mapping.inputs["Location"].default_value=(dx,.15*math.sin(dx*3),0)
         mapping.inputs["Location"].keyframe_insert(data_path="default_value",frame=frame)
