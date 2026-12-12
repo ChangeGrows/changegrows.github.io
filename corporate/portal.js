@@ -44,14 +44,18 @@ for(const d of data){
  const row=elt('div',{class:'line'},[elt('strong',{text:d.title})]);
  const btn=elt('button',{type:'button',text:'Open PDF'});
  btn.addEventListener('click',async()=>{
+  // Reserve the viewer in the direct click gesture, before awaiting network calls.
+  const viewer=window.open('','_blank');
+  if(viewer)viewer.opener=null;
   btn.disabled=true;
   try{
    const record=await sb.rpc('corporate_record_document_link',{p_document_id:d.id});
    if(record.error)throw record.error;
    const signed=await sb.storage.from('corporate-investor-docs').createSignedUrl(d.storage_path,60);
    if(signed.error)throw signed.error;
-   window.open(signed.data.signedUrl,'_blank','noopener');
-  }catch(err){msg(err.message||'Unable to open this document.',true);}
+   if(viewer)viewer.location.replace(signed.data.signedUrl);
+   else window.location.assign(signed.data.signedUrl);
+  }catch(err){if(viewer)viewer.close();msg(err.message||'Unable to open this document.',true);}
   finally{btn.disabled=false;}
  });
  row.append(btn);docs.append(row);
