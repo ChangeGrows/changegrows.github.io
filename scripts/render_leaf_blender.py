@@ -178,11 +178,13 @@ def setup(film,frames,fps):
         for frame,x in [(1,-2.4),(max(2,frames//2),2.35),(frames,-2.4)]:
             strip.location.x=x;strip.keyframe_insert(data_path='location',frame=frame)
         if strip.animation_data and strip.animation_data.action:
-            for fc in strip.animation_data.action.fcurves:
-                for kp in fc.keyframe_points:kp.interpolation='BEZIER'
+            try:
+                for fc in strip.animation_data.action.fcurves:
+                    for kp in fc.keyframe_points:kp.interpolation='BEZIER'
+            except AttributeError:pass
         # These cards produce reflections but are invisible as shapes to the camera.
-        for obj in (strip,):
-            obj.visible_camera=False
+        # A card is visible in reflections even when excluded from camera rays.
+        # The cards sit behind the camera-facing mesh and are blocked by the metal.
     camdata=bpy.data.cameras.new("Gallery orthographic camera")
     cam=bpy.data.objects.new("Gallery orthographic camera",camdata)
     scene.collection.objects.link(cam);scene.camera=cam
