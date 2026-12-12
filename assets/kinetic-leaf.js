@@ -8,7 +8,7 @@ const W=800,H=470,TAU=Math.PI*2,COUNT=20,DURATION=1000;
 const scenes=['Liquid chrome','City neon','Puzzle assembly','Voxels','Origami','Stained glass','Kintsugi marble','Circuit traces','Vinyl grooves','Darkroom photograph','Graffiti','Hologram','Lava lamp','Mirror shards','Typography','Blueprint','Oil painting','LED matrix','Ink cloud','Disco prism'];
 const layer=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
 const mask=layer(),a=layer(),b=layer(),m=mask.getContext('2d'),ac=a.getContext('2d'),bc=b.getContext('2d');
-const out=document.createElement('canvas');out.className='cg-kinetic-canvas';out.setAttribute('role','img');out.setAttribute('aria-label','The ChangeGrows leaf transforms through twenty artistic materials');const ctx=out.getContext('2d',{alpha:true});
+const out=document.createElement('canvas');out.className='cg-kinetic-canvas';out.setAttribute('aria-hidden','true');const ctx=out.getContext('2d',{alpha:true});
 if(!ctx)return;
 let frame=0,visible=!document.hidden,ready=false,t0=0,last=-100,ratio=1;
 const rnd=(i,k=0)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
