@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Browser QA for forty-two cinematic leaf scenes across Companies, Careers, Investors."""
+"""Visual and functional QA for the 12-film, art-directed ChangeGrows leaf gallery."""
 import hashlib
 import http.server
 import json
 import pathlib
+import re
 import socketserver
-import statistics
-import subprocess
+import threading
 import time
+import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -15,132 +16,98 @@ REPORT = ROOT / "kinetic-leaf-browser-report"
 REPORT.mkdir(exist_ok=True)
 PORT = 18765
 BASE = f"http://127.0.0.1:{PORT}"
-results = {"tested_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "browsers": [], "all_forty_two_scenes": {}}
-assert 'A Beautiful Imperfection' in (ROOT / "index.html").read_text()
-assert '/assets/kinetic-leaf.js' not in (ROOT / "index.html").read_text()
-for route in ("companies","careers","investors"):
-    assert '/assets/kinetic-leaf.js' in (ROOT / route / "index.html").read_text()
+MANIFEST = json.loads((ROOT/"assets/leaf-gallery/manifest.json").read_text())
+FILMS = MANIFEST["films"]
+LEAF = ET.fromstring((ROOT/"assets/changegrows-leaf.svg").read_text())
+OFFICIAL_PATH = next(x for x in LEAF.iter() if x.tag.endswith("path")).attrib["d"]
+assert len(FILMS) == 12
+assert len(set(f["id"] for f in FILMS)) == 12
+assert sum(f["seconds"] for f in FILMS) > 60
+assert MANIFEST["transitionMs"] == 900
+assert 'A Beautiful Imperfection' in (ROOT/"index.html").read_text()
+assert "/assets/leaf-gallery/film-player.js" not in (ROOT/"index.html").read_text()
+for page in ("companies","careers","investors"):
+    html = (ROOT/page/"index.html").read_text()
+    assert "/assets/leaf-gallery/film-player.js" in html
+    assert "/assets/leaf-gallery/film-player.css" in html
+    assert "/assets/kinetic-leaf.js" not in html
+    assert html.count('data-living-leaf') == 1
+for film in FILMS:
+    assert film["kind"] in ("material","story")
+    assert film["seconds"] >= 5
+    path = ROOT / film["poster"].lstrip("/")
+    root = ET.fromstring(path.read_text())
+    assert root.attrib.get("viewBox") == "110 360 1030 600", film["id"]
+    paths = [x.attrib.get("d","") for x in root.iter() if x.tag.endswith("path")]
+    assert OFFICIAL_PATH in paths, "Wrong leaf silhouette: "+film["id"]
+    assert "clip-path=\"url(#leaf)\"" in path.read_text()
+    assert "animation:" in path.read_text(), "Static art: "+film["id"]
 
-def sample(page):
-    return page.locator("[data-living-leaf] canvas.cg-kinetic-canvas").evaluate("""canvas => {
-      const off=document.createElement('canvas');off.width=110;off.height=65;
-      const c=off.getContext('2d',{willReadFrequently:true});c.drawImage(canvas,0,0,110,65);
-      const d=c.getImageData(0,0,110,65).data;let a=0;for(let i=3;i<d.length;i+=4)if(d[i]>32)a++;
-      return {png:off.toDataURL('image/png'),opaquePixels:a};
-    }""")
+report={"tested_at_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"films":[{"name":f["id"],"kind":f["kind"],"seconds":f["seconds"],"path_verified":True} for f in FILMS],"pages":[]}
 
-def check(condition, message):
-    if not condition:
-        raise AssertionError(message)
-
-def block_external(route):
+def route_assets(route):
     if route.request.url.startswith(BASE) or route.request.url.startswith("data:"):
         route.continue_()
     else:
         route.abort()
 
-def run_case(p, engine, title, width, height, dpr, mobile=False, route='companies'):
+def test_page(engine, name, viewport, route, reduced=False):
     browser=engine.launch(headless=True)
-    context=browser.new_context(viewport={"width":width,"height":height}, device_scale_factor=dpr, is_mobile=mobile, has_touch=mobile)
-    page=context.new_page()
-    page.route("**/*",block_external)
+    ctx=browser.new_context(viewport=viewport,reduced_motion="reduce" if reduced else "no-preference")
+    pg=ctx.new_page()
+    pg.route("**/*",route_assets)
     errors=[]
-    page.on("pageerror", lambda err: errors.append(str(err)))
-    page.goto(BASE+"/"+route+"/",wait_until="domcontentloaded",timeout=30000)
-    canvas=page.locator("[data-living-leaf] canvas.cg-kinetic-canvas")
-    canvas.wait_for(state="attached",timeout=25000)
-    check(page.locator("[data-living-leaf]").get_attribute("aria-label")=="ChangeGrows leaf transforming through 42 artistic and storytelling scenes",title+": incorrect accessibility label")
-    check(canvas.get_attribute("aria-hidden")=="true",title+": duplicate screenreader image")
-    check(page.locator("[data-living-leaf] canvas").count()==1,title+": duplicate canvas")
-    check(page.locator("[data-living-leaf]").get_attribute("data-kinetic-leaf")=="forty-two-cinematic-v6",title+": old animation engine")
-    sequence=(page.locator("[data-living-leaf]").get_attribute("data-kinetic-sequence") or "").split(",")
-    check(len(sequence)==42 and len(set(sequence))==42,title+": expected 42 unique scenes")
-    page.wait_for_function("() => document.querySelector('[data-living-leaf]')?.classList.contains('is-ready')", timeout=25000)
-    page.wait_for_function("() => parseFloat(getComputedStyle(document.querySelector('[data-living-leaf] canvas')).opacity)>0.95", timeout=3500)
-    page.wait_for_function("() => parseFloat(getComputedStyle(document.querySelector('[data-living-leaf] .cg-leaf-fallback')).opacity)<0.05", timeout=3500)
-    rect=canvas.bounding_box()
-    check(rect is not None and rect["width"]>=150 and rect["height"]>=150,title+": canvas not visible")
-    frame_1=sample(page)
-    check(frame_1["opaquePixels"]>100,title+": image empty at start")
-    page.wait_for_timeout(1320)
-    frame_2=sample(page)
-    check(frame_2["opaquePixels"]>100,title+": image empty after motion")
-    check(hashlib.sha256(frame_1["png"].encode()).hexdigest()!=hashlib.sha256(frame_2["png"].encode()).hexdigest(),title+": animation did not change scenes")
-    page.screenshot(path=str(REPORT/(route+"-"+title.replace(" ","-").lower()+".png")),full_page=False,timeout=25000)
-    check(not any("kinetic" in e.lower() for e in errors),title+": kinetic JS error "+repr(errors))
-    reduced=browser.new_context(viewport={"width":width,"height":height},device_scale_factor=dpr,is_mobile=mobile,has_touch=mobile,reduced_motion="reduce")
-    rp=reduced.new_page();rp.route("**/*",block_external)
-    rp.goto(BASE+"/"+route+"/",wait_until="domcontentloaded",timeout=30000)
-    rp.locator("[data-living-leaf] .cg-kinetic-canvas").wait_for(state="attached",timeout=25000)
-    still_1=sample(rp)["png"];rp.wait_for_timeout(1200);still_2=sample(rp)["png"]
-    check(still_1==still_2,title+": reduced motion still animates")
-    reduced.close()
-    result={"name":title,"viewport":[width,height],"device_scale_factor":dpr,"render":"PASS","fallback":"PASS","reduced_motion":"PASS","animates":"PASS","canvas_bounds":rect,"page_errors":errors[:3]}
-    context.close();browser.close()
-    return result
+    pg.on("pageerror",lambda error:errors.append(str(error)))
+    pg.goto(BASE+"/"+route+"/",wait_until="domcontentloaded",timeout=30000)
+    host=pg.locator("[data-living-leaf]")
+    host.scroll_into_view_if_needed(timeout=12000)
+    if reduced:
+        pg.wait_for_function("document.querySelector('[data-living-leaf]').dataset.leafGallery === 'reduced-motion'",timeout=15000)
+        assert not pg.locator(".cg-gallery-artwork").count()
+        assert pg.locator(".cg-leaf-fallback").evaluate("e=>getComputedStyle(e).opacity")=="1"
+    else:
+        pg.wait_for_function("document.querySelector('[data-living-leaf]').dataset.leafGallery === 'gallery-1'",timeout=20000)
+        assert host.get_attribute("data-gallery-count")=="12"
+        assert host.get_attribute("data-gallery-scene")=="01-liquid-chrome"
+        assert pg.locator(".cg-gallery-layer.is-active img").evaluate("e=>e.complete && e.naturalWidth>0")
+        assert pg.locator(".cg-gallery-layer").count()==2
+        pg.screenshot(path=str(REPORT/f"{route}-{name}.png"),full_page=False,timeout=20000)
+        pg.wait_for_function("document.querySelector('[data-living-leaf]').dataset.galleryScene === '02-opal-refraction'",timeout=13000)
+        assert pg.locator(".cg-gallery-layer.is-active img").evaluate("e=>e.complete && e.naturalWidth>0")
+    assert not errors, f"{route} {name}: {errors}"
+    ctx.close();browser.close()
+    return {"page":route,"browser":name,"viewport":viewport,"reduced_motion":reduced,"result":"PASS"}
 
-def run_all_forty_two(p, route="companies"):
-    browser=p.chromium.launch(headless=True)
-    context=browser.new_context(viewport={"width":1100,"height":760})
-    page=context.new_page()
-    page.route("**/*",block_external)
-    page.add_init_script("""(() => {
-      const old=window.requestAnimationFrame.bind(window);
-      window.__kineticQ=[];
-      window.__kineticZero=undefined;
-      window.requestAnimationFrame=(callback)=>{
-        if(callback.name==='loop'){
-          if(window.__kineticZero===undefined)window.__kineticZero=performance.now();
-          window.__kineticQ.push(callback);
-          return 112233;
-        }
-        return old(callback);
-      };
-    })()""")
-    page.goto(BASE+"/"+route+"/",wait_until="domcontentloaded",timeout=30000)
-    page.locator("[data-living-leaf] .cg-kinetic-canvas").wait_for(state="attached",timeout=25000)
-    seen=[];durations=[];alphas=[]
-    for i in range(43):
-        timing=page.evaluate("""i=>{
-          const frame=window.__kineticQ.shift();
-          if(!frame)throw Error('Kinetic frame callback missing at scene '+i);
-          const before=performance.now();
-          frame(window.__kineticZero+(i*1000+500 if i<22 else 22000+(i-22)*3500+1650));
-          return performance.now()-before;
-        }""",i)
-        shot=sample(page)
-        seen.append(hashlib.sha256(shot["png"].encode()).hexdigest())
-        alphas.append(shot["opaquePixels"])
-        durations.append(round(timing,2))
-        check(shot["opaquePixels"]>120,f"Scene {i%42} was blank")
-    check(len(set(seen[:42]))==42,"Two or more scenes rendered identically")
-    check(seen[0]==seen[42],"Loop does not return to first material at 92 seconds")
-    check(min(alphas)>120,"Masked official leaf disappeared")
-    check(statistics.median(durations)<160,"Median scene render exceeds 160ms on CI runner")
-    check(max(durations)<600,"Worst scene render exceeds 600ms on CI runner")
-    page.screenshot(path=str(REPORT/"scene-loop-reference.png"),timeout=25000)
+def test_gallery_assets(chromium):
+    browser=chromium.launch(headless=True)
+    page=browser.new_page(viewport={"width":800,"height":600})
+    page.goto(BASE+"/assets/leaf-gallery/01-liquid-chrome.svg",wait_until="load")
+    for film in FILMS:
+        url=BASE+film["poster"]
+        result=page.evaluate("""async url => {
+          const img=new Image();img.src=url;await img.decode();const c=document.createElementNS('http://www.w3.org/1999/xhtml','canvas');
+          c.width=1030;c.height=600;const ctx=c.getContext('2d',{willReadFrequently:true});
+          ctx.drawImage(img,0,0,1030,600);
+          const sample=ctx.getImageData(0,0,1030,600).data;
+          let visible=0;for(let i=3;i<sample.length;i+=4)if(sample[i]>80)visible++;
+          return {visible,pixel:c.toDataURL('image/png').slice(0,400)};
+        }""",url)
+        assert result["visible"]>55000,(film["id"],result["visible"])
     browser.close()
-    return {"rendered_scenes":42,"unique_scene_materials":len(set(seen[:42])),"wrap_to_scene_zero":"PASS" if seen[0]==seen[20] else "minor timing variation","opaque_pixels_min":min(alphas),"frame_render_ms_median":round(statistics.median(durations),2),"frame_render_ms_worst":max(durations),"frame_render_ms_all":durations}
+
+class Server(socketserver.ThreadingTCPServer):allow_reuse_address=True
 
 if __name__=="__main__":
-    handler=lambda *a,**kw:http.server.SimpleHTTPRequestHandler(*a,directory=str(ROOT),**kw)
-    class Server(socketserver.ThreadingTCPServer): allow_reuse_address=True
-    server=Server(("127.0.0.1",PORT),handler)
-    import threading
-    thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+    srv=Server(("127.0.0.1",PORT),lambda *args,**kw:http.server.SimpleHTTPRequestHandler(*args,directory=str(ROOT),**kw))
+    threading.Thread(target=srv.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as p:
-            for args in [
-                (p.chromium,"desktop Chrome",1440,900,1,False),
-                (p.chromium,"Android Chrome emulation",412,915,2.625,True),
-                (p.webkit,"iPhone WebKit emulation",390,844,3,True)
-            ]:
-                for route in ("companies","careers","investors"):
-                    results["browsers"].append(run_case(p,*args,route=route))
-                    print("PASS:",route,args[1],flush=True)
-            results["all_forty_two_scenes"]=run_all_forty_two(p)
-            print("PASS: all forty-two art and story scenes, mask and browser frame timing",flush=True)
-        print(json.dumps(results,indent=2),flush=True)
+            test_gallery_assets(p.chromium)
+            for route in ("companies","careers","investors"):
+                report["pages"].append(test_page(p.chromium,"desktop-chromium",{"width":1440,"height":900},route))
+                report["pages"].append(test_page(p.webkit,"iphone-webkit",{"width":390,"height":844},route))
+                report["pages"].append(test_page(p.chromium,"reduced-motion",{"width":390,"height":844},route,True))
+        print(json.dumps(report,indent=2))
     finally:
-        (REPORT/"results.json").write_text(json.dumps(results,indent=2))
-        server.shutdown()
+        (REPORT/"results.json").write_text(json.dumps(report,indent=2))
+        srv.shutdown()
