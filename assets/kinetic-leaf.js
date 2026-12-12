@@ -1,11 +1,11 @@
-/* ChangeGrows kinetic leaf: 20 bespoke material studies in one official silhouette. */
+/* ChangeGrows kinetic leaf: 22 material studies + 20 cinematic stories in the official silhouette. */
 (() => {
 'use strict';
 const host=document.querySelector('[data-living-leaf]');
 if(!host||host.dataset.kineticLeaf)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const studyIds=Object.freeze(['chrome','neon','puzzle','voxels','origami','stained-glass','kintsugi','circuit','vinyl','darkroom','graffiti','hologram','lava-lamp','mirror','typography','blueprint','oil-paint','led','smoke','disco','sunrise','starfield','seed','day','house','road','rain','life','shop','phone','book','city','train','boat','garden','hearts','rocket','spring','fire','bridge','mountains','family']);
-const W=800,H=470,TAU=Math.PI*2,COUNT=42,DURATION=1000;
+const W=800,H=470,TAU=Math.PI*2,COUNT=42;
 const sceneGlows=['#b9e6ff','#f488df','#ffe0c5','#a39bf1','#ffddc2','#a2f8ef','#f5ca84','#79f6dc','#dc9ce8','#e5a8a0','#ff88a7','#91ecff','#ffbd86','#b8daff','#e5b998','#8fdaff','#f8b691','#c4b8ff','#c4bbde','#ffc987'];
 const lightReflective=new Set([0,1,5,6,7,8,11,13,19]);
 const scenes=['Liquid chrome','City neon','Puzzle assembly','Voxels','Origami','Stained glass','Kintsugi marble','Circuit traces','Vinyl grooves','Darkroom photograph','Graffiti','Hologram','Lava lamp','Mirror shards','Typography','Blueprint','Oil painting','LED matrix','Ink cloud','Disco prism'];
@@ -162,7 +162,7 @@ function story(g,i,t){
  const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
  const line=(x,y,X,Y,c=gold,w=2)=>seg(g,x,y,X,Y,c,w);
  const dust=(n,color='#ffffff65',spread=1)=>{for(let j=0;j<n;j++){const x=rnd(j,i+1)*W,y=rnd(j,i+10)*H;point(g,x+Math.sin(j+t*3)*6*spread,y+Math.cos(j*.7+t*2)*6*spread,.5+rnd(j,i+20)*1.4,color)}};
- const bloom=(x,y,r,c=warm)=>{const z=g.createRadialGradient(x,y,0,x,y,r);z.addColorStop(0,c+'e0');z.addColorStop(.3,c+'55');z.addColorStop(1,c+'00');g.fillStyle=z;g.fillRect(x-r,y-r,2*r,2*r)};
+ const bloom=(x,y,r,c=warm)=>{const z=g.createRadialGradient(x,y,0,x,y,r);z.addColorStop(0,c);z.addColorStop(.3,c+'55');z.addColorStop(1,c+'00');g.fillStyle=z;g.fillRect(x-r,y-r,2*r,2*r)};
  const branch=(x,y,len,angle,depth,progress=1)=>{if(depth<0||progress<=0)return;const X=x+Math.cos(angle)*len*Math.min(1,progress*3),Y=y+Math.sin(angle)*len*Math.min(1,progress*3);line(x,y,X,Y,depth>2?'#bb9b82':'#f9d6a0',Math.max(1,depth*2));if(depth===0){if(progress>.7)bloom(X,Y,13,'#a4dfac');return}branch(X,Y,len*.69,angle-.39,depth-1,progress-.12);branch(X,Y,len*.69,angle+.49,depth-1,progress-.19)};
  const horizon=(y=345)=>{const z=g.createLinearGradient(0,0,0,H);z.addColorStop(0,'#101a37');z.addColorStop(.58,'#685478');z.addColorStop(1,'#d59b8a');fill(g,z);g.fillStyle='#142a43';g.beginPath();g.moveTo(0,y);for(let x=0;x<=800;x+=16)g.lineTo(x,y-25-Math.sin(x*.01+i)*28);g.lineTo(800,H);g.lineTo(0,H);g.fill()};
  const stars=(n=90)=>{for(let j=0;j<n;j++){let a=.23+.7*rnd(j,8),x=rnd(j,i+2)*W,y=rnd(j,i+5)*H;g.globalAlpha=a*(.65+.35*Math.sin(t*TAU+j)**2);point(g,x,y,.5+rnd(j,11)*1.5,'#fff7e4')}g.globalAlpha=1};
@@ -235,8 +235,8 @@ function story(g,i,t){
 }
 
 function draw(ms){
- // Twenty precisely timed one-second material studies, with a continuous 270ms
- // handoff that preserves the two-leaf outline at every moment.
+ // 22 one-second art scenes followed by 20 3.5-second story scenes.
+ // The official silhouette is remasked after composition on every frame.
  const elapsed=((ms%92000)+92000)%92000;const i=elapsed<22000?Math.floor(elapsed/1000):22+Math.floor((elapsed-22000)/3500);const p=elapsed<22000?(elapsed%1000)/1000:((elapsed-22000)%3500)/3500,prev=(i+COUNT-1)%COUNT;const mix=ms<1000?1:smooth(p/(i<22?.22:.095));
  if(i!==lastScene){
   lastScene=i;host.dataset.kineticStudy=studyIds[i];
@@ -278,10 +278,10 @@ function draw(ms){
  }
  ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0);ctx.globalCompositeOperation='source-over';
 }
-function resize(){ratio=Math.min(devicePixelRatio||1,2);out.width=W*ratio;out.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(ready)draw(reduced.matches?270:performance.now()-t0)}
+function resize(){ratio=Math.min(devicePixelRatio||1,2);out.width=W*ratio;out.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(ready)draw(reduced.matches?650:performance.now()-t0)}
 function stop(){cancelAnimationFrame(frame);frame=0}
-function loop(ts){if(!visible||reduced.matches||!ready)return;frame=requestAnimationFrame(loop);last=ts;draw(ts-t0)}
-function start(){stop();if(!ready)return;if(reduced.matches){draw(0);return}if(!visible)return;t0=performance.now();last=-100;frame=requestAnimationFrame(loop)}
+function loop(ts){if(!visible||reduced.matches||!ready)return;frame=requestAnimationFrame(loop);draw(ts-t0)}
+function start(){stop();if(!ready)return;if(reduced.matches){draw(650);return}if(!visible)return;t0=performance.now();last=-100;frame=requestAnimationFrame(loop)}
 resize();
 // Pre-render typography before the first visible cycle to avoid its first-use hitch.
 paint(ac,14,.8);
