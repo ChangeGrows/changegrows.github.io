@@ -41,3 +41,5 @@
 .cg-world-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cg-leaf-scene{background:#102b36}
 @media(prefers-reduced-motion:reduce){.cg-world-canvas{transform:none;animation:none}}
+
+.cg-leaf-escape{position:absolute;left:-25%;top:-30%;width:150%;height:160%;pointer-events:none;z-index:2;overflow:visible}.cg-living-leaf::before{display:none}.cg-leaf-scene{transition:none}
