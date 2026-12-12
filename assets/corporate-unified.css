@@ -31,3 +31,30 @@ main .hero .cg-living-leaf{flex:none}
 #life.culture h2{max-width:540px}
 #life.culture .lead{font-weight:600;line-height:1.5;max-width:560px}
 @media(max-width:650px){#life.culture{min-height:470px;background-position:48% center}#life.culture:before{background:rgba(6,22,28,.66)}}
+
+/* Companies uses the same dark corporate identity, with distinct brand cards. */
+body:has(#companies) {background:#08090b;color:#f5f5f7}
+body:has(#companies) .subnav{border-bottom-color:#292a2e!important}
+#companies.section{max-width:none;padding:82px max(5vw,24px) 110px;background:radial-gradient(ellipse at 50% 13%,#25353c 0%,#11151c 32%,#08090b 72%);text-align:center}
+#companies>.cg-living-leaf{margin-bottom:52px!important}
+#companies h2{font-size:clamp(35px,5vw,64px);line-height:1.12;letter-spacing:-.045em;margin:0;color:#fff}
+#companies .numbers{margin-top:38px;justify-content:center;color:#cbd3dc}
+#companies .number{font-size:16px;font-weight:500}
+#companies .cards{max-width:1240px;margin:95px auto 0;text-align:left}
+#companies .card{background:#17191e;color:#f7f7fb;border:1px solid #363940;min-height:200px;border-radius:9px;transition:transform .2s,border-color .2s}
+#companies .card:hover{transform:translateY(-3px);border-color:#707888;box-shadow:none}
+#companies .card h3{color:#f7f7fb}
+#companies .card p{color:#c3c5cd}
+#companies .card.green{background:linear-gradient(145deg,#223b32,#131b19)}
+#companies .card.yellow{background:linear-gradient(145deg,#4b3f1c,#1c1b16)}
+#companies .card.blue{background:linear-gradient(145deg,#20364c,#131a20)}
+#companies .card.orange{background:linear-gradient(145deg,#4a2f25,#1d1917)}
+#companies .card.purple{background:linear-gradient(145deg,#392d50,#19161f)}
+#companies .card.brown{background:linear-gradient(145deg,#392d28,#1d1917)}
+#companies .card.navy{background:linear-gradient(145deg,#142c43,#101820)}
+body:has(#companies) .section:not(#companies){color:#f5f5f7}
+body:has(#companies) .section:not(#companies) .intro{color:#bcc1c9}
+body:has(#companies) .section:not(#companies) .eyebrow{color:#a9bcc6}
+body:has(#companies) .mini{background:#17191e;color:#f5f5f7;border:1px solid #34363e}
+body:has(#companies) .mini p{color:#c4c5ce}
+@media(max-width:760px){#companies.section{padding:60px 20px 75px}#companies .cards{margin-top:55px}#companies>.cg-living-leaf{margin-bottom:34px!important}}
