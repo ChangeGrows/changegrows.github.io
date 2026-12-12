@@ -4,6 +4,7 @@
 const host=document.querySelector('[data-living-leaf]');
 if(!host||host.dataset.kineticLeaf)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const studyIds=Object.freeze(['chrome','neon','puzzle','voxels','origami','stained-glass','kintsugi','circuit','vinyl','darkroom','graffiti','hologram','lava-lamp','mirror','typography','blueprint','oil-paint','led','smoke','disco']);
 const W=800,H=470,TAU=Math.PI*2,COUNT=20,DURATION=1000;
 const scenes=['Liquid chrome','City neon','Puzzle assembly','Voxels','Origami','Stained glass','Kintsugi marble','Circuit traces','Vinyl grooves','Darkroom photograph','Graffiti','Hologram','Lava lamp','Mirror shards','Typography','Blueprint','Oil painting','LED matrix','Ink cloud','Disco prism'];
 const layer=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
@@ -150,25 +151,37 @@ function paint(g,i,t){
  g.restore();g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);g.globalCompositeOperation='source-over';
 }
 function draw(ms){
- const phase=((ms%(COUNT*DURATION))+COUNT*DURATION)%(COUNT*DURATION)/DURATION,i=Math.floor(phase),p=phase-i,t=ms/1000;
- paint(ac,i,t%1);ctx.clearRect(0,0,W,H);ctx.drawImage(a,0,0);
- if(p>.72){const progress=smooth((p-.72)/.28);paint(bc,(i+1)%COUNT,t%1);
-  // A progressively deforming series of very narrow soft strips links both material worlds.
-  // Both frames share the *same official silhouette*, preventing visual logo resets.
-  const strips=64,sw=W/strips;ctx.save();
-  for(let j=0;j<strips;j++){const x=j*sw,stagger=(rnd(j,2)-.5)*.2,blend=smooth((progress+stagger)*1.1);
-   const top=H*(1-blend),displace=Math.sin(j*.5+progress*TAU)*(1-blend)*6;
-   if(blend>0)ctx.drawImage(b,x,top,sw+1,H-top,x+displace,top,sw+1,H-top)}
-  ctx.restore();
+ // Each study occupies precisely one second. Both outgoing and incoming layers
+ // use the same progression at a boundary, eliminating the old material jump.
+ const phase=((ms%(COUNT*DURATION))+COUNT*DURATION)%(COUNT*DURATION)/DURATION;
+ const i=Math.floor(phase),p=phase-i,prev=(i+COUNT-1)%COUNT;
+ const mix=smooth(p/.27);
+ paint(ac,prev,Math.min(1,.73+p));
+ paint(bc,i,p);
+ ctx.clearRect(0,0,W,H);
+ if(mix>=1){ctx.drawImage(b,0,0);return}
+ if(mix<=0){ctx.drawImage(a,0,0);return}
+ // Softly staggered material strips give the transformation direction and depth
+ // while retaining the official two-leaf silhouette throughout.
+ ctx.drawImage(a,0,0);
+ const sw=W/80;
+ ctx.save();
+ for(let j=0;j<80;j++){
+  const x=j*sw,stagger=(rnd(j,2)-.5)*.17;
+  const reveal=smooth((mix+stagger)*1.07);
+  if(reveal<=0)continue;
+  const h=H*reveal,off=Math.sin(j*.46+p*TAU)*Math.sin(Math.PI*reveal)*5;
+  ctx.drawImage(b,x,0,sw+1,h,x+off,0,sw+1,h);
  }
+ ctx.restore();
 }
-function resize(){ratio=Math.min(devicePixelRatio||1,2);out.width=W*ratio;out.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(ready&&reduced.matches)draw(0)}
+function resize(){ratio=Math.min(devicePixelRatio||1,2);out.width=W*ratio;out.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(ready)draw(reduced.matches?270:performance.now()-t0)}
 function stop(){cancelAnimationFrame(frame);frame=0}
 function loop(ts){if(!visible||reduced.matches||!ready)return;frame=requestAnimationFrame(loop);if(ts-last<32)return;last=ts;draw(ts-t0)}
 function start(){stop();if(!ready)return;if(reduced.matches){draw(0);return}if(!visible)return;t0=performance.now();last=-100;frame=requestAnimationFrame(loop)}
 resize();
 const svg=new Image();
-svg.onload=()=>{m.clearRect(0,0,W,H);m.drawImage(svg,55,34,690,402);ready=true;if(out.parentNode!==host)host.appendChild(out);draw(0);host.classList.add('cg-kinetic-ready','is-ready');host.dataset.kineticLeaf='true';start()};
+svg.onload=()=>{m.clearRect(0,0,W,H);m.drawImage(svg,55,34,690,402);ready=true;if(out.parentNode!==host)host.appendChild(out);draw(0);host.classList.add('cg-kinetic-ready','is-ready');host.dataset.kineticLeaf='twenty-studies-v2';host.dataset.kineticSequence=studyIds.join(',');start()};
 svg.onerror=()=>{host.dataset.kineticLeaf='';};
 svg.src='/assets/changegrows-leaf.svg';
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;visible?start():stop()});
