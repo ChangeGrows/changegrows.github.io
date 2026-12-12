@@ -1,5 +1,5 @@
 {
-  "version": "gallery-1",
+  "version": "gallery-2-chrome-live",
   "leaf": "/assets/changegrows-leaf.svg",
   "loop": true,
   "transitionMs": 900,
@@ -11,7 +11,8 @@
       "seconds": 5.5,
       "poster": "/assets/leaf-gallery/01-liquid-chrome.svg",
       "webm": "/assets/leaf-gallery/renders/01-liquid-chrome.webm",
-      "mp4": "/assets/leaf-gallery/renders/01-liquid-chrome.mp4"
+      "mp4": "/assets/leaf-gallery/renders/01-liquid-chrome.mp4",
+      "rendered": true
     },
     {
       "id": "02-opal-refraction",
