@@ -65,7 +65,7 @@ body:has(#companies) .mini p{color:#c4c5ce}
 .cg-living-leaf,
 main .hero .cg-living-leaf,
 #companies > .cg-living-leaf{
-  width:clamp(215px,23vw,275px)!important;
+  width:clamp(300px,30vw,380px)!important;
   max-width:calc(100vw - 52px);
   aspect-ratio:1030/600;
   height:auto;
@@ -77,7 +77,7 @@ main .hero .cg-living-leaf,
 main .hero .cg-living-leaf{margin-bottom:49px!important}
 @media(max-width:650px){
   .cg-living-leaf,main .hero .cg-living-leaf,#companies > .cg-living-leaf{
-    width:clamp(184px,53vw,238px)!important;
+    width:clamp(235px,68vw,300px)!important;
     margin-bottom:36px!important;
   }
   main .hero .cg-living-leaf{margin-bottom:37px!important}
