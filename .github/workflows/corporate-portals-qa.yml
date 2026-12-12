@@ -44,7 +44,8 @@ jobs:
             assert.ok(html.includes('id="portal-root"'),path+' root');
           }
           assert.ok(fs.readFileSync('careers/index.html','utf8').includes('/careers/apply/'));
-          assert.ok(fs.readFileSync('investors/index.html','utf8').includes('/investors/portal/'));
+          assert.ok(fs.readFileSync('investors/index.html','utf8').includes('/investors/inquiries/'));
+          assert.ok(fs.readFileSync('investors/materials/index.html','utf8').includes('/investors/portal/'));
           assert.ok(fs.readFileSync('investors/inquiries/index.html','utf8').includes('id="investor-inquiry"'));
           assert.ok(fs.readFileSync('investors/inquiries/index.html','utf8').includes('/corporate/inquiries.js'));
           assert.ok(fs.readFileSync('corporate/inquiries.js','utf8').includes('corporate_submit_investor_inquiry'));
