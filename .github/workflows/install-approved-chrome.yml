@@ -1,0 +1,65 @@
+name: Install approved ChangeGrows chrome on corporate pages
+on:
+  push:
+    branches:
+      - feat/leaf-art-films
+    paths:
+      - .github/workflows/install-approved-chrome.yml
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  install-approved-master:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/leaf-art-films
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download already-rendered approved 3D chrome masters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p assets/leaf-gallery/renders
+          gh run download 49040610609 \
+            --repo "${{ github.repository }}" \
+            --name changegrows-leaf-master-01-liquid-chrome \
+            --dir assets/leaf-gallery/renders
+          test -s assets/leaf-gallery/renders/01-liquid-chrome.webm
+          test -s assets/leaf-gallery/renders/01-liquid-chrome.mp4
+      - name: Install chrome and localize original company logos
+        run: node scripts/install-approved-chrome.mjs
+      - name: Verify independent site brand assets
+        run: node scripts/corporate-home-qa.mjs
+      - name: Verify gallery assets and three corporate entry points
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync,statSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const manifest=JSON.parse(readFileSync('assets/leaf-gallery/manifest.json','utf8'));
+          assert.equal(manifest.films.length,12);
+          assert.equal(manifest.films[0].rendered,true);
+          for (const ext of ['webm','mp4']) assert.ok(statSync('assets/leaf-gallery/renders/01-liquid-chrome.'+ext).size>100000);
+          for (const page of ['companies','careers','investors']){
+            const h=readFileSync(page+'/index.html','utf8');
+            assert.match(h,/film-player\.js/);
+            assert.match(h,/data-living-leaf/);
+          }
+          console.log('PASS: Companies, Careers, Investors all use approved chrome manifest and media.');
+          NODE
+      - name: Commit approved renders and locally hosted identities
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/leaf-gallery/manifest.json assets/leaf-gallery/renders/01-liquid-chrome.webm assets/leaf-gallery/renders/01-liquid-chrome.mp4 assets/portfolio companies/index.html
+          if git diff --cached --quiet; then
+            echo "Already installed."
+            exit 0
+          fi
+          git commit -m "feat(corporate): publish approved chrome video assets and self-host portfolio images"
+          git push origin HEAD:feat/leaf-art-films
