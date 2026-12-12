@@ -36,3 +36,8 @@
 @keyframes cg-ambient{33%{background:radial-gradient(ellipse,#8572af,transparent 65%)}66%{background:radial-gradient(ellipse,#9b8264,transparent 65%)}}
 @media(prefers-reduced-motion:reduce){.cg-leaf-layer,.cg-leaf-layer::before,.cg-leaf-layer::after,.cg-leaf-ambient{animation:none!important;transition:none!important}}
 @media(max-width:650px){.cg-living-leaf{width:200px;height:120px;margin-bottom:22px}}
+
+/* Canvas-backed miniature scenes preserve the official dual-leaf silhouette. */
+.cg-world-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cg-leaf-scene{background:#102b36}
+@media(prefers-reduced-motion:reduce){.cg-world-canvas{transform:none;animation:none}}
