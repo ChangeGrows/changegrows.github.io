@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const host = document.querySelector('[data-living-leaf]');
-  const epochKey='changegrows.corporate.leaf.start.v1';
+  const epochKey='changegrows.corporate.leaf.start.v2';
   let origin=Date.now();
   try { const saved=Number(sessionStorage.getItem(epochKey)); if(saved>0 && saved<=origin) origin=saved; else sessionStorage.setItem(epochKey,String(origin)); } catch(e) {} 
   document.documentElement.style.setProperty('--cg-spectrum-delay',(-((Date.now()-origin)%24000)/1000)+'s');
@@ -11,7 +11,7 @@
   if (!canvas) return;
   const screen = canvas.getContext('2d', { alpha: true });
   if (!screen) return;
-  const W = 640, H = 373, TAU = Math.PI * 2, PERIOD = 1040;
+  const W = 640, H = 373, TAU = Math.PI * 2, HOLD = 2600, TRANSITION = 1050, PERIOD = HOLD + TRANSITION;
   const scenes = ['autumn','chrome','butterflies','sprout','glass','cosmos','origami','water','fireflies','pixels','puzzle','flowers','cubes','neon','light','liquid'];
   const palette = ['#80d6d3','#b8a4fa','#ffc77e','#e6a9cd','#a6d0ff'];
   const sheets = [document.createElement('canvas'), document.createElement('canvas')];
@@ -117,33 +117,60 @@
   image.onerror=()=>{host.classList.add('is-static');};
   image.src='/assets/changegrows-leaf.svg';
   canvas.width=W;canvas.height=H;
+  // A material remains fully assembled for 2.6 seconds, then transforms for 1.05 seconds.
+  // The clock is shared through sessionStorage, so switching corporate pages does not
+  // restart the loop or flash a new frame.
   function render(now){
     if(!running)return;
-    const elapsed=(Date.now()-origin)%(PERIOD*scenes.length),index=Math.floor(elapsed/PERIOD),p=(elapsed%PERIOD)/PERIOD;
-    const name=scenes[index],t=(Date.now()-origin)/1000, q=Math.sin(Math.PI*p), spread=q*q;
+    const elapsed=(Date.now()-origin)%(PERIOD*scenes.length);
+    const index=Math.floor(elapsed/PERIOD);
+    const local=elapsed%PERIOD;
+    const name=scenes[index],next=scenes[(index+1)%scenes.length];
+    const t=(Date.now()-origin)/1000;
     screen.clearRect(0,0,W,H);
-    // Independent physical fragments, never clipped to the logo.
-    const sx=.72,sy=.72,ox=W*.14,oy=H*.14;
-    if(name==='glass'||name==='chrome'||name==='liquid'||name==='light'){
-      paint(painters[0],name,t);
-      screen.save();screen.translate(W/2,H/2);screen.rotate(Math.sin(p*TAU)*.14);
-      screen.scale(sx*(1-.36*spread),sy*(1+.12*spread));
-      screen.drawImage(sheets[0],-W/2,-H/2);screen.restore();
+
+    // Always paint the whole real leaf silhouette; it never collapses to sparse dots.
+    // The mask is applied to the material itself, not to arbitrary decorations outside.
+    const enteringTransition=local>=HOLD;
+    const u=enteringTransition?(local-HOLD)/TRANSITION:0;
+    const ease=u*u*(3-2*u);
+    paint(painters[0],name,t);
+    if(enteringTransition)paint(painters[1],next,t);
+
+    screen.save();
+    screen.translate(W/2,H/2);
+    screen.scale(.72,.72);
+    screen.translate(-W/2,-H/2);
+    screen.drawImage(sheets[0],0,0);
+    if(enteringTransition){
+      screen.globalAlpha=ease;
+      screen.drawImage(sheets[1],0,0);
     }
-    const step=name==='pixels'||name==='cubes'||name==='puzzle'||name==='origami'?4:2;
-    for(let i=0;i<points.length;i+=step){
-      const a=points[i],r=seed(i,9),angle=seed(i,8)*TAU;
-      let x=ox+a.x*sx+Math.cos(angle)*spread*(25+r*95),y=oy+a.y*sy+Math.sin(angle)*spread*(20+r*70);
-      const size=2.1+r*2.6,col=palette[Math.floor(seed(i,7)*5)];
-      if(name==='sprout'){x=W/2+(x-W/2)*(1-.92*spread);y=y+(H*.86-y)*spread;}
-      if(name==='autumn'){x+=spread*65;y-=spread*25;petal(screen,x,y,size*(1+spread),angle+p*3,['#e9a34c','#cf6738','#f8d88a'][i%3]);}
-      else if(name==='butterflies'){butterfly(screen,x,y,size*(1+spread*.8),t,col);}
-      else if(name==='origami'||name==='puzzle'||name==='cubes'||name==='pixels'){
-        screen.save();screen.translate(x,y);screen.rotate(angle*spread);screen.fillStyle=col;screen.fillRect(-size,-size,size*2,size*2);screen.restore();
-      }else if(name==='flowers'||name==='sprout'){petal(screen,x,y,size*1.5,angle,['#a8e9a4','#e5a7d5','#f9d995'][i%3]);}
-      else if(name==='fireflies'||name==='cosmos'||name==='neon'){dot(screen,x,y,size*.65,name==='fireflies'?'#eaff91':col);}
-      else if(name==='water'||name==='chrome'||name==='glass'||name==='liquid'||name==='light'){
-        if(spread>.08||name==='water'){const g=screen.createRadialGradient(x-size*.3,y-size*.4,.1,x,y,size*1.5);g.addColorStop(0,'#ffffff');g.addColorStop(.4,name==='chrome'?'#b6c5d8':'#8ad9f0');g.addColorStop(1,'#344c8b55');dot(screen,x,y,size*(.7+spread),g);}
+    screen.restore();
+    screen.globalAlpha=1;
+
+    // Material-specific motion occurs only in the FINAL part of a transition,
+    // never for an entire scene; use a small controlled burst to keep the shape.
+    if(enteringTransition && u>.46 && u<.96){
+      const burst=Math.sin(Math.PI*(u-.46)/.5);
+      const amount=Math.max(0,burst)*.55;
+      const mode=name==='butterflies'?'butterfly':name==='autumn'?'leaf':name==='pixels'?'pixel':name==='fireflies'?'firefly':name==='water'?'drop':name==='origami'?'paper':null;
+      if(mode && points.length){
+        screen.save();screen.globalAlpha=amount;
+        const n=mode==='pixel'?88:65;
+        for(let i=0;i<n;i++){
+          const pt=points[Math.floor(seed(i,14)*points.length)];
+          const angle=seed(i,12)*TAU,displacement=(8+seed(i,11)*30)*amount;
+          const x=W*.14+pt.x*.72+Math.cos(angle)*displacement;
+          const y=H*.14+pt.y*.72+Math.sin(angle)*displacement;
+          const size=1.4+seed(i,5)*2;
+          const col=palette[i%5];
+          if(mode==='butterfly')butterfly(screen,x,y,size*1.6,t,col);
+          else if(mode==='leaf'||mode==='paper')petal(screen,x,y,size*1.6,angle+t,col);
+          else if(mode==='pixel'){screen.fillStyle=col;screen.fillRect(x,y,size*2,size*2);}
+          else dot(screen,x,y,size,mode==='firefly'?'#fff1a1':col);
+        }
+        screen.restore();
       }
     }
     raf=requestAnimationFrame(render);
