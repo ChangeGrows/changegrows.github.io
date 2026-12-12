@@ -11,11 +11,11 @@ const layers=[document.createElement('div'),document.createElement('div')];
 layers.forEach((el,i)=>{el.className='cg-gallery-layer';el.dataset.galleryLayer=String(i);el.setAttribute('aria-hidden','true');host.appendChild(el)});
 function clear(){window.clearTimeout(timer);timer=0}
 function retire(layer){for(const video of layer.querySelectorAll('video')){video.pause();video.removeAttribute('src');video.load()}layer.replaceChildren()}
-function sculpturalScene(){
+function sculpturalScene(film){
  const canvas=document.createElement('canvas');canvas.width=1030;canvas.height=600;canvas.className='cg-gallery-artwork';canvas.setAttribute('aria-hidden','true');
- const ctx=canvas.getContext('2d');const palette=['#ff735d','#ffbd42','#7c6cff','#28b9ff','#20cbb0','#f75ba9'];
+ const ctx=canvas.getContext('2d');const palettes=[['#ff735d','#ffbd42','#7c6cff','#28b9ff','#20cbb0','#f75ba9'],['#86e9ff','#a88bff','#ffffff'],['#f6e1ba','#dba54a','#fff8e9'],['#ff8c55','#b94d29','#ffc58a'],['#ef335e','#335fff','#f8cc35'],['#f8a9df','#b4a5ff','#ffe1b0']];const scene=Number(film.id.slice(0,2))-1;const palette=palettes[scene%palettes.length];
  let seed=71;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
- const shapes=Array.from({length:145},(_,i)=>({x:rand()*1030,y:rand()*600,r:18+rand()*65,c:palette[i%6],a:rand()*6.28,k:i%4,p:rand()*6.28}));
+ const shapes=Array.from({length:145},(_,i)=>({x:rand()*1030,y:rand()*600,r:18+rand()*65,c:palette[i%palette.length],a:rand()*6.28,k:(i+scene)%4,p:rand()*6.28}));
  let frame=0,start=performance.now();
  function draw(now){
  if(!canvas.isConnected){if(now-start<1000)frame=requestAnimationFrame(draw);return}
@@ -41,7 +41,7 @@ function sculpturalScene(){
 }
 
 function makeMedia(film) {
- if(film.id==='01-liquid-chrome')return sculpturalScene();
+ if(film.id==='01-liquid-chrome')return sculpturalScene(film);
  const node=document.createElement(film.rendered?'video':'img');
  node.className='cg-gallery-artwork';node.setAttribute('aria-hidden','true');
  if(film.rendered){
@@ -73,12 +73,12 @@ function advance(){
   layers[back].classList.add('is-active');layers[front].classList.remove('is-active');
   front=back;index=next;host.dataset.galleryScene=film.id;
   host.style.setProperty('--cg-leaf-glow',film.glow||'#c2b4dd');
-  clear();timer=setTimeout(advance,Math.max(2200,film.seconds*1000));
+  clear();timer=setTimeout(advance,Math.max(1000,film.seconds*1000));
   // Allow a full crossfade before removing outgoing media.
-  setTimeout(()=>{if(front===back)retire(layers[1-back])},1150);
+  setTimeout(()=>{if(front===back)retire(layers[1-back])},420);
  });
 }
-function resume(){if(disposed||!visible||!onscreen||reduce.matches||!films.length)return;clear();for(const v of layers[front].querySelectorAll('video'))v.play().catch(()=>{});timer=setTimeout(advance,Math.max(2200,films[index].seconds*1000))}
+function resume(){if(disposed||!visible||!onscreen||reduce.matches||!films.length)return;clear();for(const v of layers[front].querySelectorAll('video'))v.play().catch(()=>{});timer=setTimeout(advance,Math.max(1000,films[index].seconds*1000))}
 function pause(){clear();for(const layer of layers)for(const v of layer.querySelectorAll('video'))v.pause()}
 fetch('/assets/leaf-gallery/manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('gallery manifest '+r.status);return r.json()}).then(manifest=>{
  films=(manifest.films||[]).filter(f=>f.poster&&f.seconds>0);
