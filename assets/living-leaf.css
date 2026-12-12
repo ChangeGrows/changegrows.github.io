@@ -9,3 +9,18 @@
 @media(prefers-reduced-motion:reduce){.cg-leaf-fallback,.cg-material-canvas{transition:none}}
 
 .cg-living-leaf{width:min(46vw,310px);margin-bottom:20px}@media(max-width:650px){.cg-living-leaf{width:min(66vw,245px)}}
+
+/* Kinetic material studies — art direction shared by Companies, Careers, Investors only. */
+.cg-living-leaf.cg-kinetic-ready{--cg-leaf-glow:#b9e6ff;transform:translateZ(0)}
+.cg-living-leaf.cg-kinetic-ready::before{
+ inset:-16%;opacity:.33;filter:blur(31px);
+ background:radial-gradient(ellipse at 48% 54%,var(--cg-leaf-glow),transparent 70%);
+ transition:background-color .28s ease,opacity .28s ease;
+}
+.cg-living-leaf.cg-kinetic-ready canvas.cg-kinetic-canvas{
+ filter:drop-shadow(0 13px 20px rgba(0,0,0,.24)) drop-shadow(0 0 18px color-mix(in srgb,var(--cg-leaf-glow) 18%,transparent));
+ transform:translateZ(0);backface-visibility:hidden;
+}
+@media(prefers-reduced-motion:reduce){
+ .cg-living-leaf.cg-kinetic-ready::before,.cg-living-leaf.cg-kinetic-ready canvas{transition:none!important}
+}
