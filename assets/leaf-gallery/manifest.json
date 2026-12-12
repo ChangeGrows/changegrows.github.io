@@ -1,5 +1,5 @@
 {
-  "version": "gallery-3-fast",
+  "version": "gallery-4-thirty",
   "leaf": "/assets/changegrows-leaf.svg",
   "loop": true,
   "transitionMs": 300,
@@ -112,6 +112,276 @@
       "poster": "/assets/leaf-gallery/12-family-tree.svg",
       "webm": "/assets/leaf-gallery/renders/12-family-tree.webm",
       "mp4": "/assets/leaf-gallery/renders/12-family-tree.mp4"
+    },
+    {
+      "id": "13-orbit-pearls",
+      "title": "Orbit pearls",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/01-liquid-chrome.svg",
+      "motion": 0,
+      "colors": [
+        "#101832",
+        "#70dfff",
+        "#f8b5ff",
+        "#fff"
+      ],
+      "glow": "#70dfff"
+    },
+    {
+      "id": "14-pixel-mosaic",
+      "title": "Pixel mosaic",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/02-opal-refraction.svg",
+      "motion": 1,
+      "colors": [
+        "#26102c",
+        "#ff8b64",
+        "#f9d23c",
+        "#a18aff"
+      ],
+      "glow": "#ff8b64"
+    },
+    {
+      "id": "15-orbital-rings",
+      "title": "Orbital rings",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/03-kintsugi-porcelain.svg",
+      "motion": 2,
+      "colors": [
+        "#071d26",
+        "#20d8bd",
+        "#a8f7ff",
+        "#4b78ff"
+      ],
+      "glow": "#20d8bd"
+    },
+    {
+      "id": "16-prism-fragments",
+      "title": "Prism fragments",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/04-rose-copper.svg",
+      "motion": 3,
+      "colors": [
+        "#31152d",
+        "#ff74a5",
+        "#ffba68",
+        "#f6e4ff"
+      ],
+      "glow": "#ff74a5"
+    },
+    {
+      "id": "17-ribbon-currents",
+      "title": "Ribbon currents",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/05-cathedral-glass.svg",
+      "motion": 4,
+      "colors": [
+        "#13112e",
+        "#b7a1ff",
+        "#ff77bb",
+        "#68d8ff"
+      ],
+      "glow": "#b7a1ff"
+    },
+    {
+      "id": "18-light-circuitry",
+      "title": "Light circuitry",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
+      "motion": 5,
+      "colors": [
+        "#08231b",
+        "#70ffab",
+        "#e9ffae",
+        "#36bdb4"
+      ],
+      "glow": "#70ffab"
+    },
+    {
+      "id": "19-honeycomb-lattice",
+      "title": "Honeycomb lattice",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/07-first-bloom.svg",
+      "motion": 6,
+      "colors": [
+        "#101832",
+        "#70dfff",
+        "#f8b5ff",
+        "#fff"
+      ],
+      "glow": "#70dfff"
+    },
+    {
+      "id": "20-flower-burst",
+      "title": "Flower burst",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/08-city-awakens.svg",
+      "motion": 7,
+      "colors": [
+        "#26102c",
+        "#ff8b64",
+        "#f9d23c",
+        "#a18aff"
+      ],
+      "glow": "#ff8b64"
+    },
+    {
+      "id": "21-neon-arcs",
+      "title": "Neon arcs",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/09-lights-at-home.svg",
+      "motion": 8,
+      "colors": [
+        "#071d26",
+        "#20d8bd",
+        "#a8f7ff",
+        "#4b78ff"
+      ],
+      "glow": "#20d8bd"
+    },
+    {
+      "id": "22-solar-beads",
+      "title": "Solar beads",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/10-constellation.svg",
+      "motion": 9,
+      "colors": [
+        "#31152d",
+        "#ff74a5",
+        "#ffba68",
+        "#f6e4ff"
+      ],
+      "glow": "#ff74a5"
+    },
+    {
+      "id": "23-candy-blocks",
+      "title": "Candy blocks",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/11-crystal-prism.svg",
+      "motion": 10,
+      "colors": [
+        "#13112e",
+        "#b7a1ff",
+        "#ff77bb",
+        "#68d8ff"
+      ],
+      "glow": "#b7a1ff"
+    },
+    {
+      "id": "24-glass-loops",
+      "title": "Glass loops",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/12-family-tree.svg",
+      "motion": 11,
+      "colors": [
+        "#08231b",
+        "#70ffab",
+        "#e9ffae",
+        "#36bdb4"
+      ],
+      "glow": "#70ffab"
+    },
+    {
+      "id": "25-paper-geometry",
+      "title": "Paper geometry",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/01-liquid-chrome.svg",
+      "motion": 12,
+      "colors": [
+        "#101832",
+        "#70dfff",
+        "#f8b5ff",
+        "#fff"
+      ],
+      "glow": "#70dfff"
+    },
+    {
+      "id": "26-ocean-ribbons",
+      "title": "Ocean ribbons",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/02-opal-refraction.svg",
+      "motion": 13,
+      "colors": [
+        "#26102c",
+        "#ff8b64",
+        "#f9d23c",
+        "#a18aff"
+      ],
+      "glow": "#ff8b64"
+    },
+    {
+      "id": "27-fiber-optics",
+      "title": "Fiber optics",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/03-kintsugi-porcelain.svg",
+      "motion": 14,
+      "colors": [
+        "#071d26",
+        "#20d8bd",
+        "#a8f7ff",
+        "#4b78ff"
+      ],
+      "glow": "#20d8bd"
+    },
+    {
+      "id": "28-crystal-lattice",
+      "title": "Crystal lattice",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/04-rose-copper.svg",
+      "motion": 15,
+      "colors": [
+        "#31152d",
+        "#ff74a5",
+        "#ffba68",
+        "#f6e4ff"
+      ],
+      "glow": "#ff74a5"
+    },
+    {
+      "id": "29-midnight-blossoms",
+      "title": "Midnight blossoms",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/05-cathedral-glass.svg",
+      "motion": 16,
+      "colors": [
+        "#13112e",
+        "#b7a1ff",
+        "#ff77bb",
+        "#68d8ff"
+      ],
+      "glow": "#b7a1ff"
+    },
+    {
+      "id": "30-aurora-arcs",
+      "title": "Aurora arcs",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
+      "motion": 17,
+      "colors": [
+        "#08231b",
+        "#70ffab",
+        "#e9ffae",
+        "#36bdb4"
+      ],
+      "glow": "#70ffab"
     }
   ]
 }
