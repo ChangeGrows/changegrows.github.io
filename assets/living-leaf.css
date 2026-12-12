@@ -7,3 +7,5 @@
 .cg-living-leaf.is-ready .cg-material-canvas{opacity:1}
 @media(max-width:650px){.cg-living-leaf{width:min(76vw,315px);margin-bottom:27px}}
 @media(prefers-reduced-motion:reduce){.cg-leaf-fallback,.cg-material-canvas{transition:none}}
+
+.cg-living-leaf{width:min(46vw,310px);margin-bottom:20px}@media(max-width:650px){.cg-living-leaf{width:min(66vw,245px)}}
