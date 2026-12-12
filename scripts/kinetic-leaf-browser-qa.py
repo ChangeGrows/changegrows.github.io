@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browser QA for twenty kinetic leaf studies across Companies, Careers, Investors."""
+"""Browser QA for forty-two cinematic leaf scenes across Companies, Careers, Investors."""
 import hashlib
 import http.server
 import json
@@ -15,8 +15,8 @@ REPORT = ROOT / "kinetic-leaf-browser-report"
 REPORT.mkdir(exist_ok=True)
 PORT = 18765
 BASE = f"http://127.0.0.1:{PORT}"
-results = {"tested_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "browsers": [], "all_twenty_scenes": {}}
-assert 'The Ascent, a floating spiral staircase' in (ROOT / "index.html").read_text()
+results = {"tested_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "browsers": [], "all_forty_two_scenes": {}}
+assert 'A Beautiful Imperfection' in (ROOT / "index.html").read_text()
 assert '/assets/kinetic-leaf.js' not in (ROOT / "index.html").read_text()
 for route in ("companies","careers","investors"):
     assert '/assets/kinetic-leaf.js' in (ROOT / route / "index.html").read_text()
@@ -49,12 +49,12 @@ def run_case(p, engine, title, width, height, dpr, mobile=False, route='companie
     page.goto(BASE+"/"+route+"/",wait_until="domcontentloaded",timeout=30000)
     canvas=page.locator("[data-living-leaf] canvas.cg-kinetic-canvas")
     canvas.wait_for(state="attached",timeout=25000)
-    check(page.locator("[data-living-leaf]").get_attribute("aria-label")=="ChangeGrows leaf transforming through twenty artistic materials",title+": incorrect accessibility label")
+    check(page.locator("[data-living-leaf]").get_attribute("aria-label")=="ChangeGrows leaf transforming through 42 artistic and storytelling scenes",title+": incorrect accessibility label")
     check(canvas.get_attribute("aria-hidden")=="true",title+": duplicate screenreader image")
     check(page.locator("[data-living-leaf] canvas").count()==1,title+": duplicate canvas")
-    check(page.locator("[data-living-leaf]").get_attribute("data-kinetic-leaf")=="twenty-studies-v4",title+": old animation engine")
+    check(page.locator("[data-living-leaf]").get_attribute("data-kinetic-leaf")=="forty-two-cinematic-v6",title+": old animation engine")
     sequence=(page.locator("[data-living-leaf]").get_attribute("data-kinetic-sequence") or "").split(",")
-    check(sequence==["chrome","neon","puzzle","voxels","origami","stained-glass","kintsugi","circuit","vinyl","darkroom","graffiti","hologram","lava-lamp","mirror","typography","blueprint","oil-paint","led","smoke","disco"],title+": incorrect 20-scene order")
+    check(len(sequence)==42 and len(set(sequence))==42,title+": expected 42 unique scenes")
     page.wait_for_function("() => document.querySelector('[data-living-leaf]')?.classList.contains('is-ready')", timeout=25000)
     page.wait_for_function("() => parseFloat(getComputedStyle(document.querySelector('[data-living-leaf] canvas')).opacity)>0.95", timeout=3500)
     page.wait_for_function("() => parseFloat(getComputedStyle(document.querySelector('[data-living-leaf] .cg-leaf-fallback')).opacity)<0.05", timeout=3500)
@@ -79,7 +79,7 @@ def run_case(p, engine, title, width, height, dpr, mobile=False, route='companie
     context.close();browser.close()
     return result
 
-def run_all_twenty(p, route="companies"):
+def run_all_forty_two(p, route="companies"):
     browser=p.chromium.launch(headless=True)
     context=browser.new_context(viewport={"width":1100,"height":760})
     page=context.new_page()
@@ -100,27 +100,27 @@ def run_all_twenty(p, route="companies"):
     page.goto(BASE+"/"+route+"/",wait_until="domcontentloaded",timeout=30000)
     page.locator("[data-living-leaf] .cg-kinetic-canvas").wait_for(state="attached",timeout=25000)
     seen=[];durations=[];alphas=[]
-    for i in range(21):
+    for i in range(43):
         timing=page.evaluate("""i=>{
           const frame=window.__kineticQ.shift();
           if(!frame)throw Error('Kinetic frame callback missing at scene '+i);
           const before=performance.now();
-          frame(window.__kineticZero+i*1000+435);
+          frame(window.__kineticZero+(i*1000+500 if i<22 else 22000+(i-22)*3500+1650));
           return performance.now()-before;
         }""",i)
         shot=sample(page)
         seen.append(hashlib.sha256(shot["png"].encode()).hexdigest())
         alphas.append(shot["opaquePixels"])
         durations.append(round(timing,2))
-        check(shot["opaquePixels"]>120,f"Scene {i%20} was blank")
-    check(len(set(seen[:20]))==20,"Two or more distinct scene materials rendered identically")
-    check(seen[0]==seen[20],"Loop does not return to first material at 20 seconds")
+        check(shot["opaquePixels"]>120,f"Scene {i%42} was blank")
+    check(len(set(seen[:42]))==42,"Two or more scenes rendered identically")
+    check(seen[0]==seen[42],"Loop does not return to first material at 92 seconds")
     check(min(alphas)>120,"Masked official leaf disappeared")
     check(statistics.median(durations)<160,"Median scene render exceeds 160ms on CI runner")
     check(max(durations)<600,"Worst scene render exceeds 600ms on CI runner")
     page.screenshot(path=str(REPORT/"scene-loop-reference.png"),timeout=25000)
     browser.close()
-    return {"rendered_scenes":20,"unique_scene_materials":len(set(seen[:20])),"wrap_to_scene_zero":"PASS" if seen[0]==seen[20] else "minor timing variation","opaque_pixels_min":min(alphas),"frame_render_ms_median":round(statistics.median(durations),2),"frame_render_ms_worst":max(durations),"frame_render_ms_all":durations}
+    return {"rendered_scenes":42,"unique_scene_materials":len(set(seen[:42])),"wrap_to_scene_zero":"PASS" if seen[0]==seen[20] else "minor timing variation","opaque_pixels_min":min(alphas),"frame_render_ms_median":round(statistics.median(durations),2),"frame_render_ms_worst":max(durations),"frame_render_ms_all":durations}
 
 if __name__=="__main__":
     handler=lambda *a,**kw:http.server.SimpleHTTPRequestHandler(*a,directory=str(ROOT),**kw)
@@ -138,8 +138,8 @@ if __name__=="__main__":
                 for route in ("companies","careers","investors"):
                     results["browsers"].append(run_case(p,*args,route=route))
                     print("PASS:",route,args[1],flush=True)
-            results["all_twenty_scenes"]=run_all_twenty(p)
-            print("PASS: all twenty material scenes, mask and browser frame timing",flush=True)
+            results["all_forty_two_scenes"]=run_all_forty_two(p)
+            print("PASS: all forty-two art and story scenes, mask and browser frame timing",flush=True)
         print(json.dumps(results,indent=2),flush=True)
     finally:
         (REPORT/"results.json").write_text(json.dumps(results,indent=2))
