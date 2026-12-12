@@ -1,0 +1,34 @@
+name: Verify independent ChangeGrows homepage
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'companies/index.html'
+      - 'careers/index.html'
+      - 'investors/index.html'
+      - 'assets/changegrows-leaf.svg'
+      - 'scripts/corporate-home-qa.mjs'
+      - '.github/workflows/corporate-home-qa.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'companies/index.html'
+      - 'careers/index.html'
+      - 'investors/index.html'
+      - 'assets/changegrows-leaf.svg'
+      - 'scripts/corporate-home-qa.mjs'
+      - '.github/workflows/corporate-home-qa.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Boho eyes, Buzzi and local brand assets
+        run: node scripts/corporate-home-qa.mjs
