@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real browser QA for the independent ChangeGrows kinetic leaf homepage."""
+"""Browser QA for twenty kinetic leaf studies across Companies, Careers, Investors."""
 import hashlib
 import http.server
 import json
@@ -52,9 +52,11 @@ def run_case(p, engine, title, width, height, dpr, mobile=False, route='companie
     check(page.locator("[data-living-leaf]").get_attribute("aria-label")=="ChangeGrows leaf transforming through twenty artistic materials",title+": incorrect accessibility label")
     check(canvas.get_attribute("aria-hidden")=="true",title+": duplicate screenreader image")
     check(page.locator("[data-living-leaf] canvas").count()==1,title+": duplicate canvas")
-    page.wait_for_timeout(200)
-    check(float(canvas.evaluate("(el)=>getComputedStyle(el).opacity"))>.95,title+": canvas invisible")
-    check(float(page.locator(".cg-leaf-fallback").evaluate("(el)=>getComputedStyle(el).opacity"))<.05,title+": fallback visible")
+    check(page.locator("[data-living-leaf]").get_attribute("data-kinetic-leaf")=="twenty-studies-v2",title+": old animation engine")
+    check(len((page.locator("[data-living-leaf]").get_attribute("data-kinetic-sequence") or "").split(","))==20,title+": incorrect study count")
+    page.wait_for_function("() => document.querySelector('[data-living-leaf]')?.classList.contains('is-ready')", timeout=25000)
+    page.wait_for_function("() => parseFloat(getComputedStyle(document.querySelector('[data-living-leaf] canvas')).opacity)>0.95", timeout=3500)
+    page.wait_for_function("() => parseFloat(getComputedStyle(document.querySelector('[data-living-leaf] .cg-leaf-fallback')).opacity)<0.05", timeout=3500)
     rect=canvas.bounding_box()
     check(rect is not None and rect["width"]>=150 and rect["height"]>=150,title+": canvas not visible")
     frame_1=sample(page)
@@ -111,6 +113,7 @@ def run_all_twenty(p, route="companies"):
         durations.append(round(timing,2))
         check(shot["opaquePixels"]>120,f"Scene {i%20} was blank")
     check(len(set(seen[:20]))==20,"Two or more distinct scene materials rendered identically")
+    check(seen[0]==seen[20],"Loop does not return to first material at 20 seconds")
     check(min(alphas)>120,"Masked official leaf disappeared")
     check(statistics.median(durations)<160,"Median scene render exceeds 160ms on CI runner")
     check(max(durations)<600,"Worst scene render exceeds 600ms on CI runner")
