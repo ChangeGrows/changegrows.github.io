@@ -65,9 +65,22 @@ case'hourglass':{
 bg('#333044','#b68e73');ctx.strokeStyle='#f0d9be';ctx.lineWidth=4;path([[106,28],[214,28],[130,164],[190,164],[106,28]],'#f0d9be',2);path([[214,28],[106,164],[214,164]],'#f0d9be',2);for(let i=0;i<105;i++){const q=seeded(i,1),yy=22+((q*120+t*32)%145),xx=160+Math.sin(yy*.02+i)*Math.max(2,Math.abs(yy-95)*.46)*seeded(i,2);circle(xx,yy,1,'#ffe0a5bb')}break}
 }
 }
-const duration=3000;
-function render(now){if(!active)return;const elapsed=now-started;let scene=Math.floor(elapsed/duration)%themes.length;const nextIndex=(scene+1)%themes.length;const progress=(elapsed%duration)/duration;ctx.save();draw(themes[scene][0],elapsed/1000,progress);if(progress>.79){ctx.globalAlpha=(progress-.79)/.21;draw(themes[nextIndex][0],(elapsed+duration)/1000,progress);ctx.globalAlpha=1}ctx.restore();frame=requestAnimationFrame(render)}
-function stop(){active=false;cancelAnimationFrame(frame)}
+// Sample the actual corporate SVG, then release its colored fragments into open space.
+const escapeCanvas=document.createElement('canvas');escapeCanvas.className='cg-leaf-escape';escapeCanvas.setAttribute('aria-hidden','true');root.appendChild(escapeCanvas);
+const ew=480,eh=320;escapeCanvas.width=ew*2;escapeCanvas.height=eh*2;const ec=escapeCanvas.getContext('2d');ec.scale(2,2);
+const mask=document.createElement('canvas');mask.width=W;mask.height=H;const mc=mask.getContext('2d',{willReadFrequently:true});
+const logo=new Image();let points=[];logo.onload=()=>{const s=Math.min(W/logo.naturalWidth,H/logo.naturalHeight),w=logo.naturalWidth*s,h=logo.naturalHeight*s;mc.drawImage(logo,(W-w)/2,(H-h)/2,w,h);const d=mc.getImageData(0,0,W,H).data;for(let y=2;y<H;y+=4)for(let x=2;x<W;x+=4)if(d[(y*W+x)*4+3]>180)points.push({x,y,i:points.length});};logo.src='/assets/changegrows-leaf.svg';
+const lengths=[1800,2200,1650,2400,1900,2200,1800,2000,1600,2400,1900,2100,2300,1650,2500,2000,2300,1800,2000,2200];
+const total=lengths.reduce((a,b)=>a+b,0);
+const modes=['butterfly','water','firefly','petal','water','pixel','paper','paper','spark','spark','water','ink','star','spark','seed','petal','star','firefly','spark','sand'];
+function scatter(p,scene,time){ec.clearRect(0,0,ew,eh);if(!points.length||p<=0)return;const mode=modes[scene],ease=p*p*(3-2*p);const source=ctx.getImageData(0,0,W*2,H*2).data;
+for(const q of points){const i=q.i,r=seeded(i,11),v=seeded(i,12),angle=seeded(i,13)*TAU;const x=80+q.x+Math.cos(angle)*ease*(22+v*80)+(mode==='petal'||mode==='sand'?ease*70:0),y=60+q.y+Math.sin(angle)*ease*(18+r*60)-(mode==='firefly'||mode==='butterfly'?ease*35:0);const off=((q.y*2)*W*2+q.x*2)*4;ec.fillStyle='rgb('+source[off]+','+source[off+1]+','+source[off+2]+')';ec.globalAlpha=Math.min(1,(1-p)*2.7);ec.save();ec.translate(x,y);ec.rotate(angle+ease*2);const size=1.5+r*2.3;
+if(mode==='butterfly'){ec.beginPath();ec.ellipse(-size*.65,0,size*.75,size*(.55+.4*Math.abs(Math.sin(time*12+i))),0,0,TAU);ec.ellipse(size*.65,0,size*.75,size*.8,0,0,TAU);ec.fill()}
+else if(mode==='petal'||mode==='seed'){ec.beginPath();ec.ellipse(0,0,size*1.6,size*.65,0,0,TAU);ec.fill()}
+else if(mode==='paper'||mode==='pixel'){ec.fillRect(-size,-size,size*2,size*2)}
+else{ec.beginPath();ec.arc(0,0,size*(mode==='water'?1.15:.75),0,TAU);ec.fill()}ec.restore()}ec.globalAlpha=1}
+function render(now){if(!active)return;let elapsed=(now-started)%total,scene=0;while(elapsed>=lengths[scene])elapsed-=lengths[scene++];const progress=elapsed/lengths[scene],t=elapsed/1000;draw(themes[scene][0],t,progress);let p=0;if(progress>.62)p=(progress-.62)/.38;else if(progress<.19)p=1-progress/.19;stage.style.opacity=String(points.length?Math.max(0,1-p*2.4):1);scatter(p,scene,t);frame=requestAnimationFrame(render)}
+function stop(){active=false;cancelAnimationFrame(frame);stage.style.opacity='1';ec.clearRect(0,0,ew,eh)}
 function start(){stop();if(!reduced.matches&&!document.hidden){active=true;started=performance.now();frame=requestAnimationFrame(render)}else{draw('beginnings',1,0)}}
 reduced.addEventListener?.('change',start);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});start();
