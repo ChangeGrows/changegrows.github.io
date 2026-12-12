@@ -119,6 +119,11 @@ def setup(film,frames,fps):
     scene=bpy.context.scene
     scene.render.engine='CYCLES'
     scene.cycles.samples=48
+    # Debian/Ubuntu Blender packages may be built without OpenImageDenoiser.
+    try:bpy.context.view_layer.cycles.use_denoising=False
+    except (AttributeError,TypeError):pass
+    try:scene.cycles.use_denoising=False
+    except (AttributeError,TypeError):pass
     scene.render.film_transparent=True
     scene.render.resolution_x=1030
     scene.render.resolution_y=600
