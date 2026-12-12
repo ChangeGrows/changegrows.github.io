@@ -11,7 +11,6 @@
   if(!ctx)return;
   const W=824,H=480,CX=W*.5,CY=H*.52,TAU=Math.PI*2,HOLD=2650,CHANGE=1750,STEP=HOLD+CHANGE;
   const stories=['prism','chrome','origami','butterfly','koi','dandelion'];
-  const palette=['#68e5dc','#e7b8fd','#ffbd88','#a5e6ba','#a3c7ff','#f7a4c2'];
   const clockKey='changegrows.living-leaf.directed.v1';
   let epoch=Date.now(),active=false,raf=0,last=-Infinity,loaded=false,lastPalette=-1;
   try{const saved=Number(sessionStorage.getItem(clockKey));if(saved>0&&saved<=epoch)epoch=saved;else sessionStorage.setItem(clockKey,String(epoch))}catch(e){}
@@ -134,18 +133,6 @@
       ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=.25;ctx.drawImage(surface,Math.sin(time)*5,-2);ctx.restore();
     }
   }
-  function blossomTransition(p,time){
-    const q=ease(p);
-    scene('garden',time);
-    ctx.save();ctx.globalAlpha=q;for(let i=0;i<17;i++){let x=240+i*22+Math.sin(time*1.3+i)*14;
-      let y=280-Math.sin(q*Math.PI)*45-Math.cos(time*.6+i)*12;
-      livingFlower(x,y,10+hash(i,11)*7,Math.sin(q*Math.PI)*.92,time,i);
-    }ctx.restore();
-    // Pressed flower petals become pools of wet watercolor pigment.
-    if(p>.4){const v=ease((p-.4)/.6);source('watercolor',time);ctx.save();
-      ctx.beginPath();ctx.ellipse(CX,CY,W*.75*v,H*.80*v,0,0,TAU);ctx.clip();ctx.drawImage(surface,0,0);ctx.restore();
-    }
-  }
   function fracture(time,p){
     source('prism',time);
     const u=ease(p),count=9;
@@ -202,50 +189,6 @@
       ctx.restore();
     }
   }
-  function butterflyToGarden(time,p){
-    const q=ease(p);
-    // Wings really flap and lift as a butterfly, then settle into botanical leaves.
-    if(p<.52){const fly=ease(p/.52);ctx.save();ctx.translate(0,-fly*60);ctx.scale(1,1-fly*.09);butterflyScene(time,1+fly*.3);ctx.restore()}
-    else{
-      const grow=ease((p-.52)/.48);
-      // The same butterfly lifts away while the actual garden artwork
-      // grows upward from the stem. The last frame equals the next hold.
-      ctx.save();ctx.globalAlpha=1-ease((p-.52)/.40);
-      ctx.translate(0,-60-grow*80);butterflyScene(time);ctx.restore();
-      ctx.save();ctx.beginPath();ctx.rect(0,H*(1-grow),W,H*grow);ctx.clip();
-      scene('garden',time);ctx.restore();
-    }
-  }
-  function watercolorToStars(time,p){
-    const q=ease(p);
-    // Pigment follows long curling ink ribbons before crystallizing into light.
-    source('watercolor',time);
-    ctx.save();ctx.globalAlpha=1-q;
-    ctx.translate(CX,CY);ctx.rotate(q*.14);ctx.scale(1-q*.13,1-q*.08);ctx.translate(-CX,-CY);ctx.drawImage(surface,0,0);ctx.restore();
-    source('starlight',time);
-    ctx.save();ctx.beginPath();ctx.arc(CX,CY,Math.max(.1,W*.8*q),0,TAU);ctx.clip();ctx.drawImage(surface,0,0);ctx.restore();
-    if(q>.10&&q<.95)for(let i=0;i<23;i++){const angle=i*2.399+time*.1,r=105+q*210*hash(i,4);
-      const x=CX+Math.cos(angle)*r,y=CY+Math.sin(angle)*r*.6;
-      stroke(ctx,[[x-4,y],[x+4,y]],'#f8ebff88',1.8);
-    }
-  }
-  function starsToGlass(time,p){
-    const q=ease(p);
-    source('starlight',time);
-    const sections=12;
-    for(let i=0;i<sections;i++){
-      let a=(i/sections)*TAU;
-      ctx.save();ctx.translate(CX,CY);ctx.rotate(q*.17);ctx.translate(-CX,-CY);
-      ctx.beginPath();ctx.moveTo(CX,CY);ctx.arc(CX,CY,530,a,a+TAU/sections+.002);ctx.closePath();ctx.clip();
-      ctx.globalAlpha=1-q;ctx.drawImage(surface,0,0);ctx.restore();
-    }
-    source('prism',time);
-    ctx.save();ctx.translate(CX,CY);ctx.scale(.6+.4*q,.6+.4*q);ctx.translate(-CX,-CY);
-    ctx.globalAlpha=q;ctx.drawImage(surface,0,0);ctx.restore();
-  }
-
-  // Distinct illustration performances. Each character and object is physically
-  // constructed with paths; these are not icons or photos inside the leaf mask.
   function ovalPath(g,x,y,rx,ry,r=0){g.beginPath();g.ellipse(x,y,Math.max(.2,rx),Math.max(.2,ry),r,0,TAU)}
   function petal(g,x,y,dx,dy,radius,color,light){
     g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx)+Math.PI/2);
@@ -282,100 +225,10 @@
       ctx.lineWidth=1.5;ctx.strokeStyle='#b9eaff';ctx.stroke()}
     ctx.restore();
   }
-  function jellyfishArt(t){
-    const y=Math.sin(t*1.5)*9,flow=Math.sin(t*2)*.07;
-    ctx.save();ctx.translate(CX,CY-34+y);
-    for(let i=-5;i<=5;i++){
-      const x=i*20,dy=65+Math.abs(i)*4;
-      ctx.beginPath();ctx.moveTo(x,24);
-      ctx.bezierCurveTo(x+Math.sin(t*2+i)*25,dy,
-        x+Math.cos(t*1.1+i)*40,dy+60,
-        x+Math.sin(t*1.6+i)*33,dy+102);
-      ctx.lineWidth=(i%2?2.5:4);ctx.strokeStyle=i%2?'#fcd6fa9e':'#98ecf9bc';ctx.stroke();
-    }
-    const bell=ctx.createLinearGradient(-140,-110,125,80);
-    bell.addColorStop(0,'#a1f8f1');bell.addColorStop(.35,'#b9b9ff');bell.addColorStop(.8,'#f4addc');bell.addColorStop(1,'#a0ebee');
-    ctx.beginPath();ctx.moveTo(-151,26);ctx.bezierCurveTo(-145,-120,-74,-155,0,-158);
-    ctx.bezierCurveTo(90,-153,148,-96,153,26);
-    ctx.bezierCurveTo(117,43,86,19,53,31);ctx.bezierCurveTo(18,46,-12,31,-48,31);ctx.bezierCurveTo(-89,14,-119,44,-151,26);
-    ctx.closePath();ctx.shadowColor='#a3dcff';ctx.shadowBlur=28;ctx.fillStyle=bell;ctx.globalAlpha=.92;ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1;
-    ctx.beginPath();ctx.moveTo(-122,3);ctx.bezierCurveTo(-118,-120,-48,-143,12,-142);
-    ctx.strokeStyle='#ffffffa6';ctx.lineWidth=5;ctx.stroke();
-    ctx.fillStyle='#ffffff38';ovalPath(ctx,0,-77,64,47,flow);ctx.fill();
-    for(let i=-5;i<=5;i++)disc(ctx,i*24,26+Math.sin(t*2+i)*4,3.8,'#edfcff');
-    ctx.restore();
-  }
-  function balloonArt(t){
-    const colors=['#ffb09a','#a4dfe6','#d7b0f8','#f4ce90','#a8d8b4'];
-    const pos=[[-133,-29],[-70,-96],[0,-124],[74,-92],[136,-20]];
-    for(let i=0;i<5;i++){
-      const [px,py]=pos[i],wobble=Math.sin(t*1.3+i*.8)*7;
-      ctx.save();ctx.translate(CX+px+wobble,CY+py+Math.sin(t*1.2+i)*5);
-      stroke(ctx,[[0,65],[Math.sin(t+i)*7,96],[(-px)*.19,189-py*.2]],'#f4e5d893',1.8);
-      const gr=ctx.createRadialGradient(-14,-24,1,4,13,75);
-      gr.addColorStop(0,'#fff8ec');gr.addColorStop(.34,colors[i]);gr.addColorStop(1,'#574c75');
-      ellipse(ctx,0,0,39,59,-.07,gr);
-      ellipse(ctx,-13,-24,9,23,-.28,'#ffffff5a');
-      polygon(ctx,[[-6,55],[6,55],[0,68]],colors[i]);
-      ctx.restore();
-    }
-    // A single delicately braided knot keeps the balloons tangible.
-    stroke(ctx,[[CX-25,CY+160],[CX,CY+175],[CX+24,CY+161]],'#e7d2e9b2',2);
-  }
-  function paperBirdArt(t){
-    ctx.save();ctx.translate(CX,CY+14);ctx.rotate(Math.sin(t*.7)*.045);
-    const flap=Math.sin(t*3)*.095;
-    const paper=ctx.createLinearGradient(-140,-170,160,150);
-    paper.addColorStop(0,'#ffedd1');paper.addColorStop(.45,'#c6d7fc');paper.addColorStop(1,'#efaac6');
-    // One folded paper bird, with visible creases and triangular plane shading.
-    polygon(ctx,[[-12,-11],[-176,-132],[-70,5],[-12,45]],'#efd2dc','#ffffff80');
-    polygon(ctx,[[4,-14],[168,-128],[80,13],[4,48]],paper,'#fffdf5a1');
-    polygon(ctx,[[-176,-132],[-58,-33],[-13,44]],'#cfabc994','#fbf4f1aa');
-    polygon(ctx,[[168,-128],[60,-25],[4,48]],'#ffffff77','#f7def4');
-    ctx.save();ctx.translate(-12,-18);ctx.rotate(-flap);
-    polygon(ctx,[[-2,26],[-103,-160],[-77,-20]],'#ffddad','#fff5d4');
-    ctx.restore();
-    ctx.save();ctx.translate(7,-21);ctx.rotate(flap);
-    polygon(ctx,[[0,30],[106,-162],[79,-16]],'#b6b8fa','#ffdef7');
-    ctx.restore();
-    polygon(ctx,[[-72,8],[0,57],[78,8],[0,29]],'#cc91bc','#f8edfa');
-    polygon(ctx,[[0,25],[128,9],[69,49]],'#f7c5a6');
-    polygon(ctx,[[-15,8],[-64,-41],[-26,-27]],'#ffe8da');
-    ctx.restore();
-  }
-  function dandelionArt(t,release=0){
-    ctx.save();ctx.translate(CX,CY+56);
-    const stem=ctx.createLinearGradient(0,-105,0,167);stem.addColorStop(0,'#cceda1');stem.addColorStop(1,'#3e956f');
-    ctx.beginPath();ctx.moveTo(0,171);ctx.bezierCurveTo(20,70,-15,-52,0,-110);
-    ctx.strokeStyle=stem;ctx.lineWidth=7;ctx.lineCap='round';ctx.stroke();
-    // The leaf becomes an actual botanical clock, whose seeds detach individually.
-    const N=94;
-    for(let i=0;i<N;i++){
-      const ang=(i/N)*TAU*4.3,ratio=Math.sqrt((i+.5)/N);
-      const inner=22+ratio*67;
-      const a=ang+t*.035;
-      const releaseTime=clamp((release-.08-hash(i,7)*.54)/.36);
-      const drift=ease(releaseTime)*(45+hash(i,19)*240);
-      const x=Math.cos(a)*inner+drift*.86;
-      const y=-110+Math.sin(a)*inner*.77-drift*.36;
-      ctx.save();ctx.globalAlpha=1-releaseTime*.58;
-      stroke(ctx,[[x,y],[x+Math.cos(a)*8,y+Math.sin(a)*8]],'#d7e8da',.85);
-      const xx=x+Math.cos(a)*10,yy=y+Math.sin(a)*10;
-      for(let k=0;k<4;k++){
-        const b=a+k*TAU/4;
-        stroke(ctx,[[xx,yy],[xx+Math.cos(b)*7,yy+Math.sin(b)*7]],'#f9f2e8b5',.65);
-      }
-      ctx.restore();
-    }
-    disc(ctx,0,-110,12,'#d7bc86');
-    ctx.restore();
-  }
+
   function illustrated(kind,t){
     switch(kind){
       case 'koi':koiArt(t);return;
-      case 'jellyfish':jellyfishArt(t);return;
-      case 'balloons':balloonArt(t);return;
-      case 'paperbird':paperBirdArt(t);return;
       case 'dandelion':dandelionArt(t);return;
       default:scene(kind,t);
     }
