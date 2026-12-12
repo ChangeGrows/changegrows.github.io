@@ -226,6 +226,32 @@
     ctx.restore();
   }
 
+  function dandelionArt(t,release=0){
+    ctx.save();ctx.translate(CX,CY+56);
+    const stem=ctx.createLinearGradient(0,-105,0,167);
+    stem.addColorStop(0,'#cceda1');stem.addColorStop(1,'#3e956f');
+    ctx.beginPath();ctx.moveTo(0,171);ctx.bezierCurveTo(20,70,-15,-52,0,-110);
+    ctx.strokeStyle=stem;ctx.lineWidth=7;ctx.lineCap='round';ctx.stroke();
+    // Fine, separate seeds unfurl from the actual stem and blow away.
+    const N=94;
+    for(let i=0;i<N;i++){
+      const ang=(i/N)*TAU*4.3,ratio=Math.sqrt((i+.5)/N);
+      const inner=22+ratio*67,a=ang+t*.035;
+      const d=ease(clamp((release-.08-hash(i,7)*.54)/.36));
+      const drift=d*(45+hash(i,19)*240);
+      const x=Math.cos(a)*inner+drift*.86;
+      const y=-110+Math.sin(a)*inner*.77-drift*.36;
+      ctx.save();ctx.globalAlpha=1-d*.58;
+      stroke(ctx,[[x,y],[x+Math.cos(a)*8,y+Math.sin(a)*8]],'#d7e8da',.85);
+      const xx=x+Math.cos(a)*10,yy=y+Math.sin(a)*10;
+      for(let k=0;k<4;k++){
+        const b=a+k*TAU/4;
+        stroke(ctx,[[xx,yy],[xx+Math.cos(b)*7,yy+Math.sin(b)*7]],'#f9f2e8b5',.65);
+      }
+      ctx.restore();
+    }
+    disc(ctx,0,-110,12,'#d7bc86');ctx.restore();
+  }
   function illustrated(kind,t){
     switch(kind){
       case 'koi':koiArt(t);return;
