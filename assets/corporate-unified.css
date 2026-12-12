@@ -24,9 +24,9 @@ main .hero .cg-living-leaf{flex:none}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-old(cg-living-mark),::view-transition-new(cg-living-mark){animation:none}}
 /* Original watercolor illustration applies only inside the Life at ChangeGrows panel. */
 #life.culture{position:relative;isolation:isolate;background:#173b45 url('/assets/changegrows-valley-watercolor.svg') center 52%/cover no-repeat!important;min-height:500px;display:flex;align-items:center;overflow:hidden}
-#life.culture:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,20,25,.76) 0%,rgba(7,25,32,.59) 48%,rgba(4,20,27,.65) 100%)}
+#life.culture:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,20,24,.70) 0%,rgba(7,25,32,.50) 48%,rgba(4,20,27,.63) 100%)}
 #life.culture .split{width:100%;align-items:center}
-#life.culture h2,#life.culture p,#life.culture .eyebrow{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+#life.culture h2,#life.culture p,#life.culture .eyebrow{color:#fff!important;text-shadow:0 2px 22px rgba(0,0,0,.82),0 1px 3px rgba(0,0,0,.9)}
 #life.culture .eyebrow{opacity:.92}
 #life.culture h2{max-width:540px}
 #life.culture .lead{font-weight:600;line-height:1.5;max-width:560px}
