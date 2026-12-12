@@ -44,7 +44,7 @@ jobs:
           blender -b -t 4 --python scripts/render_leaf_blender.py -- --film "$LEAF_FILM" --frames "${{ github.event_name == 'pull_request' && 48 || 180 }}" --fps 30
       - name: Encode transparent WebM and MP4 compatibility master
         env:
-          LEAF_FILM: ${{ inputs.film }}
+          LEAF_FILM: ${{ github.event_name == 'pull_request' && '01-liquid-chrome' || inputs.film }}
         run: |
           mkdir -p "build/leaf-gallery/renders"
           ffmpeg -hide_banner -loglevel error -y -framerate 30 -i "build/leaf-gallery/$LEAF_FILM/frame-%04d.png" -c:v libvpx-vp9 -auto-alt-ref 0 -pix_fmt yuva420p -b:v 0 -crf 29 "build/leaf-gallery/renders/$LEAF_FILM.webm"
@@ -54,7 +54,7 @@ jobs:
       - name: Save finished masters for review (do not auto-publish)
         uses: actions/upload-artifact@v4
         with:
-          name: "changegrows-leaf-master-${{ inputs.film }}"
+          name: "changegrows-leaf-master-${{ github.event_name == 'pull_request' && '01-liquid-chrome' || inputs.film }}"
           path: |
             build/leaf-gallery/renders/*.webm
             build/leaf-gallery/renders/*.mp4
