@@ -64,15 +64,20 @@ COLORS={
 def rgba(h):
     h=h.strip('#');return tuple((int(h[j:j+2],16)/255)**2.2 for j in (0,2,4))+(1,)
 
+def film_is_chrome():
+    return CURRENT_FILM == '01-liquid-chrome'
+
+CURRENT_FILM = None
+
 def leaf_object():
     pts=official_svg_outline()
     curve=bpy.data.curves.new("ChangeGrows original two-leaf silhouette","CURVE")
     curve.dimensions='2D'
     curve.fill_mode='BOTH'
     curve.resolution_u=48
-    curve.extrude=.024
-    curve.bevel_depth=.013
-    curve.bevel_resolution=5
+    curve.extrude=.083 if film_is_chrome() else .024
+    curve.bevel_depth=.025 if film_is_chrome() else .013
+    curve.bevel_resolution=8 if film_is_chrome() else 5
     spline=curve.splines.new('POLY');spline.points.add(len(pts)-1)
     for j,(x,y) in enumerate(pts):spline.points[j].co=((x-625)/200,(660-y)/200,0,1)
     spline.use_cyclic_u=True
@@ -87,8 +92,13 @@ def material(film):
     m.use_nodes=True
     nodes=m.node_tree.nodes;links=m.node_tree.links
     bsdf=nodes.get('Principled BSDF')
-    bsdf.inputs["Metallic"].default_value=metal
-    bsdf.inputs["Roughness"].default_value=rough
+    bsdf.inputs["Metallic"].default_value=1.0 if film_is_chrome() else metal
+    bsdf.inputs["Roughness"].default_value=.065 if film_is_chrome() else rough
+    if film_is_chrome():
+        bsdf.inputs["Base Color"].default_value=(.76,.82,.9,1)
+        # Truly polished chrome: no procedural color clouds, bumps, or normal distortion.
+        # All visible animation comes from reflections of physical light cards.
+        return m,None
     for name,val in (("Transmission Weight",trans),("Coat Weight",.36),("Coat Roughness",.1)):
         if name in bsdf.inputs:bsdf.inputs[name].default_value=val
     tex=nodes.new("ShaderNodeTexNoise");tex.inputs["Scale"].default_value=4.5
@@ -115,10 +125,12 @@ def look_at(obj,pt):
     obj.rotation_euler=(Vector(pt)-obj.location).to_track_quat('-Z','Y').to_euler()
 
 def setup(film,frames,fps):
+    global CURRENT_FILM
+    CURRENT_FILM = film
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     scene=bpy.context.scene
     scene.render.engine='CYCLES'
-    scene.cycles.samples=48
+    scene.cycles.samples=72 if film_is_chrome() else 48
     # Debian/Ubuntu Blender packages may be built without OpenImageDenoiser.
     try:bpy.context.view_layer.cycles.use_denoising=False
     except (AttributeError,TypeError):pass
@@ -141,9 +153,36 @@ def setup(film,frames,fps):
     m, mapping=material(film)
     leaf.data.materials.append(m)
     # Keep the camera-facing silhouette absolutely fixed; animate only the material.
-    for frame,dx in [(1,0),(frames,1.8)]:
-        mapping.inputs["Location"].default_value=(dx,.15*math.sin(dx*3),0)
-        mapping.inputs["Location"].keyframe_insert(data_path="default_value",frame=frame)
+    if mapping is not None:
+        for frame,dx in [(1,0),(frames,1.8)]:
+            mapping.inputs["Location"].default_value=(dx,.15*math.sin(dx*3),0)
+            mapping.inputs["Location"].keyframe_insert(data_path="default_value",frame=frame)
+    if film_is_chrome():
+        # Smoothly moving studio reflection cards; no geometry rotation or changing outline.
+        # Matching endpoints makes the clip loop with no lighting jump.
+        def card(name, x, y, z, width, height, strength, color):
+            mesh=bpy.data.meshes.new(name)
+            mesh.from_pydata([(-width/2,-height/2,0),(width/2,-height/2,0),(width/2,height/2,0),(-width/2,height/2,0)],[],[(0,1,2,3)])
+            mesh.update()
+            obj=bpy.data.objects.new(name,mesh);scene.collection.objects.link(obj)
+            mat=bpy.data.materials.new(name+' emission');mat.use_nodes=True
+            nodes=mat.node_tree.nodes;nodes.clear()
+            emission=nodes.new('ShaderNodeEmission');emission.inputs['Color'].default_value=(*color,1);emission.inputs['Strength'].default_value=strength
+            output=nodes.new('ShaderNodeOutputMaterial');mat.node_tree.links.new(emission.outputs[0],output.inputs['Surface'])
+            obj.data.materials.append(mat);obj.location=(x,y,z)
+            return obj
+        # Broad white cards define the polished body; a narrow strip provides a crisp highlight.
+        card('Large white softbox',-2.15,.5,2.5,1.35,5.5,3.1,(1,1,1))
+        card('Tall cool reflection',2.1,-.3,2.3,1.2,5.0,2.25,(.67,.82,1))
+        strip=card('Animated razor-light sweep',-2.4,.2,2.9,.24,5.0,4.1,(1,1,1))
+        for frame,x in [(1,-2.4),(max(2,frames//2),2.35),(frames,-2.4)]:
+            strip.location.x=x;strip.keyframe_insert(data_path='location',frame=frame)
+        if strip.animation_data and strip.animation_data.action:
+            for fc in strip.animation_data.action.fcurves:
+                for kp in fc.keyframe_points:kp.interpolation='BEZIER'
+        # These cards produce reflections but are invisible as shapes to the camera.
+        for obj in (strip,):
+            obj.visible_camera=False
     camdata=bpy.data.cameras.new("Gallery orthographic camera")
     cam=bpy.data.objects.new("Gallery orthographic camera",camdata)
     scene.collection.objects.link(cam);scene.camera=cam
