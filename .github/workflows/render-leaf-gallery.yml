@@ -1,0 +1,56 @@
+name: Render ChangeGrows leaf cinema masters
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "One approved gallery film to render in physical 3D"
+        type: choice
+        required: true
+        default: "01-liquid-chrome"
+        options:
+          - "01-liquid-chrome"
+          - "02-opal-refraction"
+          - "03-kintsugi-porcelain"
+          - "04-rose-copper"
+          - "05-cathedral-glass"
+          - "06-silk-origami"
+          - "07-first-bloom"
+          - "08-city-awakens"
+          - "09-lights-at-home"
+          - "10-constellation"
+          - "11-crystal-prism"
+          - "12-family-tree"
+permissions:
+  contents: read
+jobs:
+  physical-film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+      - name: Render 3D leaf and original material
+        env:
+          LEAF_FILM: ${{ inputs.film }}
+        run: |
+          blender -b -t 4 --python scripts/render_leaf_blender.py -- --film "$LEAF_FILM" --frames 180 --fps 30
+      - name: Encode transparent WebM and MP4 compatibility master
+        env:
+          LEAF_FILM: ${{ inputs.film }}
+        run: |
+          mkdir -p "build/leaf-gallery/renders"
+          ffmpeg -hide_banner -loglevel error -y -framerate 30 -i "build/leaf-gallery/$LEAF_FILM/frame-%04d.png" -c:v libvpx-vp9 -auto-alt-ref 0 -pix_fmt yuva420p -b:v 0 -crf 29 "build/leaf-gallery/renders/$LEAF_FILM.webm"
+          ffmpeg -hide_banner -loglevel error -y -framerate 30 -i "build/leaf-gallery/$LEAF_FILM/frame-%04d.png" -c:v libx264 -pix_fmt yuv420p -crf 21 -movflags +faststart "build/leaf-gallery/renders/$LEAF_FILM.mp4"
+          test -s "build/leaf-gallery/renders/$LEAF_FILM.webm"
+          test -s "build/leaf-gallery/renders/$LEAF_FILM.mp4"
+      - name: Save finished masters for review (do not auto-publish)
+        uses: actions/upload-artifact@v4
+        with:
+          name: "changegrows-leaf-master-${{ inputs.film }}"
+          path: |
+            build/leaf-gallery/renders/*.webm
+            build/leaf-gallery/renders/*.mp4
+          retention-days: 30
