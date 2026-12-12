@@ -8,7 +8,7 @@ if(el){
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  let cycle;
  function tick(){frames[index].classList.remove('is-active');index=(index+1)%frames.length;frames[index].classList.add('is-active');}
- function start(){clearInterval(cycle);if(!reduced.matches)cycle=setInterval(tick,6500);}
+ function start(){clearInterval(cycle);if(!reduced.matches)cycle=setInterval(tick,3000);}
  start();reduced.addEventListener?.('change',start);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(cycle);else start()});
 }
