@@ -16,12 +16,13 @@ REPORT.mkdir(exist_ok=True)
 PORT = 18765
 BASE = f"http://127.0.0.1:{PORT}"
 results = {"tested_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "browsers": [], "all_twenty_scenes": {}}
-assert 'ChangeGrows leaf transforming through twenty artistic materials' in (ROOT / "index.html").read_text()
-assert 'The Ascent, a floating spiral staircase' not in (ROOT / "index.html").read_text()
-assert 'src="/assets/changegrows-leaf.svg"' in (ROOT / "index.html").read_text()
+assert 'The Ascent, a floating spiral staircase' in (ROOT / "index.html").read_text()
+assert '/assets/kinetic-leaf.js' not in (ROOT / "index.html").read_text()
+for route in ("companies","careers","investors"):
+    assert '/assets/kinetic-leaf.js' in (ROOT / route / "index.html").read_text()
 
 def sample(page):
-    return page.locator(".cg-orange-sculpture canvas.cg-kinetic-canvas").evaluate("""canvas => {
+    return page.locator("[data-living-leaf] canvas.cg-kinetic-canvas").evaluate("""canvas => {
       const off=document.createElement('canvas');off.width=110;off.height=65;
       const c=off.getContext('2d',{willReadFrequently:true});c.drawImage(canvas,0,0,110,65);
       const d=c.getImageData(0,0,110,65).data;let a=0;for(let i=3;i<d.length;i+=4)if(d[i]>32)a++;
@@ -38,19 +39,22 @@ def block_external(route):
     else:
         route.abort()
 
-def run_case(p, engine, title, width, height, dpr, mobile=False):
+def run_case(p, engine, title, width, height, dpr, mobile=False, route='companies'):
     browser=engine.launch(headless=True)
     context=browser.new_context(viewport={"width":width,"height":height}, device_scale_factor=dpr, is_mobile=mobile, has_touch=mobile)
     page=context.new_page()
     page.route("**/*",block_external)
     errors=[]
     page.on("pageerror", lambda err: errors.append(str(err)))
-    page.goto(BASE+"/",wait_until="domcontentloaded",timeout=30000)
-    canvas=page.locator(".cg-orange-sculpture canvas.cg-kinetic-canvas")
+    page.goto(BASE+"/"+route+"/",wait_until="domcontentloaded",timeout=30000)
+    canvas=page.locator("[data-living-leaf] canvas.cg-kinetic-canvas")
     canvas.wait_for(state="attached",timeout=25000)
-    check(page.locator(".cg-orange-sculpture").get_attribute("aria-label")=="ChangeGrows leaf transforming through twenty artistic materials",title+": incorrect accessibility label")
+    check(page.locator("[data-living-leaf]").get_attribute("aria-label")=="ChangeGrows leaf transforming through twenty artistic materials",title+": incorrect accessibility label")
     check(canvas.get_attribute("aria-hidden")=="true",title+": duplicate screenreader image")
-    check(page.locator(".cg-orange-sculpture .sculpture-fallback").is_hidden(),title+": fallback visible behind canvas")
+    check(page.locator("[data-living-leaf] canvas").count()==1,title+": duplicate canvas")
+    page.wait_for_timeout(200)
+    check(float(canvas.evaluate("(el)=>getComputedStyle(el).opacity"))>.95,title+": canvas invisible")
+    check(float(page.locator(".cg-leaf-fallback").evaluate("(el)=>getComputedStyle(el).opacity"))<.05,title+": fallback visible")
     rect=canvas.bounding_box()
     check(rect is not None and rect["width"]>=150 and rect["height"]>=150,title+": canvas not visible")
     frame_1=sample(page)
@@ -59,32 +63,20 @@ def run_case(p, engine, title, width, height, dpr, mobile=False):
     frame_2=sample(page)
     check(frame_2["opaquePixels"]>100,title+": image empty after motion")
     check(hashlib.sha256(frame_1["png"].encode()).hexdigest()!=hashlib.sha256(frame_2["png"].encode()).hexdigest(),title+": animation did not change scenes")
-    nav=page.locator('.cg-orange-bottom nav a[data-company="0"]')
-    if mobile: nav.focus()
-    else: nav.hover()
-    page.wait_for_timeout(120)
-    check(page.locator('.cg-center-layer.is-visible').count()==1,title+": hover shows multiple company layers")
-    check(page.locator('.cg-center-layer').nth(1).get_attribute("class").find("is-visible")!=-1,title+": featured Clarity company panel missing")
-    page.locator('.cg-orange-bottom nav a[data-company="3"]').focus()
-    check("is-visible" in (page.locator(".cg-center-layer").nth(4).get_attribute("class") or ""),title+": Buzzi focus panel missing")
-    page.locator('.cg-orange-bottom nav a[data-company="3"]').evaluate("(el) => el.blur()")
-    if not mobile: page.mouse.move(4,4)
-    page.wait_for_timeout(850)
-    check("is-visible" in (page.locator(".cg-center-layer").first.get_attribute("class") or ""),title+": default leaf panel not restored")
-    page.screenshot(path=str(REPORT/(title.replace(" ","-").lower()+".png")),full_page=False,timeout=25000)
+    page.screenshot(path=str(REPORT/(route+"-"+title.replace(" ","-").lower()+".png")),full_page=False,timeout=25000)
     check(not any("kinetic" in e.lower() for e in errors),title+": kinetic JS error "+repr(errors))
     reduced=browser.new_context(viewport={"width":width,"height":height},device_scale_factor=dpr,is_mobile=mobile,has_touch=mobile,reduced_motion="reduce")
     rp=reduced.new_page();rp.route("**/*",block_external)
-    rp.goto(BASE+"/",wait_until="domcontentloaded",timeout=30000)
-    rp.locator(".cg-orange-sculpture .cg-kinetic-canvas").wait_for(state="attached",timeout=25000)
+    rp.goto(BASE+"/"+route+"/",wait_until="domcontentloaded",timeout=30000)
+    rp.locator("[data-living-leaf] .cg-kinetic-canvas").wait_for(state="attached",timeout=25000)
     still_1=sample(rp)["png"];rp.wait_for_timeout(1200);still_2=sample(rp)["png"]
     check(still_1==still_2,title+": reduced motion still animates")
     reduced.close()
-    result={"name":title,"viewport":[width,height],"device_scale_factor":dpr,"render":"PASS","company_hover_focus":"PASS","fallback":"PASS","reduced_motion":"PASS","animates":"PASS","canvas_bounds":rect,"page_errors":errors[:3]}
+    result={"name":title,"viewport":[width,height],"device_scale_factor":dpr,"render":"PASS","fallback":"PASS","reduced_motion":"PASS","animates":"PASS","canvas_bounds":rect,"page_errors":errors[:3]}
     context.close();browser.close()
     return result
 
-def run_all_twenty(p):
+def run_all_twenty(p, route="companies"):
     browser=p.chromium.launch(headless=True)
     context=browser.new_context(viewport={"width":1100,"height":760})
     page=context.new_page()
@@ -102,8 +94,8 @@ def run_all_twenty(p):
         return old(callback);
       };
     })()""")
-    page.goto(BASE+"/",wait_until="domcontentloaded",timeout=30000)
-    page.locator(".cg-orange-sculpture .cg-kinetic-canvas").wait_for(state="attached",timeout=25000)
+    page.goto(BASE+"/"+route+"/",wait_until="domcontentloaded",timeout=30000)
+    page.locator("[data-living-leaf] .cg-kinetic-canvas").wait_for(state="attached",timeout=25000)
     seen=[];durations=[];alphas=[]
     for i in range(21):
         timing=page.evaluate("""i=>{
@@ -139,8 +131,9 @@ if __name__=="__main__":
                 (p.chromium,"Android Chrome emulation",412,915,2.625,True),
                 (p.webkit,"iPhone WebKit emulation",390,844,3,True)
             ]:
-                results["browsers"].append(run_case(p,*args))
-                print("PASS:",args[1],flush=True)
+                for route in ("companies","careers","investors"):
+                    results["browsers"].append(run_case(p,*args,route=route))
+                    print("PASS:",route,args[1],flush=True)
             results["all_twenty_scenes"]=run_all_twenty(p)
             print("PASS: all twenty material scenes, mask and browser frame timing",flush=True)
         print(json.dumps(results,indent=2),flush=True)
