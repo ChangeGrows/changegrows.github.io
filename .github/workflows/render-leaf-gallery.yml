@@ -1,5 +1,10 @@
 name: Render ChangeGrows leaf cinema masters
 on:
+  pull_request:
+    paths:
+      - 'assets/leaf-gallery/**'
+      - 'scripts/render_leaf_blender.py'
+      - '.github/workflows/render-leaf-gallery.yml'
   workflow_dispatch:
     inputs:
       film:
@@ -34,9 +39,9 @@ jobs:
           sudo apt-get install -y blender ffmpeg
       - name: Render 3D leaf and original material
         env:
-          LEAF_FILM: ${{ inputs.film }}
+          LEAF_FILM: ${{ github.event_name == 'pull_request' && '01-liquid-chrome' || inputs.film }}
         run: |
-          blender -b -t 4 --python scripts/render_leaf_blender.py -- --film "$LEAF_FILM" --frames 180 --fps 30
+          blender -b -t 4 --python scripts/render_leaf_blender.py -- --film "$LEAF_FILM" --frames "${{ github.event_name == 'pull_request' && 48 || 180 }}" --fps 30
       - name: Encode transparent WebM and MP4 compatibility master
         env:
           LEAF_FILM: ${{ inputs.film }}
