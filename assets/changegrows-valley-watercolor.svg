@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" role="img" aria-label="Original watercolor landscape of a tranquil river winding through misty forests and mountains">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f9cdb1"/><stop offset=".36" stop-color="#e8c8cb"/><stop offset=".7" stop-color="#a7cada"/><stop offset="1" stop-color="#91bcbd"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#bfd6c5"/><stop offset=".45" stop-color="#57a6a8"/><stop offset="1" stop-color="#286f83"/></linearGradient>
+ <linearGradient id="left" x2="0" y2="1"><stop stop-color="#59778a"/><stop offset=".4" stop-color="#315e63"/><stop offset="1" stop-color="#203a43"/></linearGradient>
+ <linearGradient id="right" x2="0" y2="1"><stop stop-color="#79958e"/><stop offset=".48" stop-color="#32675f"/><stop offset="1" stop-color="#204858"/></linearGradient>
+ <linearGradient id="distant" x2="0" y2="1"><stop stop-color="#b4b4c9"/><stop offset="1" stop-color="#8bb7b6"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff1cd" stop-opacity=".8"/><stop offset="1" stop-color="#fff1cd" stop-opacity="0"/></radialGradient>
+ <filter id="paper" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".019" numOctaves="3" seed="11" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".095"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ <filter id="bleed" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".007" numOctaves="3" seed="6" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="1600" height="760" fill="url(#sky)"/>
+<ellipse cx="830" cy="190" rx="430" ry="300" fill="url(#sun)"/>
+<g opacity=".52" fill="#fff3e6" filter="url(#soft)"><ellipse cx="380" cy="122" rx="160" ry="27"/><ellipse cx="1200" cy="181" rx="240" ry="28"/><ellipse cx="980" cy="87" rx="170" ry="22"/></g>
+<g filter="url(#bleed)">
+<path d="M0 405 130 302 220 379 335 270 444 352 542 291 645 389 746 265 853 374 950 315 1030 394 1160 275 1270 363 1410 263 1520 345 1600 300 1600 760 0 760Z" fill="url(#distant)" opacity=".72"/>
+<path d="M0 462 130 360 238 418 374 311 480 420 614 350 706 451 851 368 961 449 1130 340 1250 432 1372 312 1480 401 1600 356 1600 760 0 760Z" fill="#7da4a4" opacity=".52"/>
+<path d="M0 535Q250 492 485 518T800 523Q1120 472 1600 531V760H0Z" fill="url(#lake)"/>
+<path d="M580 540Q730 560 860 537T1200 558" stroke="#d4edda" stroke-width="12" opacity=".36" fill="none"/>
+<path d="M450 606Q690 579 880 606T1500 612" stroke="#bee1d0" stroke-width="8" opacity=".25" fill="none"/>
+<path d="M-40 0 148 0 198 62 175 138 272 190 236 279 297 327 239 419 300 488 252 560 315 622 275 760H0Z" fill="url(#left)"/>
+<path d="M0 96 56 75 75 161 111 184 82 301 141 326 102 412 166 498 133 563 187 638 157 760H0Z" fill="#78949a" opacity=".67"/>
+<path d="M1600 0H1432L1388 105 1425 178 1320 246 1382 317 1290 382 1345 477 1250 546 1337 632 1292 760H1600Z" fill="url(#right)"/>
+<path d="M1600 141 1530 163 1508 239 1440 279 1473 349 1396 403 1450 486 1376 555 1426 632 1402 760H1600Z" fill="#749d88" opacity=".65"/>
+<path d="M0 674Q185 619 386 664Q510 710 669 692L800 760H0Z" fill="#325954"/>
+<path d="M1600 640Q1390 600 1220 668L1110 760H1600Z" fill="#3e625b"/>
+</g>
+<g opacity=".76" fill="none" stroke-linecap="round">
+<path d="M65 670q85-189 148-327M100 630q-23-80-57-105M118 601q65-82 123-84" stroke="#173d3c" stroke-width="16"/>
+<path d="M1450 710q-80-208-126-331M1407 602q-67-100-126-104M1443 591q51-105 112-118" stroke="#1c4847" stroke-width="18"/>
+</g>
+<g fill="#94b892" opacity=".86">
+<circle cx="211" cy="331" r="51"/><circle cx="128" cy="429" r="69"/><circle cx="265" cy="496" r="48"/><circle cx="90" cy="532" r="57"/>
+<circle cx="1328" cy="387" r="66"/><circle cx="1413" cy="458" r="65"/><circle cx="1359" cy="527" r="57"/><circle cx="1500" cy="530" r="66"/>
+</g>
+<g opacity=".45" stroke="#e5efd2" stroke-width="4" fill="none"><path d="M208 329q-30 10-46 32M1348 393q-35 19-45 32M1408 463q31-25 65-15M75 532q17-29 36-33"/></g>
+<g opacity=".28" fill="#faf2dc"><path d="M360 561q160-15 275 0-125 14-275 0ZM900 588q155-14 282-5-122 22-282 5ZM650 676q127-13 245-1-114 15-245 1Z"/></g>
+<rect width="1600" height="760" fill="#fff7e6" opacity=".045" filter="url(#paper)"/>
+</svg>
