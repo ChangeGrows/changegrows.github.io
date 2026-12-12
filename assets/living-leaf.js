@@ -114,17 +114,33 @@
   image.src='/assets/changegrows-leaf.svg';
   canvas.width=W;canvas.height=H;
   function render(now){
-    if(!running)return;const elapsed=(now-clock)% (PERIOD*scenes.length),index=Math.floor(elapsed/PERIOD),p=(elapsed%PERIOD)/PERIOD;
-    const curr=scenes[index],next=scenes[(index+1)%scenes.length];screen.clearRect(0,0,W,H);
-    paint(painters[0],curr,now/1000);screen.drawImage(sheets[0],0,0);
-    // The next material rebuilds the same silhouette in a rapid diagonal tessellation.
-    if(p>.71){const amt=Math.min(1,(p-.71)/.29);paint(painters[1],next,now/1000);
-      const cell=34;
-      for(let y=0;y<H;y+=cell)for(let x=0;x<W;x+=cell){
-        const threshold=.68*(x/W*.58+y/H*.42)+seed(x+y*7,19)*.32;
-        if(amt>threshold){screen.drawImage(sheets[1],x,y,cell,cell,x,y,cell,cell);}
+    if(!running)return;
+    const elapsed=(now-clock)%(PERIOD*scenes.length),index=Math.floor(elapsed/PERIOD),p=(elapsed%PERIOD)/PERIOD;
+    const name=scenes[index],t=now/1000, q=Math.sin(Math.PI*p), spread=q*q;
+    screen.clearRect(0,0,W,H);
+    // Independent physical fragments, never clipped to the logo.
+    const sx=.72,sy=.72,ox=W*.14,oy=H*.14;
+    if(name==='glass'||name==='chrome'||name==='liquid'||name==='light'){
+      paint(painters[0],name,t);
+      screen.save();screen.translate(W/2,H/2);screen.rotate(Math.sin(p*TAU)*.14);
+      screen.scale(sx*(1-.36*spread),sy*(1+.12*spread));
+      screen.drawImage(sheets[0],-W/2,-H/2);screen.restore();
+    }
+    const step=name==='pixels'||name==='cubes'||name==='puzzle'||name==='origami'?4:2;
+    for(let i=0;i<points.length;i+=step){
+      const a=points[i],r=seed(i,9),angle=seed(i,8)*TAU;
+      let x=ox+a.x*sx+Math.cos(angle)*spread*(25+r*95),y=oy+a.y*sy+Math.sin(angle)*spread*(20+r*70);
+      const size=2.1+r*2.6,col=palette[Math.floor(seed(i,7)*5)];
+      if(name==='sprout'){x=W/2+(x-W/2)*(1-.92*spread);y=y+(H*.86-y)*spread;}
+      if(name==='autumn'){x+=spread*65;y-=spread*25;petal(screen,x,y,size*(1+spread),angle+p*3,['#e9a34c','#cf6738','#f8d88a'][i%3]);}
+      else if(name==='butterflies'){butterfly(screen,x,y,size*(1+spread*.8),t,col);}
+      else if(name==='origami'||name==='puzzle'||name==='cubes'||name==='pixels'){
+        screen.save();screen.translate(x,y);screen.rotate(angle*spread);screen.fillStyle=col;screen.fillRect(-size,-size,size*2,size*2);screen.restore();
+      }else if(name==='flowers'||name==='sprout'){petal(screen,x,y,size*1.5,angle,['#a8e9a4','#e5a7d5','#f9d995'][i%3]);}
+      else if(name==='fireflies'||name==='cosmos'||name==='neon'){dot(screen,x,y,size*.65,name==='fireflies'?'#eaff91':col);}
+      else if(name==='water'||name==='chrome'||name==='glass'||name==='liquid'||name==='light'){
+        if(spread>.08||name==='water'){const g=screen.createRadialGradient(x-size*.3,y-size*.4,.1,x,y,size*1.5);g.addColorStop(0,'#ffffff');g.addColorStop(.4,name==='chrome'?'#b6c5d8':'#8ad9f0');g.addColorStop(1,'#344c8b55');dot(screen,x,y,size*(.7+spread),g);}
       }
-      fragments(screen,curr,amt,now/1000);
     }
     raf=requestAnimationFrame(render);
   }
