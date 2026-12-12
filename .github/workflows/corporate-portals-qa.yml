@@ -1,0 +1,52 @@
+name: Verify ChangeGrows corporate portals
+on:
+  push:
+    paths:
+      - "careers/**"
+      - "investors/**"
+      - "corporate/**"
+      - ".github/workflows/corporate-portals-qa.yml"
+  pull_request:
+    paths:
+      - "careers/**"
+      - "investors/**"
+      - "corporate/**"
+      - ".github/workflows/corporate-portals-qa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate portal JavaScript syntax
+        run: node --input-type=module --check < corporate/portal.js
+      - name: Validate pages and navigation
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const pages=[
+            ['careers/apply/index.html','careers'],
+            ['investors/portal/index.html','investors'],
+            ['corporate/admin/index.html','admin']
+          ];
+          for (const [path,mode] of pages) {
+            const html=fs.readFileSync(path,'utf8');
+            assert.ok(html.includes('data-mode="'+mode+'"'),path+' mode');
+            assert.ok(html.includes('src="/corporate/portal.js"'),path+' script');
+            assert.ok(html.includes('id="portal-root"'),path+' root');
+          }
+          assert.ok(fs.readFileSync('careers/index.html','utf8').includes('/careers/apply/'));
+          assert.ok(fs.readFileSync('investors/index.html','utf8').includes('/investors/portal/'));
+          const js=fs.readFileSync('corporate/portal.js','utf8');
+          for(const entity of ['corporate_applications','corporate_investor_inquiries','corporate_investor_documents','corporate_interviews','corporate_jobs','corporate_portal_role']){
+            assert.ok(js.includes(entity),'missing '+entity);
+          }
+          assert.ok(!/service_role|sb_secret_/i.test(js),'secret credential in public portal');
+          console.log('Corporate portal structural checks passed.');
+          JS
