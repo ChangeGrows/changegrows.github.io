@@ -13,7 +13,7 @@
   const stories=['prism','chrome','origami','butterfly','koi','jellyfish','balloons','paperbird','dandelion','garden','watercolor','starlight'];
   const palette=['#68e5dc','#e7b8fd','#ffbd88','#a5e6ba','#a3c7ff','#f7a4c2'];
   const clockKey='changegrows.living-leaf.motion-art.v5';
-  let epoch=Date.now(),active=false,raf=0,last=-Infinity,loaded=false;
+  let epoch=Date.now(),active=false,raf=0,last=-Infinity,loaded=false,lastPalette=-1;
   try{const saved=Number(sessionStorage.getItem(clockKey));if(saved>0&&saved<=epoch)epoch=saved;else sessionStorage.setItem(clockKey,String(epoch))}catch(e){}
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const mask=document.createElement('canvas'),surface=document.createElement('canvas');
@@ -390,7 +390,7 @@
       ctx.save();
       ctx.translate(CX,CY);ctx.rotate(-q*.18);ctx.scale(1-q*.53,1-q*.42);ctx.translate(-CX,-CY);
       ctx.globalAlpha=vanish;butterflyScene(t,1+q*.6);ctx.restore();
-      const glide=q*q*78,fishScale=.18+.82*show;
+      const glide=(1-q)*78,fishScale=.18+.82*show;
       ctx.globalAlpha=show;
       koi(CX-121+glide,CY-12-glide*.23,.06+(.12*q),.92*fishScale,'#f28f68',t,0);
       koi(CX+121-glide,CY+8+glide*.23,Math.PI+.12,.92*fishScale,'#8bbde7',t,2.4);
@@ -475,6 +475,11 @@
     last=timestamp;
     const elapsed=(Date.now()-epoch)%(STEP*stories.length),index=Math.floor(elapsed/STEP),local=elapsed%STEP;
     const time=(Date.now()-epoch)/1000;
+    if(index!==lastPalette){
+      lastPalette=index;
+      const tones=['#99e5ec','#e9d5ee','#efd0b4','#d5a8f2','#ffaf8d','#a4eaf5','#ffce9b','#eac3df','#dae8bf','#afe9b5','#f6c3c9','#bbabf7'];
+      host.style.setProperty('--cg-leaf-glow',tones[index]);
+    }
     ctx.clearRect(0,0,W,H);
     if(local<HOLD){illustrated(stories[index],time);return}
     const p=(local-HOLD)/CHANGE;
