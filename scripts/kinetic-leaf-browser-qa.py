@@ -49,7 +49,7 @@ def route_assets(route):
     if route.request.url.startswith(BASE) or route.request.url.startswith("data:"):
         route.continue_()
     else:
-        route.abort_()
+        route.abort()
 
 def test_page(engine, name, viewport, route, reduced=False):
     browser=engine.launch(headless=True)
