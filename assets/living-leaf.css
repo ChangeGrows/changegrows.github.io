@@ -1,6 +1,6 @@
 /* ChangeGrows Living Leaf: complete materials, one original silhouette. */
 .cg-living-leaf{width:min(64vw,440px);aspect-ratio:1030/600;height:auto;position:relative;display:block;isolation:isolate;margin:0 auto 32px;flex:none}
-.cg-living-leaf::before{content:"";position:absolute;inset:-12%;z-index:-1;background:radial-gradient(ellipse,rgba(110,139,198,.16),transparent 67%);filter:blur(27px)}
+.cg-living-leaf::before{content:"";position:absolute;inset:-12%;z-index:-1;background:radial-gradient(ellipse,var(--cg-leaf-glow,#87b4d7),transparent 67%);opacity:.21;filter:blur(30px);transition:background 1.2s ease,opacity 1.2s ease}
 .cg-leaf-fallback{position:absolute;inset:0;background:linear-gradient(120deg,#a7e4e2,#c6b1fc,#ffcf9c);-webkit-mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;transition:opacity .14s}
 .cg-living-leaf.is-ready .cg-leaf-fallback{opacity:0}
 .cg-material-canvas{position:relative;display:block;width:100%;height:100%;opacity:0;transition:opacity .14s}
