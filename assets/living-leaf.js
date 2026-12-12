@@ -10,9 +10,9 @@
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx)return;
   const W=824,H=480,CX=W*.5,CY=H*.52,TAU=Math.PI*2,HOLD=2800,CHANGE=1500,STEP=HOLD+CHANGE;
-  const stories=['prism','chrome','origami','butterfly','garden','watercolor','starlight'];
+  const stories=['prism','chrome','origami','butterfly','koi','jellyfish','balloons','paperbird','dandelion','garden','watercolor','starlight'];
   const palette=['#68e5dc','#e7b8fd','#ffbd88','#a5e6ba','#a3c7ff','#f7a4c2'];
-  const clockKey='changegrows.living-leaf.motion-art.v4';
+  const clockKey='changegrows.living-leaf.motion-art.v5';
   let epoch=Date.now(),active=false,raf=0,last=-Infinity,loaded=false;
   try{const saved=Number(sessionStorage.getItem(clockKey));if(saved>0&&saved<=epoch)epoch=saved;else sessionStorage.setItem(clockKey,String(epoch))}catch(e){}
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -244,6 +244,168 @@
     ctx.save();ctx.translate(CX,CY);ctx.scale(.6+.4*q,.6+.4*q);ctx.translate(-CX,-CY);
     ctx.globalAlpha=q;ctx.drawImage(surface,0,0);ctx.restore();
   }
+
+  // Distinct illustration performances. Each character and object is physically
+  // constructed with paths; these are not icons or photos inside the leaf mask.
+  function ovalPath(g,x,y,rx,ry,r=0){g.beginPath();g.ellipse(x,y,Math.max(.2,rx),Math.max(.2,ry),r,0,TAU)}
+  function petal(g,x,y,dx,dy,radius,color,light){
+    g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx)+Math.PI/2);
+    const gr=g.createLinearGradient(-radius,-radius,radius,radius);
+    gr.addColorStop(0,light);gr.addColorStop(1,color);g.fillStyle=gr;
+    g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-radius,-radius*.5,-radius*.83,-radius*2.1,0,-radius*2.55);
+    g.bezierCurveTo(radius*.85,-radius*2.2,radius,-radius*.54,0,0);g.fill();g.restore();
+  }
+  function koi(x,y,rotation,scale,color,clock,phase){
+    ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(scale,scale);
+    const sway=Math.sin(clock*4+phase);
+    // Tail joins the body and oscillates through the water; each fish is one illustration.
+    ctx.save();ctx.translate(-92,0);ctx.rotate(sway*.15);
+    const tail=ctx.createLinearGradient(-62,-42,-5,42);tail.addColorStop(0,'#fff4e3');tail.addColorStop(.5,color);tail.addColorStop(1,'#faf0e4');
+    ctx.beginPath();ctx.moveTo(-2,0);ctx.bezierCurveTo(-28,-12,-37,-50,-74,-47);
+    ctx.quadraticCurveTo(-62,0,-74,47);ctx.bezierCurveTo(-38,45,-19,12,-2,0);ctx.fillStyle=tail;ctx.fill();
+    ctx.restore();
+    const body=ctx.createLinearGradient(0,-53,10,54);
+    body.addColorStop(0,'#fffdf4');body.addColorStop(.25,color);body.addColorStop(.6,color);body.addColorStop(1,'#783b5d');
+    ovalPath(ctx,-5,0,104,43);ctx.shadowColor=color;ctx.shadowBlur=14;ctx.fillStyle=body;ctx.fill();ctx.shadowBlur=0;
+    petal(ctx,-8,-24,25,-70,16,color,'#ffffff');petal(ctx,20,24,23,76,15,color,'#ffffff');
+    ctx.fillStyle='#fff7ea';ovalPath(ctx,32,-15,20,10,-.36);ctx.fill();
+    ctx.fillStyle='#243142';disc(ctx,53,-11,4.7,'#172b42');disc(ctx,54,-13,1.7,'#ffffff');
+    ctx.lineWidth=2.2;ctx.strokeStyle='#fef6e7';ctx.beginPath();ctx.moveTo(89,0);ctx.quadraticCurveTo(101,4,88,10);ctx.stroke();
+    ctx.restore();
+  }
+  function koiArt(t){
+    // Two leaf lobes become two koi turning around a common center.
+    const sway=Math.sin(t*.55)*.13;
+    koi(CX-121,CY-12,Math.PI*.06+sway,.92,'#f28f68',t,0);
+    koi(CX+121,CY+8,Math.PI+.12+sway,.92,'#8bbde7',t,2.4);
+    ctx.save();ctx.globalAlpha=.19;
+    for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(CX,CY,140+i*24,67+i*10,0,0,TAU);
+      ctx.lineWidth=1.5;ctx.strokeStyle='#b9eaff';ctx.stroke()}
+    ctx.restore();
+  }
+  function jellyfishArt(t){
+    const y=Math.sin(t*1.5)*9,flow=Math.sin(t*2)*.07;
+    ctx.save();ctx.translate(CX,CY-34+y);
+    for(let i=-5;i<=5;i++){
+      const x=i*20,dy=65+Math.abs(i)*4;
+      ctx.beginPath();ctx.moveTo(x,24);
+      ctx.bezierCurveTo(x+Math.sin(t*2+i)*25,dy,
+        x+Math.cos(t*1.1+i)*40,dy+60,
+        x+Math.sin(t*1.6+i)*33,dy+102);
+      ctx.lineWidth=(i%2?2.5:4);ctx.strokeStyle=i%2?'#fcd6fa9e':'#98ecf9bc';ctx.stroke();
+    }
+    const bell=ctx.createLinearGradient(-140,-110,125,80);
+    bell.addColorStop(0,'#a1f8f1');bell.addColorStop(.35,'#b9b9ff');bell.addColorStop(.8,'#f4addc');bell.addColorStop(1,'#a0ebee');
+    ctx.beginPath();ctx.moveTo(-151,26);ctx.bezierCurveTo(-145,-120,-74,-155,0,-158);
+    ctx.bezierCurveTo(90,-153,148,-96,153,26);
+    ctx.bezierCurveTo(117,43,86,19,53,31);ctx.bezierCurveTo(18,46,-12,31,-48,31);ctx.bezierCurveTo(-89,14,-119,44,-151,26);
+    ctx.closePath();ctx.shadowColor='#a3dcff';ctx.shadowBlur=28;ctx.fillStyle=bell;ctx.globalAlpha=.92;ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1;
+    ctx.beginPath();ctx.moveTo(-122,3);ctx.bezierCurveTo(-118,-120,-48,-143,12,-142);
+    ctx.strokeStyle='#ffffffa6';ctx.lineWidth=5;ctx.stroke();
+    ctx.fillStyle='#ffffff38';ovalPath(ctx,0,-77,64,47,flow);ctx.fill();
+    for(let i=-5;i<=5;i++)disc(ctx,i*24,26+Math.sin(t*2+i)*4,3.8,'#edfcff');
+    ctx.restore();
+  }
+  function balloonArt(t){
+    const colors=['#ffb09a','#a4dfe6','#d7b0f8','#f4ce90','#a8d8b4'];
+    const pos=[[-133,-29],[-70,-96],[0,-124],[74,-92],[136,-20]];
+    for(let i=0;i<5;i++){
+      const [px,py]=pos[i],wobble=Math.sin(t*1.3+i*.8)*7;
+      ctx.save();ctx.translate(CX+px+wobble,CY+py+Math.sin(t*1.2+i)*5);
+      stroke(ctx,[[0,65],[Math.sin(t+i)*7,96],[(-px)*.19,189-py*.2]],'#f4e5d893',1.8);
+      const gr=ctx.createRadialGradient(-14,-24,1,4,13,75);
+      gr.addColorStop(0,'#fff8ec');gr.addColorStop(.34,colors[i]);gr.addColorStop(1,'#574c75');
+      ellipse(ctx,0,0,39,59,-.07,gr);
+      ellipse(ctx,-13,-24,9,23,-.28,'#ffffff5a');
+      polygon(ctx,[[-6,55],[6,55],[0,68]],colors[i]);
+      ctx.restore();
+    }
+    // A single delicately braided knot keeps the balloons tangible.
+    stroke(ctx,[[CX-25,CY+160],[CX,CY+175],[CX+24,CY+161]],'#e7d2e9b2',2);
+  }
+  function paperBirdArt(t){
+    ctx.save();ctx.translate(CX,CY+14);ctx.rotate(Math.sin(t*.7)*.045);
+    const flap=Math.sin(t*3)*.095;
+    const paper=ctx.createLinearGradient(-140,-170,160,150);
+    paper.addColorStop(0,'#ffedd1');paper.addColorStop(.45,'#c6d7fc');paper.addColorStop(1,'#efaac6');
+    // One folded paper bird, with visible creases and triangular plane shading.
+    polygon(ctx,[[-12,-11],[-176,-132],[-70,5],[-12,45]],'#efd2dc','#ffffff80');
+    polygon(ctx,[[4,-14],[168,-128],[80,13],[4,48]],paper,'#fffdf5a1');
+    polygon(ctx,[[-176,-132],[-58,-33],[-13,44]],'#cfabc994','#fbf4f1aa');
+    polygon(ctx,[[168,-128],[60,-25],[4,48]],'#ffffff77','#f7def4');
+    ctx.save();ctx.translate(-12,-18);ctx.rotate(-flap);
+    polygon(ctx,[[-2,26],[-103,-160],[-77,-20]],'#ffddad','#fff5d4');
+    ctx.restore();
+    ctx.save();ctx.translate(7,-21);ctx.rotate(flap);
+    polygon(ctx,[[0,30],[106,-162],[79,-16]],'#b6b8fa','#ffdef7');
+    ctx.restore();
+    polygon(ctx,[[-72,8],[0,57],[78,8],[0,29]],'#cc91bc','#f8edfa');
+    polygon(ctx,[[0,25],[128,9],[69,49]],'#f7c5a6');
+    polygon(ctx,[[-15,8],[-64,-41],[-26,-27]],'#ffe8da');
+    ctx.restore();
+  }
+  function dandelionArt(t,release=0){
+    ctx.save();ctx.translate(CX,CY+56);
+    const stem=ctx.createLinearGradient(0,-105,0,167);stem.addColorStop(0,'#cceda1');stem.addColorStop(1,'#3e956f');
+    ctx.beginPath();ctx.moveTo(0,171);ctx.bezierCurveTo(20,70,-15,-52,0,-110);
+    ctx.strokeStyle=stem;ctx.lineWidth=7;ctx.lineCap='round';ctx.stroke();
+    // The leaf becomes an actual botanical clock, whose seeds detach individually.
+    const N=94;
+    for(let i=0;i<N;i++){
+      const ang=(i/N)*TAU*4.3,ratio=Math.sqrt((i+.5)/N);
+      const inner=22+ratio*67;
+      const a=ang+t*.035;
+      const releaseTime=clamp((release-.08-hash(i,7)*.54)/.36);
+      const drift=ease(releaseTime)*(45+hash(i,19)*240);
+      const x=Math.cos(a)*inner+drift*.86;
+      const y=-110+Math.sin(a)*inner*.77-drift*.36;
+      ctx.save();ctx.globalAlpha=1-releaseTime*.58;
+      stroke(ctx,[[x,y],[x+Math.cos(a)*8,y+Math.sin(a)*8]],'#d7e8da',.85);
+      const xx=x+Math.cos(a)*10,yy=y+Math.sin(a)*10;
+      for(let k=0;k<4;k++){
+        const b=a+k*TAU/4;
+        stroke(ctx,[[xx,yy],[xx+Math.cos(b)*7,yy+Math.sin(b)*7]],'#f9f2e8b5',.65);
+      }
+      ctx.restore();
+    }
+    disc(ctx,0,-110,12,'#d7bc86');
+    ctx.restore();
+  }
+  function illustrated(kind,t){
+    switch(kind){
+      case 'koi':koiArt(t);return;
+      case 'jellyfish':jellyfishArt(t);return;
+      case 'balloons':balloonArt(t);return;
+      case 'paperbird':paperBirdArt(t);return;
+      case 'dandelion':dandelionArt(t);return;
+      default:scene(kind,t);
+    }
+  }
+  function transformation(start,end,t,p){
+    const q=ease(p),a=ease(p/.80),b=ease((p-.17)/.83);
+    // Each object moves through an actual choreography: the outgoing form
+    // rotates, compresses and travels, and the new form unfolds in its wake.
+    // No generic sparkle reset or dissolve slideshow.
+    ctx.save();ctx.translate(CX,CY);
+    ctx.rotate(Math.sin(q*Math.PI)*.11);
+    ctx.scale(1-q*.63,1-q*.63);
+    ctx.translate(-CX,-CY);
+    if(start==='dandelion')dandelionArt(t,q);
+    else illustrated(start,t);
+    ctx.restore();
+    ctx.save();ctx.translate(CX,CY);
+    ctx.rotate((1-b)*-.23);
+    ctx.scale(Math.max(.001,b),Math.max(.001,b));
+    ctx.translate(-CX,-CY);
+    if(end==='koi'){
+      // Fish sweep outwards from the two leaves and acquire distinct bodies.
+      const arc=(1-b)*95;
+      koi(CX-121+arc,CY-12-arc*.24,-.12+b*.33,.92,'#f28f68',t,0);
+      koi(CX+121-arc,CY+8+arc*.24,Math.PI+.12,.92,'#8bbde7',t,2.4);
+    }else illustrated(end,t);
+    ctx.restore();
+  }
+
   function drawAt(timestamp){
     if(!active)return;
     raf=requestAnimationFrame(drawAt);
@@ -252,13 +414,18 @@
     const elapsed=(Date.now()-epoch)%(STEP*stories.length),index=Math.floor(elapsed/STEP),local=elapsed%STEP;
     const time=(Date.now()-epoch)/1000;
     ctx.clearRect(0,0,W,H);
-    if(local<HOLD){scene(stories[index],time);return}
+    if(local<HOLD){illustrated(stories[index],time);return}
     const p=(local-HOLD)/CHANGE;
     switch(stories[index]){
       case 'prism': fracture(time,p);break;
       case 'chrome': meltIntoPaper(time,p);break;
       case 'origami': paperToButterfly(time,p);break;
-      case 'butterfly': butterflyToGarden(time,p);break;
+      case 'butterfly': transformation('butterfly','koi',time,p);break;
+      case 'koi': transformation('koi','jellyfish',time,p);break;
+      case 'jellyfish': transformation('jellyfish','balloons',time,p);break;
+      case 'balloons': transformation('balloons','paperbird',time,p);break;
+      case 'paperbird': transformation('paperbird','dandelion',time,p);break;
+      case 'dandelion': transformation('dandelion','garden',time,p);break;
       case 'garden': blossomTransition(p,time);break;
       case 'watercolor': watercolorToStars(time,p);break;
       default: starsToGlass(time,p);
@@ -266,7 +433,7 @@
   }
   function stop(){active=false;cancelAnimationFrame(raf)}
   function start(){stop();if(!loaded)return;
-    if(reduced.matches){ctx.clearRect(0,0,W,H);scene('prism',0);return}
+    if(reduced.matches){ctx.clearRect(0,0,W,H);illustrated('prism',0);return}
     if(document.hidden)return;
     active=true;last=-Infinity;raf=requestAnimationFrame(drawAt);
   }
