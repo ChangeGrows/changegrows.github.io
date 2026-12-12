@@ -1,0 +1,47 @@
+name: Verify ChangeGrows kinetic leaf in browsers
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/kinetic-leaf.js'
+      - 'assets/kinetic-leaf.css'
+      - 'assets/changegrows-leaf.svg'
+      - 'scripts/kinetic-leaf-browser-qa.py'
+      - '.github/workflows/kinetic-leaf-browser-qa.yml'
+  push:
+    branches:
+      - feat/kinetic-leaf-20-scenes
+    paths:
+      - 'index.html'
+      - 'assets/kinetic-leaf.js'
+      - 'assets/kinetic-leaf.css'
+      - 'assets/changegrows-leaf.svg'
+      - 'scripts/kinetic-leaf-browser-qa.py'
+      - '.github/workflows/kinetic-leaf-browser-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Verify original corporate homepage QA
+        run: node scripts/corporate-home-qa.mjs
+      - name: Test mobile, desktop, motion, hover and all 20 scenes
+        run: python scripts/kinetic-leaf-browser-qa.py
+      - name: Save browser screenshots and timings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: changegrows-kinetic-leaf-browser-qa
+          path: kinetic-leaf-browser-report/
+          retention-days: 14
