@@ -40,10 +40,18 @@ jobs:
           for (const [path,mode] of pages) {
             const html=fs.readFileSync(path,'utf8');
             assert.ok(html.includes('data-mode="'+mode+'"'),path+' mode');
-            assert.ok(html.includes('src="/corporate/portal.js"'),path+' script');
+            assert.ok(html.includes('src="/corporate/portal.js'),path+' script');
             assert.ok(html.includes('id="portal-root"'),path+' root');
           }
           assert.ok(fs.readFileSync('careers/index.html','utf8').includes('/careers/apply/'));
+          const careers=fs.readFileSync('careers/index.html','utf8');
+          const explore=fs.readFileSync('careers/explore/index.html','utf8');
+          for(const dept of ['research-engineering','design-creative','business-operations','trust-safety','marketing-growth','student-internship']){
+            assert.ok(careers.includes('/careers/explore/?department='+dept),'missing careers department route '+dept);
+            assert.ok(explore.includes("'"+dept+"'"),'missing exploration content for '+dept);
+          }
+          assert.ok(explore.includes('eq(\'published\',true)') || explore.includes(".eq('published',true)"),'only published jobs may appear');
+          assert.ok(fs.readFileSync('corporate/portal.js','utf8').includes('desiredDepartment'),'career department must reach the form');
           assert.ok(fs.readFileSync('investors/index.html','utf8').includes('/investors/inquiries/'));
           assert.ok(fs.readFileSync('investors/materials/index.html','utf8').includes('/investors/portal/'));
           assert.ok(fs.readFileSync('investors/inquiries/index.html','utf8').includes('id="investor-inquiry"'));
