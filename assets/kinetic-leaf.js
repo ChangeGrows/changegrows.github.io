@@ -1,7 +1,7 @@
 /* ChangeGrows kinetic leaf: 20 bespoke material studies in one official silhouette. */
 (() => {
 'use strict';
-const host=document.querySelector('.cg-orange-sculpture');
+const host=document.querySelector('[data-living-leaf]');
 if(!host||host.dataset.kineticLeaf)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const W=800,H=470,TAU=Math.PI*2,COUNT=20,DURATION=1000;
@@ -9,7 +9,7 @@ const scenes=['Liquid chrome','City neon','Puzzle assembly','Voxels','Origami','
 const layer=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
 const mask=layer(),a=layer(),b=layer(),lettering=layer(),m=mask.getContext('2d'),ac=a.getContext('2d'),bc=b.getContext('2d'),letterCtx=lettering.getContext('2d');
 let letteringRendered=false;
-const out=document.createElement('canvas');out.className='cg-kinetic-canvas';out.setAttribute('aria-hidden','true');const ctx=out.getContext('2d',{alpha:true});
+const out=document.createElement('canvas');out.className='cg-material-canvas cg-kinetic-canvas';out.setAttribute('aria-hidden','true');const ctx=out.getContext('2d',{alpha:true});
 if(!ctx)return;
 let frame=0,visible=!document.hidden,ready=false,t0=0,last=-100,ratio=1;
 const rnd=(i,k=0)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
@@ -168,7 +168,7 @@ function loop(ts){if(!visible||reduced.matches||!ready)return;frame=requestAnima
 function start(){stop();if(!ready)return;if(reduced.matches){draw(0);return}if(!visible)return;t0=performance.now();last=-100;frame=requestAnimationFrame(loop)}
 resize();
 const svg=new Image();
-svg.onload=()=>{m.clearRect(0,0,W,H);m.drawImage(svg,55,34,690,402);ready=true;host.appendChild(out);host.classList.add('cg-kinetic-ready');host.dataset.kineticLeaf='true';start()};
+svg.onload=()=>{m.clearRect(0,0,W,H);m.drawImage(svg,55,34,690,402);ready=true;host.appendChild(out);host.classList.add('cg-kinetic-ready','is-ready');host.dataset.kineticLeaf='true';start()};
 svg.onerror=()=>{host.dataset.kineticLeaf='';};
 svg.src='/assets/changegrows-leaf.svg';
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;visible?start():stop()});
