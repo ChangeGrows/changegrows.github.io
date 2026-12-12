@@ -20,7 +20,6 @@
   const left=document.createElement('canvas'),right=document.createElement('canvas');
   for(const v of [mask,surface,left,right]){v.width=W;v.height=H}
   const m=mask.getContext('2d',{willReadFrequently:true}),s=surface.getContext('2d'),lc=left.getContext('2d'),rc=right.getContext('2d');
-  const points=[];
   const hash=(n,o=1)=>{const x=Math.sin(n*127.7+o*341.3)*43758.5453;return x-Math.floor(x)};
   const clamp=x=>Math.max(0,Math.min(1,x));
   const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -159,7 +158,7 @@
     // Metallic droplets coalesce into a continuous sculpture.
     const join=ease((p-.22)/.78);
     source('chrome',time);
-    ctx.save();ctx.beginPath();ctx.ellipse(CX,CY,join*W*.66,join*H*.61,0,0,TAU);ctx.clip();ctx.drawImage(surface,0,0);ctx.restore();
+    ctx.save();ctx.beginPath();ctx.ellipse(CX,CY,join*W*.84,join*H*.88,0,0,TAU);ctx.clip();ctx.drawImage(surface,0,0);ctx.restore();
     if(join<.91){for(let i=0;i<16;i++){
       const q=hash(i,8)*TAU,dist=(1-join)*(120+hash(i,4)*110);
       const x=CX+Math.cos(q)*dist,y=CY+Math.sin(q)*dist;
@@ -381,28 +380,91 @@
       default:scene(kind,t);
     }
   }
-  function transformation(start,end,t,p){
-    const q=ease(p),a=ease(p/.80),b=ease((p-.17)/.83);
-    // Each object moves through an actual choreography: the outgoing form
-    // rotates, compresses and travels, and the new form unfolds in its wake.
-    // No generic sparkle reset or dissolve slideshow.
-    ctx.save();ctx.translate(CX,CY);
-    ctx.rotate(Math.sin(q*Math.PI)*.11);
-    ctx.scale(1-q*.63,1-q*.63);
-    ctx.translate(-CX,-CY);
-    if(start==='dandelion')dandelionArt(t,q);
-    else illustrated(start,t);
-    ctx.restore();
-    ctx.save();ctx.translate(CX,CY);
-    ctx.rotate((1-b)*-.23);
-    ctx.scale(Math.max(.001,b),Math.max(.001,b));
-    ctx.translate(-CX,-CY);
-    if(end==='koi'){
-      // Fish sweep outwards from the two leaves and acquire distinct bodies.
-      const arc=(1-b)*95;
-      koi(CX-121+arc,CY-12-arc*.24,-.12+b*.33,.92,'#f28f68',t,0);
-      koi(CX+121-arc,CY+8+arc*.24,Math.PI+.12,.92,'#8bbde7',t,2.4);
-    }else illustrated(end,t);
+  function transformation(from,to,t,p){
+    const q=ease(p),lift=ease((p-.15)/.78),vanish=1-ease((p-.42)/.58);
+    const show=ease((p-.10)/.87);
+    ctx.save();
+    if(from==='butterfly'&&to==='koi'){
+      // Each leaf-wing curls into a swimming body; two fish separate along
+      // their own curved arcs. The complete butterfly is not replaced by dots.
+      ctx.save();
+      ctx.translate(CX,CY);ctx.rotate(-q*.18);ctx.scale(1-q*.53,1-q*.42);ctx.translate(-CX,-CY);
+      ctx.globalAlpha=vanish;butterflyScene(t,1+q*.6);ctx.restore();
+      const glide=q*q*78,fishScale=.18+.82*show;
+      ctx.globalAlpha=show;
+      koi(CX-121+glide,CY-12-glide*.23,.06+(.12*q),.92*fishScale,'#f28f68',t,0);
+      koi(CX+121-glide,CY+8+glide*.23,Math.PI+.12,.92*fishScale,'#8bbde7',t,2.4);
+      ctx.globalAlpha=1;
+      if(q<.93){
+        ctx.save();ctx.globalAlpha=Math.sin(Math.PI*q)*.45;
+        for(const sign of [-1,1]){
+          ctx.beginPath();ctx.moveTo(CX+sign*40,CY+42);
+          ctx.bezierCurveTo(CX+sign*73,CY-58,CX+sign*147,CY+84,CX+sign*116,CY+24);
+          ctx.strokeStyle=sign<0?'#fbd5c7':'#b7dfff';ctx.lineWidth=3;ctx.stroke();
+        }ctx.restore();
+      }
+    }else if(from==='koi'&&to==='jellyfish'){
+      // Fins flow into ribbons and converge beneath a growing translucent bell.
+      ctx.save();ctx.translate(CX,CY);ctx.rotate(q*.35);
+      ctx.scale(1-q*.44,1-q*.42);ctx.translate(-CX,-CY);
+      ctx.globalAlpha=vanish;koiArt(t+q*1.8);ctx.restore();
+      ctx.save();ctx.globalAlpha=show;
+      ctx.translate(CX,CY);ctx.scale(.55+.45*show,.55+.45*show);ctx.translate(-CX,-CY);
+      jellyfishArt(t);ctx.restore();
+      ctx.save();ctx.globalAlpha=Math.sin(Math.PI*q)*.53;
+      for(let i=0;i<6;i++){
+        const x=CX+(i-2.5)*36;
+        ctx.beginPath();ctx.moveTo(x,CY+40);
+        ctx.bezierCurveTo(x-38+Math.sin(t+i)*25,CY+80,x+20,CY+132,x-18,CY+180);
+        ctx.lineWidth=3;ctx.strokeStyle=i%2?'#e6c9ed':'#b6eafa';ctx.stroke();
+      }ctx.restore();
+    }else if(from==='jellyfish'&&to==='balloons'){
+      // Floating bell rises; its tendrils resolve into balloon strings.
+      ctx.save();ctx.globalAlpha=vanish;
+      ctx.translate(CX,CY);ctx.scale(1+q*.15,1-q*.57);ctx.translate(-CX,-CY-q*75);
+      jellyfishArt(t);ctx.restore();
+      ctx.save();ctx.globalAlpha=show;
+      ctx.translate(CX,CY);ctx.rotate((1-show)*-.15);
+      ctx.scale(.58+.42*show,.58+.42*show);ctx.translate(-CX,-CY);
+      balloonArt(t);ctx.restore();
+    }else if(from==='balloons'&&to==='paperbird'){
+      // The balloon cluster contracts like a pulled bundle of paper,
+      // which unfolds into a single three-dimensional crane.
+      ctx.save();ctx.globalAlpha=vanish;
+      ctx.translate(CX,CY);ctx.rotate(-q*.18);
+      ctx.scale(1-q*.64,1-q*.64);ctx.translate(-CX,-CY-q*67);
+      balloonArt(t);ctx.restore();
+      ctx.save();ctx.globalAlpha=show;
+      ctx.translate(CX,CY);ctx.rotate((1-show)*.26);
+      ctx.scale(.32+.68*show,.55+.45*show);ctx.translate(-CX,-CY);
+      paperBirdArt(t);ctx.restore();
+      ctx.save();ctx.globalAlpha=Math.sin(q*Math.PI)*.48;
+      for(let i=0;i<4;i++)stroke(ctx,[[CX-80+i*37,CY+80],[CX-25+i*28,CY+15],[CX+i*8,CY-76]],'#fff4e8',1.5);
+      ctx.restore();
+    }else if(from==='paperbird'&&to==='dandelion'){
+      // Folded planes open like petals; the fine seed clock takes over.
+      ctx.save();ctx.globalAlpha=vanish;ctx.translate(CX,CY);
+      ctx.rotate(-q*.4);ctx.scale(1-q*.5,1-q*.17);ctx.translate(-CX,-CY);
+      paperBirdArt(t);ctx.restore();
+      ctx.save();ctx.globalAlpha=show;
+      ctx.translate(CX,CY);ctx.scale(.3+.7*show,.3+.7*show);ctx.translate(-CX,-CY);
+      dandelionArt(t);ctx.restore();
+      const petals=Math.sin(q*Math.PI);
+      ctx.save();ctx.globalAlpha=petals*.55;
+      for(let i=0;i<12;i++){
+        const a=i*TAU/12+t*.14;
+        const x=CX+Math.cos(a)*q*132,y=CY+Math.sin(a)*q*90;
+        ellipse(ctx,x,y,10*petals,3.5*petals,a,'#fff2da');
+      }ctx.restore();
+    }else if(from==='dandelion'&&to==='garden'){
+      // Every floating seed leaves the clock and the leaf grows upward.
+      ctx.save();ctx.globalAlpha=vanish;
+      ctx.translate(CX,CY);ctx.scale(1-q*.32,1-q*.32);
+      ctx.translate(-CX,-CY);dandelionArt(t,q);ctx.restore();
+      ctx.save();ctx.globalAlpha=show;
+      ctx.translate(CX,CY+48*(1-show));ctx.scale(.46+.54*show,.38+.62*show);
+      ctx.translate(-CX,-CY);scene('garden',t);ctx.restore();
+    }
     ctx.restore();
   }
 
@@ -440,8 +502,6 @@
   const svg=new Image();
   svg.onload=()=>{
     m.clearRect(0,0,W,H);m.drawImage(svg,0,0,W,H);
-    const pixels=m.getImageData(0,0,W,H).data;
-    for(let y=3;y<H;y+=6)for(let x=3;x<W;x+=6)if(pixels[(y*W+x)*4+3]>128)points.push({x,y});
     loaded=true;host.classList.add('is-ready');start();
   };
   svg.onerror=()=>host.classList.add('is-static');
