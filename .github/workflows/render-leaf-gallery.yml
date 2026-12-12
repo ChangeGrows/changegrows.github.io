@@ -1,10 +1,5 @@
 name: Render ChangeGrows leaf cinema masters
 on:
-  pull_request:
-    paths:
-      - 'assets/leaf-gallery/**'
-      - 'scripts/render_leaf_blender.py'
-      - '.github/workflows/render-leaf-gallery.yml'
   workflow_dispatch:
     inputs:
       film:
