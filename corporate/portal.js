@@ -27,25 +27,134 @@ for(const i of interviews||[]){const row=elt('div',{class:'line'},[elt('strong',
 document.getElementById('apply').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,output=document.getElementById('apply-status'),file=f.elements.namedItem('resume').files[0];if(!file||file.size>5*1024*1024||file.type!=='application/pdf'){output.textContent='Please choose a PDF under 5 MB.';return;}output.textContent='Uploading your résumé…';const path=user.id+'/'+crypto.randomUUID()+'.pdf';const up=await sb.storage.from('corporate-resumes').upload(path,file,{contentType:'application/pdf',upsert:false});if(up.error){output.textContent=up.error.message;return;}const {error}=await sb.from('corporate_applications').insert({applicant_id:user.id,job_id:f.elements.namedItem('job').value||null,full_name:f.elements.namedItem('name').value.trim(),email:user.email,department:f.elements.namedItem('dept').value,portfolio_url:f.elements.namedItem('portfolio').value||null,cover_note:f.elements.namedItem('note').value||null,resume_path:path});output.textContent=error?'We received the résumé upload, but could not save your application: '+error.message:'Your interest has been submitted.';if(!error){f.reset();await refresh();}});
 }
 async function investors(user){
-setContent('<h2>Investor inquiry</h2><p>Introduce yourself and your investment focus. Documents are shared only after review.</p><form id="inquiry" class="panel"><label>Full name<input name="name" required minlength="2" maxlength="150"></label><label>Firm or organization<input name="org" maxlength="200"></label><label>Investment focus<input name="focus" maxlength="500"></label><label>Message<textarea name="message" required minlength="10" maxlength="5000" rows="5"></textarea></label><button type="submit">Send inquiry</button><p id="inquiry-status" class="feedback" aria-live="polite"></p></form><h2>My inquiries</h2><div id="inquiries" class="panel">Loading…</div><h2>Investor documents</h2><div id="investor-docs" class="panel">Checking access…</div>');
-const refresh=async()=>{const {data,error}=await sb.from('corporate_investor_inquiries').select('id,status,created_at').eq('requester_id',user.id).order('created_at',{ascending:false});document.getElementById('inquiries').innerHTML=error?safe(error.message):data.length?data.map(a=>'<div class="line">'+safe(new Date(a.created_at).toLocaleDateString())+' <strong>'+safe(a.status)+'</strong></div>').join(''):'No inquiries yet.';};
-await refresh();
-document.getElementById('inquiry').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;const {error}=await sb.from('corporate_investor_inquiries').insert({requester_id:user.id,full_name:f.elements.namedItem('name').value.trim(),organization:f.elements.namedItem('org').value||null,email:user.email,investment_focus:f.elements.namedItem('focus').value||null,message:f.elements.namedItem('message').value.trim()});document.getElementById('inquiry-status').textContent=error?error.message:'Your inquiry was submitted.';if(!error){f.reset();await refresh();}});
-const docs=document.getElementById('investor-docs'),{data,error}=await sb.from('corporate_investor_documents').select('id,title,storage_path').eq('published',true).eq('audience','approved_investors').order('created_at',{ascending:false});
-docs.innerHTML=error?safe(error.message):data?.length?'':'No documents available to your account.';
-for(const d of data||[]){const btn=elt('button',{type:'button',text:'Open '+d.title});btn.addEventListener('click',async()=>{const {data,error}=await sb.storage.from('corporate-investor-docs').createSignedUrl(d.storage_path,60);if(error)msg(error.message,true);else window.open(data.signedUrl,'_blank','noopener');});docs.append(btn);}
+setContent('<h2>Investor documents</h2><p>Confidential materials are available only to approved accounts.</p><div id="investor-access" class="panel">Checking account status…</div><div id="investor-docs" class="panel">Checking documents…</div>');
+// Claim any previously submitted inquiry only after verifying the signed-in email.
+await sb.rpc('corporate_claim_investor_inquiries');
+const access=document.getElementById('investor-access');
+const {data:approvals,error:approvalError}=await sb.from('corporate_investor_access').select('revoked_at,approved_at').eq('investor_id',user.id).limit(1);
+const approved=!approvalError&&approvals?.some(a=>a.revoked_at===null);
+access.textContent=approvalError?'Unable to verify access.':approved?'Your investor access is approved.':'Your account has not been approved for confidential documents.';
+const docs=document.getElementById('investor-docs');
+if(!approved){docs.textContent='Document access is restricted. You may send an inquiry without signing in.';const link=elt('a',{href:'/investors/inquiries/',text:'Contact investor relations'});docs.append(document.createTextNode(' '),link);return;}
+const {data,error}=await sb.from('corporate_investor_documents').select('id,title,storage_path').eq('published',true).eq('audience','approved_investors').order('created_at',{ascending:false});
+docs.innerHTML='';
+if(error){docs.textContent='Unable to load documents: '+error.message;return;}
+if(!data?.length){docs.textContent='No documents are currently shared with your account.';return;}
+for(const d of data){
+ const row=elt('div',{class:'line'},[elt('strong',{text:d.title})]);
+ const btn=elt('button',{type:'button',text:'Open PDF'});
+ btn.addEventListener('click',async()=>{
+  btn.disabled=true;
+  try{
+   const record=await sb.rpc('corporate_record_document_link',{p_document_id:d.id});
+   if(record.error)throw record.error;
+   const signed=await sb.storage.from('corporate-investor-docs').createSignedUrl(d.storage_path,60);
+   if(signed.error)throw signed.error;
+   window.open(signed.data.signedUrl,'_blank','noopener');
+  }catch(err){msg(err.message||'Unable to open this document.',true);}
+  finally{btn.disabled=false;}
+ });
+ row.append(btn);docs.append(row);
 }
+}
+
 async function admin(user){
 const {data:role,error:roleError}=await sb.rpc('corporate_portal_role');
 if(roleError || !['founder','recruiter','investor_relations'].includes(role)){setContent('<div class="panel"><h2>Staff access required</h2><p>This area is only available to authorized ChangeGrows staff.</p></div>');return;}
 setContent('<h2>Recruitment</h2><div id="admin-careers" class="panel">Loading…</div><h2>Investor inquiries</h2><div id="admin-investors" class="panel">Loading…</div><h2>Investor document access</h2><div id="admin-docs" class="panel">Loading…</div>');
 const careersPanel=document.getElementById('admin-careers'),investorsPanel=document.getElementById('admin-investors'),docsPanel=document.getElementById('admin-docs');
-const [{data:apps,error:ae},{data:ins,error:ie},{data:docs,error:de}]=await Promise.all([sb.from('corporate_applications').select('id,full_name,email,department,status,submitted_at,resume_path').order('submitted_at',{ascending:false}).limit(100),sb.from('corporate_investor_inquiries').select('id,requester_id,full_name,email,organization,status,message').order('created_at',{ascending:false}).limit(100),sb.from('corporate_investor_documents').select('id,title,published,audience').limit(100)]);
+const [{data:apps,error:ae},{data:ins,error:ie},{data:docs,error:de}]=await Promise.all([sb.from('corporate_applications').select('id,full_name,email,department,status,submitted_at,resume_path').order('submitted_at',{ascending:false}).limit(100),sb.from('corporate_investor_inquiries').select('id,requester_id,full_name,email,organization,investor_type,status,message,meeting_at,meeting_url,created_at').order('created_at',{ascending:false}).limit(100),sb.from('corporate_investor_documents').select('id,title,published,audience').limit(100)]);
 if(ae||ie||de){const text='Access is restricted to authorized ChangeGrows staff. Staff access is granted separately by the database administrator.';careersPanel.textContent=text;investorsPanel.textContent=text;docsPanel.textContent=text;return;}
 careersPanel.innerHTML=apps.length?'':'No applicants yet.';
 for(const a of apps){const row=elt('div',{class:'line'},[elt('strong',{text:a.full_name+' — '+(a.department||'General')}),elt('small',{text:a.email})]);const select=elt('select');for(const s of ['submitted','in_review','shortlisted','interview','declined','offer']){const o=elt('option',{value:s,text:s.replaceAll('_',' ')});if(a.status===s)o.selected=true;select.append(o)}select.addEventListener('change',async()=>{const {error}=await sb.from('corporate_applications').update({status:select.value,reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq('id',a.id);msg(error?error.message:'Candidate status updated.',!!error);});const b=elt('button',{type:'button',text:'View résumé'});b.addEventListener('click',async()=>{const {data,error}=await sb.storage.from('corporate-resumes').createSignedUrl(a.resume_path,60);if(error)msg(error.message,true);else window.open(data.signedUrl,'_blank','noopener')});const when=elt('input',{type:'datetime-local','aria-label':'Interview date and time'}),meeting=elt('input',{type:'url',placeholder:'Meeting URL (optional)','aria-label':'Meeting URL'}),schedule=elt('button',{type:'button',text:'Schedule interview'});schedule.addEventListener('click',async()=>{if(!when.value){msg('Choose an interview date and time.',true);return;}const {error}=await sb.from('corporate_interviews').insert({application_id:a.id,scheduled_for:new Date(when.value).toISOString(),meeting_url:meeting.value||null,created_by:user.id});if(error)msg(error.message,true);else{await sb.from('corporate_applications').update({status:'interview',reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq('id',a.id);msg('Interview scheduled.');}});row.append(select,b,when,meeting,schedule);careersPanel.append(row);}
-investorsPanel.innerHTML=ins.length?'':'No investor inquiries yet.';
-for(const a of ins){const row=elt('div',{class:'line'},[elt('strong',{text:a.full_name+' — '+(a.organization||'Individual')}),elt('small',{text:a.email}),elt('p',{text:a.message})]);const sel=elt('select');for(const s of ['received','reviewing','responded','closed']){const op=elt('option',{value:s,text:s});if(s===a.status)op.selected=true;sel.append(op);}sel.addEventListener('change',async()=>{const {error}=await sb.from('corporate_investor_inquiries').update({status:sel.value}).eq('id',a.id);msg(error?error.message:'Investor inquiry updated.',!!error);});const approve=elt('button',{type:'button',text:'Approve investor access'}),revoke=elt('button',{type:'button',text:'Revoke access'});approve.addEventListener('click',async()=>{const {error}=await sb.from('corporate_investor_access').upsert({investor_id:a.requester_id,approved_by:user.id,approved_at:new Date().toISOString(),revoked_at:null},{onConflict:'investor_id'});msg(error?error.message:'Investor access approved.',!!error);});revoke.addEventListener('click',async()=>{const {error}=await sb.from('corporate_investor_access').update({revoked_at:new Date().toISOString()}).eq('investor_id',a.requester_id);msg(error?error.message:'Investor access revoked.',!!error);});row.append(sel,approve,revoke);investorsPanel.append(row);}
+investorsPanel.innerHTML='';
+const summary=elt('div',{class:'investor-summary'},[
+ elt('strong',{text:'Total inquiries: '+ins.length}),
+ elt('span',{text:'New: '+ins.filter(i=>i.status==='received').length}),
+ elt('span',{text:'In review: '+ins.filter(i=>i.status==='reviewing').length})
+]);investorsPanel.append(summary);
+if(!ins.length)investorsPanel.append(elt('p',{text:'No investor inquiries yet.'}));
+const {data:noteData,error:noteError}=await sb.from('corporate_investor_internal_notes').select('inquiry_id,body,created_at').order('created_at',{ascending:false}).limit(200);
+const notesByInquiry=new Map();
+if(!noteError)for(const n of noteData||[]){const list=notesByInquiry.get(n.inquiry_id)||[];list.push(n);notesByInquiry.set(n.inquiry_id,list);}
+for(const a of ins){
+ const card=elt('article',{class:'investor-card'});
+ card.append(
+  elt('div',{class:'investor-card-title'},[
+   elt('strong',{text:a.full_name}),
+   elt('span',{text:a.organization||'Individual investor'})
+  ]),
+  elt('div',{class:'investor-meta'},[
+   elt('span',{text:(a.investor_type||'Investor').replaceAll('_',' ')}),
+   elt('span',{text:a.created_at?new Date(a.created_at).toLocaleDateString():'Unknown date'})
+  ]),
+  elt('p',{text:a.message})
+ );
+ const reply=elt('a',{class:'investor-reply',href:'mailto:'+encodeURIComponent(a.email)+'?subject='+encodeURIComponent('ChangeGrows investor inquiry'),text:'Reply by email'});
+ card.append(reply);
+ const selectLabel=elt('label',{text:'Inquiry status'});
+ const sel=elt('select');
+ for(const value of ['received','reviewing','responded','approved','declined','closed']){
+  const opt=elt('option',{value,text:value.replaceAll('_',' ')});
+  if(value===a.status)opt.selected=true;sel.append(opt);
+ }
+ sel.addEventListener('change',async()=>{
+  const {error}=await sb.from('corporate_investor_inquiries').update({status:sel.value,reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq('id',a.id);
+  msg(error?error.message:'Inquiry status updated.',!!error);
+ });
+ selectLabel.append(sel);card.append(selectLabel);
+ const meeting=elt('div',{class:'investor-meeting'});
+ const when=elt('input',{type:'datetime-local','aria-label':'Meeting date and time'});
+ if(a.meeting_at){const d=new Date(a.meeting_at);const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);when.value=local.toISOString().slice(0,16);}
+ const url=elt('input',{type:'url',placeholder:'https://… (meeting link)','aria-label':'Meeting URL'});
+ url.value=a.meeting_url||'';
+ const saveMeeting=elt('button',{type:'button',text:'Save meeting'});
+ saveMeeting.addEventListener('click',async()=>{
+  if(url.value&&(!url.checkValidity()||!url.value.startsWith('https://'))){msg('Use a valid HTTPS meeting link.',true);return;}
+  const value=when.value?new Date(when.value).toISOString():null;
+  const {error}=await sb.from('corporate_investor_inquiries').update({meeting_at:value,meeting_url:url.value||null,reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq('id',a.id);
+  msg(error?error.message:'Meeting details saved.',!!error);
+ });
+ meeting.append(elt('h4',{text:'Meeting'}),when,url,saveMeeting);
+ card.append(meeting);
+ const privateNotes=elt('div',{class:'investor-notes'},[elt('h4',{text:'Private notes'})]);
+ for(const note of notesByInquiry.get(a.id)||[])privateNotes.append(elt('p',{text:note.body}));
+ const noteEntry=elt('textarea',{rows:'2',maxlength:'3000',placeholder:'Internal note (not visible to the investor)','aria-label':'Internal note'});
+ const addNote=elt('button',{type:'button',text:'Add note'});
+ addNote.addEventListener('click',async()=>{
+  const body=noteEntry.value.trim();if(!body)return;
+  const {error}=await sb.from('corporate_investor_internal_notes').insert({inquiry_id:a.id,author_id:user.id,body});
+  if(error){msg(error.message,true);return;}
+  privateNotes.insertBefore(elt('p',{text:body}),noteEntry);
+  noteEntry.value='';msg('Private note saved.');
+ });
+ privateNotes.append(noteEntry,addNote);card.append(privateNotes);
+ const controls=elt('div',{class:'investor-access-controls'});
+ const approve=elt('button',{type:'button',text:'Approve document access'});
+ const revoke=elt('button',{type:'button',text:'Revoke access'});
+ if(!a.requester_id){
+  approve.disabled=true;revoke.disabled=true;
+  controls.append(elt('p',{text:'Access becomes available after this investor verifies their email and signs in to the private investor portal.'}));
+  const invite=elt('a',{class:'investor-reply',href:'mailto:'+encodeURIComponent(a.email)+'?subject='+encodeURIComponent('ChangeGrows investor account verification')+'&body='+encodeURIComponent('Please verify your email using https://changegrowsinc.com/investors/portal/ so we can review your access request.'),text:'Invite to verify account'});
+  controls.append(invite);
+ }else{
+  approve.addEventListener('click',async()=>{
+   const {error}=await sb.from('corporate_investor_access').upsert({investor_id:a.requester_id,approved_by:user.id,approved_at:new Date().toISOString(),revoked_at:null},{onConflict:'investor_id'});
+   msg(error?error.message:'Document access approved. An audit entry was recorded.',!!error);
+  });
+  revoke.addEventListener('click',async()=>{
+   const {error}=await sb.from('corporate_investor_access').update({revoked_at:new Date().toISOString()}).eq('investor_id',a.requester_id);
+   msg(error?error.message:'Document access revoked.',!!error);
+  });
+ }
+ controls.append(approve,revoke);card.append(controls);investorsPanel.append(card);
+}
+const logPanel=elt('section',{class:'panel'},[elt('h3',{text:'Investor access activity'})]);
+const {data:auditRows,error:auditError}=await sb.from('corporate_investor_audit').select('event,created_at').order('created_at',{ascending:false}).limit(30);
+if(auditError)logPanel.append(elt('p',{text:'Audit trail unavailable.'}));
+else if(!auditRows?.length)logPanel.append(elt('p',{text:'No recorded access activity yet.'}));
+else for(const e of auditRows)logPanel.append(elt('div',{class:'line'},[elt('strong',{text:e.event.replaceAll('_',' ')}),elt('small',{text:new Date(e.created_at).toLocaleString()})]));
+investorsPanel.after(logPanel);
 docsPanel.innerHTML=docs.length?'':'No investor documents uploaded.';
 for(const d of docs){const row=elt('div',{class:'line'},[elt('strong',{text:d.title}),elt('small',{text:d.published?'Available to approved investors':'Private draft'})]);const b=elt('button',{type:'button',text:d.published?'Withdraw document':'Publish to approved investors'});b.addEventListener('click',async()=>{const published=!d.published;const {error}=await sb.from('corporate_investor_documents').update({published,audience:published?'approved_investors':'internal'}).eq('id',d.id);if(error)msg(error.message,true);else{d.published=published;b.textContent=published?'Withdraw document':'Publish to approved investors';row.querySelector('small').textContent=published?'Available to approved investors':'Private draft';msg('Document visibility updated.');}});row.append(b);docsPanel.append(row);}
 const jobForm=elt('form',{id:'new-job',class:'panel'});
