@@ -1,0 +1,5 @@
+/* Only the default homepage art surface is affected. Product hover layers are untouched. */
+.cg-orange-sculpture{position:relative}
+.cg-orange-sculpture>.cg-kinetic-canvas{display:block;width:100%;height:100%;object-fit:contain}
+.cg-orange-sculpture.cg-kinetic-ready>.sculpture-fallback{display:none!important}
+@media(prefers-reduced-motion:reduce){.cg-kinetic-canvas{transition:none}}
