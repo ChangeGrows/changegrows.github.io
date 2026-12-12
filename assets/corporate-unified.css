@@ -82,3 +82,35 @@ main .hero .cg-living-leaf{margin-bottom:49px!important}
   }
   main .hero .cg-living-leaf{margin-bottom:37px!important}
 }
+
+
+/* v4: Optical artwork sizing, matching the prominent career-logo proportions.
+   This selector intentionally outranks older hero-local styles. */
+html body main .hero .cg-living-leaf,
+html body #companies > .cg-living-leaf,
+html body main .cg-living-leaf{
+  width:clamp(350px,40vw,495px)!important;
+  min-width:0!important;
+  max-width:calc(100vw - 40px)!important;
+  height:auto!important;
+  aspect-ratio:1030/600!important;
+  margin:0 auto 42px!important;
+}
+html body .cg-living-leaf canvas.cg-material-canvas{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:fill!important;
+}
+@media(max-width:650px){
+  html body main .hero .cg-living-leaf,
+  html body #companies > .cg-living-leaf,
+  html body main .cg-living-leaf{
+    width:clamp(280px,84vw,360px)!important;
+    max-width:calc(100vw - 32px)!important;
+    margin-bottom:29px!important;
+  }
+}
+@media(max-height:720px) and (min-width:651px){
+  html body main .hero .cg-living-leaf{width:clamp(310px,32vw,415px)!important;margin-bottom:24px!important}
+}
