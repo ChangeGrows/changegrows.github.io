@@ -7,7 +7,8 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const W=800,H=470,TAU=Math.PI*2,COUNT=20,DURATION=1000;
 const scenes=['Liquid chrome','City neon','Puzzle assembly','Voxels','Origami','Stained glass','Kintsugi marble','Circuit traces','Vinyl grooves','Darkroom photograph','Graffiti','Hologram','Lava lamp','Mirror shards','Typography','Blueprint','Oil painting','LED matrix','Ink cloud','Disco prism'];
 const layer=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
-const mask=layer(),a=layer(),b=layer(),m=mask.getContext('2d'),ac=a.getContext('2d'),bc=b.getContext('2d');
+const mask=layer(),a=layer(),b=layer(),lettering=layer(),m=mask.getContext('2d'),ac=a.getContext('2d'),bc=b.getContext('2d'),letterCtx=lettering.getContext('2d');
+let letteringRendered=false;
 const out=document.createElement('canvas');out.className='cg-kinetic-canvas';out.setAttribute('aria-hidden','true');const ctx=out.getContext('2d',{alpha:true});
 if(!ctx)return;
 let frame=0,visible=!document.hidden,ready=false,t0=0,last=-100,ratio=1;
@@ -104,11 +105,18 @@ function paint(g,i,t){
    polygon(g,[[x,y],[x+76,y-8],[x+31,y+76]],['#f6f9fc','#85a1bc','#b9cadb','#f4d9c9','#637b99'][j%5],'#f5faff9e');
    polygon(g,[[x+76,y-8],[x+76,y+72],[x+31,y+76]],['#182b3d','#eaf3ff','#7d8fa9'][j%3],'#f5faff9e')}
   break;
- case 14: // actual letterpress type as the material
-  fill(g,'#f8efe2');const letters='CHANGEGROWS•MAKELIFESIMPLE•';
-  g.textAlign='center';g.textBaseline='middle';
-  for(let row=0;row<22;row++)for(let col=0;col<47;col++){const j=row*47+col;
-   g.fillStyle=['#34354c','#ac657f','#c18b69','#6f909d'][j%4];g.font=(12+rnd(j,4)*8)+'px Georgia,serif';g.fillText(letters[(j+row)%letters.length],col*18,row*22+7)}
+ case 14: // illustrated letterpress: cached type with animated reveal
+  fill(g,'#f8efe2');
+  if(!letteringRendered){
+   const letters='CHANGEGROWS•MAKELIFESIMPLE•';
+   letterCtx.textAlign='center';letterCtx.textBaseline='middle';
+   for(let row=0;row<15;row++)for(let col=0;col<32;col++){const j=row*32+col;
+    letterCtx.fillStyle=['#34354c','#ac657f','#c18b69','#6f909d'][j%4];
+    letterCtx.font=(15+rnd(j,4)*9)+'px Georgia,serif';
+    letterCtx.fillText(letters[(j+row)%letters.length],col*26,row*32+12)}
+   letteringRendered=true;
+  }
+  g.save();g.beginPath();g.rect(0,0,W*smooth(t*1.5),H);g.clip();g.drawImage(lettering,0,0);g.restore();
   break;
  case 15: // technical architectural blueprint
   fill(g,'#16365a');
