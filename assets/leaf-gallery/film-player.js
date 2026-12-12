@@ -11,7 +11,37 @@ const layers=[document.createElement('div'),document.createElement('div')];
 layers.forEach((el,i)=>{el.className='cg-gallery-layer';el.dataset.galleryLayer=String(i);el.setAttribute('aria-hidden','true');host.appendChild(el)});
 function clear(){window.clearTimeout(timer);timer=0}
 function retire(layer){for(const video of layer.querySelectorAll('video')){video.pause();video.removeAttribute('src');video.load()}layer.replaceChildren()}
+function sculpturalScene(){
+ const canvas=document.createElement('canvas');canvas.width=1030;canvas.height=600;canvas.className='cg-gallery-artwork';canvas.setAttribute('aria-hidden','true');
+ const ctx=canvas.getContext('2d');const palette=['#ff735d','#ffbd42','#7c6cff','#28b9ff','#20cbb0','#f75ba9'];
+ let seed=71;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ const shapes=Array.from({length:145},(_,i)=>({x:rand()*1030,y:rand()*600,r:18+rand()*65,c:palette[i%6],a:rand()*6.28,k:i%4,p:rand()*6.28}));
+ let frame=0,start=performance.now();
+ function draw(now){
+ if(!canvas.isConnected){if(now-start<1000)frame=requestAnimationFrame(draw);return}
+ if(document.hidden||!onscreen||reduce.matches){frame=requestAnimationFrame(draw);return}
+ const t=(now-start)/1000;ctx.clearRect(0,0,1030,600);
+ const bg=ctx.createLinearGradient(0,600,1030,0);bg.addColorStop(0,'#21104b');bg.addColorStop(.5,'#111d48');bg.addColorStop(1,'#51213f');ctx.fillStyle=bg;ctx.fillRect(0,0,1030,600);
+ const assembly=Math.min(1,t/1.8);const ease=1-Math.pow(1-assembly,3);
+ for(const o of shapes){
+ const x=o.x+(1-ease)*(o.x-515)*.8+Math.sin(t*.65+o.p)*13,y=o.y+(1-ease)*(o.y-300)*.8+Math.cos(t*.72+o.p)*11;
+ ctx.save();ctx.translate(x,y);ctx.rotate(o.a+Math.sin(t*.4+o.p)*.3);const r=o.r;
+ ctx.shadowColor='#08091c';ctx.shadowBlur=12;ctx.shadowOffsetY=7;
+ const g=ctx.createRadialGradient(-r*.35,-r*.45,1,0,0,r*1.25);g.addColorStop(0,'#fff');g.addColorStop(.24,o.c);g.addColorStop(.72,o.c);g.addColorStop(1,'#15102d');ctx.fillStyle=g;
+ ctx.beginPath();
+ if(o.k===0)ctx.ellipse(0,0,r,r*.84,0,0,Math.PI*2);
+ else if(o.k===1)ctx.roundRect(-r*.8,-r*.6,r*1.6,r*1.2,r*.23);
+ else if(o.k===2){ctx.ellipse(0,0,r,r*.75,0,0,Math.PI*2);ctx.ellipse(0,0,r*.48,r*.35,0,0,Math.PI*2,true)}
+ else{for(let j=0;j<4;j++){const a=j*Math.PI/2;ctx.moveTo(Math.cos(a)*r*.45+r*.56,Math.sin(a)*r*.45);ctx.arc(Math.cos(a)*r*.45,Math.sin(a)*r*.45,r*.56,0,Math.PI*2)}}
+ ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
+ }
+ frame=requestAnimationFrame(draw);
+ }
+ frame=requestAnimationFrame(draw);return canvas;
+}
+
 function makeMedia(film) {
+ if(film.id==='01-liquid-chrome')return sculpturalScene();
  const node=document.createElement(film.rendered?'video':'img');
  node.className='cg-gallery-artwork';node.setAttribute('aria-hidden','true');
  if(film.rendered){
@@ -31,6 +61,7 @@ function prepare(film,layer,done){
  const fail=()=>{if(node.tagName==='VIDEO'){retire(layer);let img=document.createElement('img');img.className='cg-gallery-artwork';img.alt='';img.src=film.poster;img.addEventListener('load',done,{once:true});layer.appendChild(img)}else{host.dataset.leafGallery='asset-error'}};
  node.addEventListener('error',fail,{once:true});
  layer.appendChild(node);
+ if(node.tagName==='CANVAS'){done();return;}
  if(node.complete && node.tagName==='IMG' && node.naturalWidth)finish();
  if(node.tagName==='VIDEO')node.play().catch(()=>{});
 }
