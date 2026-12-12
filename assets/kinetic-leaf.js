@@ -6,13 +6,15 @@ if(!host||host.dataset.kineticLeaf)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const studyIds=Object.freeze(['chrome','neon','puzzle','voxels','origami','stained-glass','kintsugi','circuit','vinyl','darkroom','graffiti','hologram','lava-lamp','mirror','typography','blueprint','oil-paint','led','smoke','disco']);
 const W=800,H=470,TAU=Math.PI*2,COUNT=20,DURATION=1000;
+const sceneGlows=['#b9e6ff','#f488df','#ffe0c5','#a39bf1','#ffddc2','#a2f8ef','#f5ca84','#79f6dc','#dc9ce8','#e5a8a0','#ff88a7','#91ecff','#ffbd86','#b8daff','#e5b998','#8fdaff','#f8b691','#c4b8ff','#c4bbde','#ffc987'];
+const lightReflective=new Set([0,1,5,6,7,8,11,13,19]);
 const scenes=['Liquid chrome','City neon','Puzzle assembly','Voxels','Origami','Stained glass','Kintsugi marble','Circuit traces','Vinyl grooves','Darkroom photograph','Graffiti','Hologram','Lava lamp','Mirror shards','Typography','Blueprint','Oil painting','LED matrix','Ink cloud','Disco prism'];
 const layer=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
 const mask=layer(),a=layer(),b=layer(),lettering=layer(),m=mask.getContext('2d'),ac=a.getContext('2d'),bc=b.getContext('2d'),letterCtx=lettering.getContext('2d');
 let letteringRendered=false;
 const out=host.querySelector('canvas.cg-material-canvas')||document.createElement('canvas');out.className='cg-material-canvas cg-kinetic-canvas';out.setAttribute('aria-hidden','true');const ctx=out.getContext('2d',{alpha:true});
 if(!ctx)return;
-let frame=0,visible=!document.hidden,ready=false,t0=0,last=-100,ratio=1;
+let frame=0,visible=!document.hidden,ready=false,t0=0,last=-100,ratio=1,lastScene=-1;
 const rnd=(i,k=0)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 const sat=n=>Math.max(0,Math.min(1,n)),smooth=n=>{const x=sat(n);return x*x*(3-2*x)};
 const point=(g,x,y,r,color)=>{g.beginPath();g.arc(x,y,Math.max(.05,r),0,TAU);g.fillStyle=color;g.fill()};
@@ -151,37 +153,60 @@ function paint(g,i,t){
  g.restore();g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);g.globalCompositeOperation='source-over';
 }
 function draw(ms){
- // Each study occupies precisely one second. Both outgoing and incoming layers
- // use the same progression at a boundary, eliminating the old material jump.
+ // Twenty precisely timed one-second material studies, with a continuous 270ms
+ // handoff that preserves the two-leaf outline at every moment.
  const phase=((ms%(COUNT*DURATION))+COUNT*DURATION)%(COUNT*DURATION)/DURATION;
  const i=Math.floor(phase),p=phase-i,prev=(i+COUNT-1)%COUNT;
- const mix=smooth(p/.27);
- paint(ac,prev,Math.min(1,.73+p));
+ const firstFrame=ms<DURATION&&i===0;
+ const mix=firstFrame?1:smooth(p/.27);
+ if(i!==lastScene){
+  lastScene=i;host.dataset.kineticStudy=studyIds[i];
+  host.style.setProperty('--cg-leaf-glow',sceneGlows[i]);
+ }
  paint(bc,i,p);
  ctx.clearRect(0,0,W,H);
- if(mix>=1){ctx.drawImage(b,0,0);return}
- if(mix<=0){ctx.drawImage(a,0,0);return}
- // Softly staggered material strips give the transformation direction and depth
- // while retaining the official two-leaf silhouette throughout.
- ctx.drawImage(a,0,0);
- const sw=W/80;
- ctx.save();
- for(let j=0;j<80;j++){
-  const x=j*sw,stagger=(rnd(j,2)-.5)*.17;
-  const reveal=smooth((mix+stagger)*1.07);
-  if(reveal<=0)continue;
-  const h=H*reveal,off=Math.sin(j*.46+p*TAU)*Math.sin(Math.PI*reveal)*5;
-  ctx.drawImage(b,x,0,sw+1,h,x+off,0,sw+1,h);
+ if(mix>=1)ctx.drawImage(b,0,0);
+ else {
+  // The outgoing material is held on its *last* frame. Its final moment
+  // matches the new second's first moment; no reset, blank frame or pop.
+  paint(ac,prev,1);
+  ctx.drawImage(a,0,0);
+  if(mix>0){
+   const sw=W/80;ctx.save();
+   for(let j=0;j<80;j++){
+    const x=j*sw,stagger=(rnd(j,2)-.5)*.14;
+    const reveal=smooth((mix+stagger)*1.065);
+    if(reveal<=0)continue;
+    const h=H*reveal;
+    const off=Math.sin(j*.46+p*TAU)*Math.sin(Math.PI*reveal)*3.5;
+    ctx.drawImage(b,x,0,sw+1,h,x+off,0,sw+1,h);
+   }
+   ctx.restore();
+  }
  }
- ctx.restore();
+ // A narrow moving specular highlight belongs only to reflective materials.
+ // Organic scenes retain their grain, texture and nonmetallic surfaces.
+ if(lightReflective.has(i)){
+  const travel=-190+p*1190;
+  const gleam=ctx.createLinearGradient(travel-120,20,travel+130,H-20);
+  gleam.addColorStop(0,'#ffffff00');
+  gleam.addColorStop(.42,'#ffffff00');
+  gleam.addColorStop(.51,'#ffffff74');
+  gleam.addColorStop(.58,'#ffffff16');
+  gleam.addColorStop(1,'#ffffff00');
+  ctx.save();ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=i===0?.48:.28;
+  ctx.fillStyle=gleam;ctx.fillRect(0,0,W,H);ctx.restore();
+ }
 }
 function resize(){ratio=Math.min(devicePixelRatio||1,2);out.width=W*ratio;out.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(ready)draw(reduced.matches?270:performance.now()-t0)}
 function stop(){cancelAnimationFrame(frame);frame=0}
 function loop(ts){if(!visible||reduced.matches||!ready)return;frame=requestAnimationFrame(loop);if(ts-last<32)return;last=ts;draw(ts-t0)}
 function start(){stop();if(!ready)return;if(reduced.matches){draw(0);return}if(!visible)return;t0=performance.now();last=-100;frame=requestAnimationFrame(loop)}
 resize();
+// Pre-render typography before the first visible cycle to avoid its first-use hitch.
+paint(ac,14,.8);
 const svg=new Image();
-svg.onload=()=>{m.clearRect(0,0,W,H);m.drawImage(svg,55,34,690,402);ready=true;if(out.parentNode!==host)host.appendChild(out);draw(0);host.classList.add('cg-kinetic-ready','is-ready');host.dataset.kineticLeaf='twenty-studies-v2';host.dataset.kineticSequence=studyIds.join(',');start()};
+svg.onload=()=>{m.clearRect(0,0,W,H);m.drawImage(svg,55,34,690,402);ready=true;if(out.parentNode!==host)host.appendChild(out);draw(0);host.classList.add('cg-kinetic-ready','is-ready');host.dataset.kineticLeaf='twenty-studies-v4';host.dataset.kineticSequence=studyIds.join(',');start()};
 svg.onerror=()=>{host.dataset.kineticLeaf='';};
 svg.src='/assets/changegrows-leaf.svg';
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;visible?start():stop()});
