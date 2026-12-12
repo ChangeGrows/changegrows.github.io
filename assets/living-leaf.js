@@ -1,6 +1,6 @@
-/* Living Leaf IV — seven hand-choreographed transformations.
- * The official ChangeGrows leaf is the geometry for every sequence.
- * Scenes are individual moving artworks, not a texture/particle slideshow.
+/* Living Leaf — six deliberately art-directed transformations.
+ * The official ChangeGrows silhouette anchors the sequence.
+ * Shapes move, fold, swim and disperse instead of switching via a fade slideshow.
  */
 (() => {
   'use strict';
@@ -9,10 +9,10 @@
   if(!canvas)return;
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx)return;
-  const W=824,H=480,CX=W*.5,CY=H*.52,TAU=Math.PI*2,HOLD=2800,CHANGE=1500,STEP=HOLD+CHANGE;
-  const stories=['prism','chrome','origami','butterfly','koi','jellyfish','balloons','paperbird','dandelion','garden','watercolor','starlight'];
+  const W=824,H=480,CX=W*.5,CY=H*.52,TAU=Math.PI*2,HOLD=2650,CHANGE=1750,STEP=HOLD+CHANGE;
+  const stories=['prism','chrome','origami','butterfly','koi','dandelion'];
   const palette=['#68e5dc','#e7b8fd','#ffbd88','#a5e6ba','#a3c7ff','#f7a4c2'];
-  const clockKey='changegrows.living-leaf.motion-art.v5';
+  const clockKey='changegrows.living-leaf.directed.v1';
   let epoch=Date.now(),active=false,raf=0,last=-Infinity,loaded=false,lastPalette=-1;
   try{const saved=Number(sessionStorage.getItem(clockKey));if(saved>0&&saved<=epoch)epoch=saved;else sessionStorage.setItem(clockKey,String(epoch))}catch(e){}
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -380,92 +380,67 @@
       default:scene(kind,t);
     }
   }
-  function transformation(from,to,t,p){
-    const q=ease(p),lift=ease((p-.15)/.78),vanish=1-ease((p-.42)/.58);
-    const show=ease((p-.10)/.87);
-    ctx.save();
-    if(from==='butterfly'&&to==='koi'){
-      // Each leaf-wing curls into a swimming body; two fish separate along
-      // their own curved arcs. The complete butterfly is not replaced by dots.
-      ctx.save();
-      ctx.translate(CX,CY);ctx.rotate(-q*.18);ctx.scale(1-q*.53,1-q*.42);ctx.translate(-CX,-CY);
-      ctx.globalAlpha=vanish;butterflyScene(t,1+q*.6);ctx.restore();
-      const glide=(1-q)*78,fishScale=.18+.82*show;
-      ctx.globalAlpha=show;
-      koi(CX-121+glide,CY-12-glide*.23,.06+(.12*q),.92*fishScale,'#f28f68',t,0);
-      koi(CX+121-glide,CY+8+glide*.23,Math.PI+.12,.92*fishScale,'#8bbde7',t,2.4);
-      ctx.globalAlpha=1;
-      if(q<.93){
-        ctx.save();ctx.globalAlpha=Math.sin(Math.PI*q)*.45;
-        for(const sign of [-1,1]){
-          ctx.beginPath();ctx.moveTo(CX+sign*40,CY+42);
-          ctx.bezierCurveTo(CX+sign*73,CY-58,CX+sign*147,CY+84,CX+sign*116,CY+24);
-          ctx.strokeStyle=sign<0?'#fbd5c7':'#b7dfff';ctx.lineWidth=3;ctx.stroke();
-        }ctx.restore();
-      }
-    }else if(from==='koi'&&to==='jellyfish'){
-      // Fins flow into ribbons and converge beneath a growing translucent bell.
-      ctx.save();ctx.translate(CX,CY);ctx.rotate(q*.35);
-      ctx.scale(1-q*.44,1-q*.42);ctx.translate(-CX,-CY);
-      ctx.globalAlpha=vanish;koiArt(t+q*1.8);ctx.restore();
-      ctx.save();ctx.globalAlpha=show;
-      ctx.translate(CX,CY);ctx.scale(.55+.45*show,.55+.45*show);ctx.translate(-CX,-CY);
-      jellyfishArt(t);ctx.restore();
-      ctx.save();ctx.globalAlpha=Math.sin(Math.PI*q)*.53;
-      for(let i=0;i<6;i++){
-        const x=CX+(i-2.5)*36;
-        ctx.beginPath();ctx.moveTo(x,CY+40);
-        ctx.bezierCurveTo(x-38+Math.sin(t+i)*25,CY+80,x+20,CY+132,x-18,CY+180);
-        ctx.lineWidth=3;ctx.strokeStyle=i%2?'#e6c9ed':'#b6eafa';ctx.stroke();
-      }ctx.restore();
-    }else if(from==='jellyfish'&&to==='balloons'){
-      // Floating bell rises; its tendrils resolve into balloon strings.
-      ctx.save();ctx.globalAlpha=vanish;
-      ctx.translate(CX,CY);ctx.scale(1+q*.15,1-q*.57);ctx.translate(-CX,-CY-q*75);
-      jellyfishArt(t);ctx.restore();
-      ctx.save();ctx.globalAlpha=show;
-      ctx.translate(CX,CY);ctx.rotate((1-show)*-.15);
-      ctx.scale(.58+.42*show,.58+.42*show);ctx.translate(-CX,-CY);
-      balloonArt(t);ctx.restore();
-    }else if(from==='balloons'&&to==='paperbird'){
-      // The balloon cluster contracts like a pulled bundle of paper,
-      // which unfolds into a single three-dimensional crane.
-      ctx.save();ctx.globalAlpha=vanish;
-      ctx.translate(CX,CY);ctx.rotate(-q*.18);
-      ctx.scale(1-q*.64,1-q*.64);ctx.translate(-CX,-CY-q*67);
-      balloonArt(t);ctx.restore();
-      ctx.save();ctx.globalAlpha=show;
-      ctx.translate(CX,CY);ctx.rotate((1-show)*.26);
-      ctx.scale(.32+.68*show,.55+.45*show);ctx.translate(-CX,-CY);
-      paperBirdArt(t);ctx.restore();
-      ctx.save();ctx.globalAlpha=Math.sin(q*Math.PI)*.48;
-      for(let i=0;i<4;i++)stroke(ctx,[[CX-80+i*37,CY+80],[CX-25+i*28,CY+15],[CX+i*8,CY-76]],'#fff4e8',1.5);
-      ctx.restore();
-    }else if(from==='paperbird'&&to==='dandelion'){
-      // Folded planes open like petals; the fine seed clock takes over.
-      ctx.save();ctx.globalAlpha=vanish;ctx.translate(CX,CY);
-      ctx.rotate(-q*.4);ctx.scale(1-q*.5,1-q*.17);ctx.translate(-CX,-CY);
-      paperBirdArt(t);ctx.restore();
-      ctx.save();ctx.globalAlpha=show;
-      ctx.translate(CX,CY);ctx.scale(.3+.7*show,.3+.7*show);ctx.translate(-CX,-CY);
-      dandelionArt(t);ctx.restore();
-      const petals=Math.sin(q*Math.PI);
-      ctx.save();ctx.globalAlpha=petals*.55;
-      for(let i=0;i<12;i++){
-        const a=i*TAU/12+t*.14;
-        const x=CX+Math.cos(a)*q*132,y=CY+Math.sin(a)*q*90;
-        ellipse(ctx,x,y,10*petals,3.5*petals,a,'#fff2da');
-      }ctx.restore();
-    }else if(from==='dandelion'&&to==='garden'){
-      // Every floating seed leaves the clock and the leaf grows upward.
-      ctx.save();ctx.globalAlpha=vanish;
-      ctx.translate(CX,CY);ctx.scale(1-q*.32,1-q*.32);
-      ctx.translate(-CX,-CY);dandelionArt(t,q);ctx.restore();
-      ctx.save();ctx.globalAlpha=show;
-      ctx.translate(CX,CY+48*(1-show));ctx.scale(.46+.54*show,.38+.62*show);
-      ctx.translate(-CX,-CY);scene('garden',t);ctx.restore();
-    }
+
+  // Two paper panels separate into living butterfly wings. Their positions
+  // drive the fish turn; there is no leaf-to-sparkle reset between objects.
+  function butterflyIntoKoi(time,p){
+    const q=ease(p),startFade=1-ease((p-.15)/.68),arrive=ease((p-.18)/.78);
+    ctx.save();ctx.translate(CX,CY);ctx.scale(1-q*.27,1-q*.25);
+    ctx.translate(-CX,-CY);ctx.globalAlpha=startFade;butterflyScene(time,1+q*.34);ctx.restore();
+    const spread=(1-arrive)*48;
+    ctx.save();ctx.globalAlpha=arrive;
+    koi(CX-121+spread,CY-12-spread*.38,Math.PI*.06+Math.sin(time*.55)*.13,.92*arrive,'#f28f68',time,0);
+    koi(CX+121-spread,CY+8+spread*.38,Math.PI+.12+Math.sin(time*.55)*.13,.92*arrive,'#8bbde7',time,2.4);
     ctx.restore();
+    // A single sweep links the separating wings to each swimming tail.
+    ctx.save();ctx.globalAlpha=Math.sin(Math.PI*q)*.58;
+    for(const sign of [-1,1]){
+      ctx.beginPath();ctx.moveTo(CX+sign*12,CY+88);
+      ctx.bezierCurveTo(CX+sign*56,CY-20,CX+sign*178,CY+49,CX+sign*169,CY-18);
+      ctx.strokeStyle=sign<0?'#eec6c2':'#a3d8f1';ctx.lineWidth=3;ctx.stroke();
+    }ctx.restore();
+  }
+  // The two fish swim in a widening spiral, leaving arcs which resolve into
+  // the fine radial seeds of a dandelion clock. Drift starts in the late beat.
+  function koiIntoDandelion(time,p){
+    const q=ease(p),fade=1-ease((p-.34)/.62),appear=ease((p-.25)/.70);
+    ctx.save();ctx.globalAlpha=fade;
+    ctx.translate(CX,CY);
+    ctx.rotate(q*TAU*.38);
+    ctx.scale(1-q*.28,1-q*.28);
+    ctx.translate(-CX,-CY);
+    koiArt(time+q*1.4);ctx.restore();
+    ctx.save();ctx.globalAlpha=appear;
+    ctx.translate(CX,CY);
+    ctx.scale(.50+.5*appear,.50+.5*appear);
+    ctx.translate(-CX,-CY);
+    dandelionArt(time,0);ctx.restore();
+    ctx.save();ctx.globalAlpha=Math.sin(Math.PI*q)*.56;
+    for(let i=0;i<18;i++){
+      const angle=i*TAU/18+q*2;
+      const radius=46+130*q;
+      const x=CX+Math.cos(angle)*radius,y=CY-55+Math.sin(angle)*radius*.8;
+      stroke(ctx,[[x,y],[x+Math.cos(angle)*15,y+Math.sin(angle)*15]],'#fdf1d7',1.5);
+    }ctx.restore();
+  }
+  // Detached dandelion seeds carry the motion away. The same swirl gathers
+  // into refracting glass segments, closing the sequence without a white flash.
+  function dandelionIntoGlass(time,p){
+    const q=ease(p),visible=1-ease((p-.45)/.50),formed=ease((p-.22)/.76);
+    ctx.save();ctx.globalAlpha=visible;dandelionArt(time,q);ctx.restore();
+    // Light-ribbons become actual facets of the leaf; shape is revealed by
+    // rotating narrow pieces, not by a radial fade/particle wipe.
+    source('prism',time);
+    const slices=11,sw=W/slices;
+    ctx.save();ctx.globalAlpha=formed;
+    for(let i=0;i<slices;i++){
+      const startX=i*sw,off=(1-formed)*(i%2?-1:1)*(30+15*hash(i,4));
+      ctx.save();ctx.translate(CX,CY);
+      ctx.rotate((1-formed)*(i%2?-.12:.12));
+      ctx.translate(-CX,-CY);
+      ctx.beginPath();ctx.rect(startX,0,sw+1,H);ctx.clip();
+      ctx.drawImage(surface,off,0);ctx.restore();
+    }ctx.restore();
   }
 
   function drawAt(timestamp){
@@ -477,7 +452,7 @@
     const time=(Date.now()-epoch)/1000;
     if(index!==lastPalette){
       lastPalette=index;
-      const tones=['#99e5ec','#e9d5ee','#efd0b4','#d5a8f2','#ffaf8d','#a4eaf5','#ffce9b','#eac3df','#dae8bf','#afe9b5','#f6c3c9','#bbabf7'];
+      const tones=['#a5d9ef','#d7dfe7','#f6c4ae','#d7aff2','#e5a28c','#e6e9bd'];
       host.style.setProperty('--cg-leaf-glow',tones[index]);
     }
     ctx.clearRect(0,0,W,H);
@@ -487,15 +462,9 @@
       case 'prism': fracture(time,p);break;
       case 'chrome': meltIntoPaper(time,p);break;
       case 'origami': paperToButterfly(time,p);break;
-      case 'butterfly': transformation('butterfly','koi',time,p);break;
-      case 'koi': transformation('koi','jellyfish',time,p);break;
-      case 'jellyfish': transformation('jellyfish','balloons',time,p);break;
-      case 'balloons': transformation('balloons','paperbird',time,p);break;
-      case 'paperbird': transformation('paperbird','dandelion',time,p);break;
-      case 'dandelion': transformation('dandelion','garden',time,p);break;
-      case 'garden': blossomTransition(p,time);break;
-      case 'watercolor': watercolorToStars(time,p);break;
-      default: starsToGlass(time,p);
+      case 'butterfly': butterflyIntoKoi(time,p);break;
+      case 'koi': koiIntoDandelion(time,p);break;
+      case 'dandelion': dandelionIntoGlass(time,p);break;
     }
   }
   function stop(){active=false;cancelAnimationFrame(raf)}
