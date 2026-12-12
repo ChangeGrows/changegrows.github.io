@@ -2,7 +2,7 @@
 .cg-living-leaf{width:min(26vw,240px);height:clamp(115px,17vw,190px);position:relative;isolation:isolate;margin:0 auto 24px;flex:none;filter:drop-shadow(0 0 35px rgba(127,193,234,.28));transition:filter 2s ease}
 .cg-living-leaf::before{content:"";position:absolute;inset:0;background:url('/assets/changegrows-leaf.svg') center/contain no-repeat;opacity:.10;filter:invert(1)}
 .cg-leaf-scene{position:absolute;inset:0;overflow:hidden;isolation:isolate;-webkit-mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;background:#1d3040}
-.cg-leaf-layer{position:absolute;inset:-16%;opacity:0;transform:scale(1.025);transition:opacity 2.3s ease,transform 8s ease;will-change:opacity,transform}
+.cg-leaf-layer{position:absolute;inset:-16%;opacity:0;transform:scale(1.025);transition:opacity .65s ease,transform 3s ease;will-change:opacity,transform}
 .cg-leaf-layer.is-active{opacity:1;transform:scale(1)}
 .cg-leaf-layer::before,.cg-leaf-layer::after{content:"";position:absolute;inset:0;pointer-events:none}
 .cg-nature{background:radial-gradient(ellipse at 20% 70%,#c5f9a3 0%,transparent 36%),linear-gradient(145deg,#0d443c,#49ae68 48%,#ccf08a)}
