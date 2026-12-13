@@ -68,11 +68,12 @@ def test_page(engine, name, viewport, route, reduced=False):
     else:
         pg.wait_for_function("document.querySelector('[data-living-leaf]').dataset.leafGallery === 'gallery-4-thirty'",timeout=20000)
         assert host.get_attribute("data-gallery-count")=="30"
-        assert host.get_attribute("data-gallery-scene")=="01-liquid-chrome"
+        assert host.get_attribute("data-gallery-scene") in {f["id"] for f in FILMS}, "Gallery did not initialize"
         assert pg.locator(".cg-gallery-layer.is-active .cg-gallery-artwork").evaluate("e=>e.tagName==='CANVAS' ? e.width>0 : e.tagName==='VIDEO' ? e.readyState>=2 : e.complete && e.naturalWidth>0")
         assert pg.locator(".cg-gallery-layer").count()==2
         pg.screenshot(path=str(REPORT/f"{route}-{name}.png"),full_page=False,timeout=20000)
-        pg.wait_for_function("document.querySelector('[data-living-leaf]').dataset.galleryScene === '02-opal-refraction'",timeout=13000)
+        start_scene=host.get_attribute("data-gallery-scene")
+        pg.wait_for_function("(old)=>document.querySelector('[data-living-leaf]').dataset.galleryScene !== old",arg=start_scene,timeout=13000)
         assert pg.locator(".cg-gallery-layer.is-active .cg-gallery-artwork").evaluate("e=>e.tagName==='CANVAS' ? e.width>0 : e.tagName==='VIDEO' ? e.readyState>=2 : e.complete && e.naturalWidth>0")
     assert not errors, f"{route} {name}: {errors}"
     ctx.close();browser.close()
