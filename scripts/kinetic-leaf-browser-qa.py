@@ -6,7 +6,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION="material-studio-v1"
+VERSION="art-of-change-approved-v13"
 manifest=json.loads((ROOT/"assets/leaf-gallery/manifest.json").read_text())
 assert manifest["leaf"]=="/assets/changegrows-leaf.svg"
 assert len(manifest["films"])==18  # approved artwork remains preserved in Git
@@ -18,21 +18,25 @@ for i in range(1,19):
         assert artwork.size==(1030,600)
     assert manifest["films"][i-1]["artwork"]==f"/assets/leaf-gallery/canonical/{i:02d}.webp"
 
-js=(ROOT/"assets/leaf-gallery/material-studio.js").read_text()
-css=(ROOT/"assets/leaf-gallery/material-studio.css").read_text()
-assert "duration=1000" in js and "blendMs=460" in js
-assert "refractive-glass" in js and "pigment-flow" in js and "folded-paper" in js
-assert "changegrows-leaf.svg" in js and css
+js=(ROOT/"assets/leaf-gallery/film-player.js").read_text()
+css=(ROOT/"assets/leaf-gallery/film-player.css").read_text()
+assert "lastReveal=performance.now()" in js
+assert VERSION in js
+assert "changegrows-leaf.svg" in css
 assert "mask:url('/assets/changegrows-leaf.svg')" in css
-assert not any(mark in js for mark in ("cg-art-controls","cg-art-pause","transform:scale"))
 assert "margin-bottom" not in css
-assert "material-studio.js" not in (ROOT/"index.html").read_text()
+motion=(ROOT/"assets/leaf-gallery/artwork-motion.js").read_text()
+motion_css=(ROOT/"assets/leaf-gallery/artwork-motion.css").read_text()
+assert "first-horizon" in motion and "the-next-chapter" in motion
+assert "globalAlpha=.56" in motion
+assert "changegrows-leaf.svg" in motion_css
 for section in ("companies","careers","investors"):
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
-    assert f"material-studio.js?v={VERSION}" in html
-    assert f"material-studio.css?v={VERSION}" in html
-    assert "film-player.js" not in html and "artwork-motion.js" not in html
+    assert f"film-player.js?v={VERSION}" in html
+    assert f"artwork-motion.js?v={VERSION}-motion-2" in html
+    assert "material-studio.js" not in html
+    assert "material-studio.css" not in html
 
 REPORT=ROOT/"kinetic-leaf-browser-report"
 REPORT.mkdir(exist_ok=True)
@@ -53,16 +57,17 @@ def test(browser_type,section,reduced):
     leaf.scroll_into_view_if_needed()
     page.wait_for_function(
         "document.querySelector('[data-living-leaf]').dataset.artChangeReady==='yes'",timeout=15000)
-    assert leaf.get_attribute("data-gallery-count")=="4"
+    assert leaf.get_attribute("data-gallery-count")=="18"
+    assert leaf.get_attribute("data-gallery-scene")=="first-horizon"
     assert leaf.evaluate("e=>Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-1030/600)<.04")
-    canvas=page.locator(".cg-material-studio")
-    assert canvas.count()==1
-    assert canvas.evaluate("e=>e.width===1030 && e.height===600")
-    assert canvas.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
-    assert page.locator(".cg-art-image,.cg-art-motion,.cg-art-controls").count()==0
-    page.wait_for_function(
-        "()=>document.querySelector('.cg-material-studio').getContext('2d').getImageData(520,300,1,1).data[3]===255",
-        timeout=5000)
+    art=page.locator(".cg-art-image.is-active")
+    assert art.count()==1
+    assert art.evaluate("e=>e.complete && e.naturalWidth===1030")
+    assert art.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
+    assert page.locator(".cg-material-studio").count()==0
+    overlay=page.locator(".cg-art-motion")
+    assert overlay.count()==1
+    assert overlay.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
     bounds=leaf.bounding_box()
     page.wait_for_timeout(100)
     assert abs(leaf.bounding_box()["y"]-bounds["y"])<1,section
@@ -76,7 +81,7 @@ def test(browser_type,section,reduced):
             "(initial)=>document.querySelector('[data-living-leaf]').dataset.galleryScene!==initial",
             arg=initial,timeout=4000)
         next_scene=leaf.get_attribute("data-gallery-scene")
-        assert next_scene in ("refractive-glass","pigment-flow","folded-paper","liquid-chrome")
+        assert next_scene=="digital-pulse"
         page.wait_for_function(
             "(previous)=>document.querySelector('[data-living-leaf]').dataset.galleryScene!==previous",
             arg=next_scene,timeout=4000)
