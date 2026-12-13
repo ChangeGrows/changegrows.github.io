@@ -14,7 +14,7 @@
     root.appendChild(img);
   });
   let gallery=[],current=0,visibleLayer=0,timer=null,exitTimer=null;
-  let changing=false,pageVisible=!document.hidden,leafVisible=true;
+  let changing=false,pageVisible=!document.hidden,leafVisible=true,lastReveal=performance.now();
   const srcFor=i=>gallery[i].artwork+'?v='+version;
   const canPlay=()=>!motion.matches && pageVisible && leafVisible;
   const stopTimer=()=>{if(timer!==null)clearTimeout(timer);timer=null;};
@@ -31,7 +31,7 @@
   });
   const schedule=()=>{
     stopTimer();
-    if(canPlay() && gallery.length && !changing)timer=setTimeout(next,1000);
+    if(canPlay() && gallery.length && !changing)timer=setTimeout(next,Math.max(16,1000-(performance.now()-lastReveal)));
   };
   async function next(){
     stopTimer();
@@ -51,6 +51,7 @@
       leaving.classList.remove('is-active','is-initial');
       leaving.classList.add('is-exiting');
       entering.classList.add('is-active');
+      lastReveal=performance.now();
       exitTimer=setTimeout(()=>{
         leaving.classList.remove('is-exiting');exitTimer=null;
       },250);
@@ -88,6 +89,7 @@
       gallery=data.films;
       const src=await load(srcFor(0));
       layers[0].src=src;layers[0].classList.add('is-active','is-initial');
+      lastReveal=performance.now();
       root.classList.add('is-ready','cg-gallery-ready');
       root.dataset.artChangeReady='yes';
       root.dataset.leafGallery=version;
