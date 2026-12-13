@@ -4,8 +4,10 @@
 const host=document.querySelector('[data-living-leaf]');
 if (!host || host.dataset.leafGallery) return;
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+const explicitPlayback=host.dataset.autoplay==='true';
+const motionBlocked=()=>reduce.matches&&!explicitPlayback;
 host.dataset.leafGallery='loading';
-if (reduce.matches) { host.dataset.leafGallery='reduced-motion'; return; }
+if (motionBlocked()) { host.dataset.leafGallery='reduced-motion'; return; }
 let films=[],front=0,index=0,timer=0,visible=!document.hidden,onscreen=true,disposed=false;
 const layers=[document.createElement('div'),document.createElement('div')];
 layers.forEach((el,i)=>{el.className='cg-gallery-layer';el.dataset.galleryLayer=String(i);el.setAttribute('aria-hidden','true');host.appendChild(el)});
@@ -19,7 +21,7 @@ function sculpturalScene(film){
  let frame=0,start=performance.now();
  function draw(now){
  if(!canvas.isConnected)return;
- if(document.hidden||!onscreen||reduce.matches){frame=requestAnimationFrame(draw);return}
+ if(document.hidden||!onscreen||motionBlocked()){frame=requestAnimationFrame(draw);return}
  const t=(now-start)/1000;ctx.clearRect(0,0,1030,600);
  const bg=ctx.createLinearGradient(0,600,1030,0);bg.addColorStop(0,'#21104b');bg.addColorStop(.5,'#111d48');bg.addColorStop(1,'#51213f');ctx.fillStyle=bg;ctx.fillRect(0,0,1030,600);
  const assembly=Math.min(1,t/1.8);const ease=1-Math.pow(1-assembly,3);
@@ -45,7 +47,7 @@ function motionArtwork(film){
  const g=c.getContext('2d'),mode=film.motion,colors=film.colors;let start=performance.now();
  function draw(now){
  if(!c.isConnected)return;
- if(document.hidden||!onscreen||reduce.matches){requestAnimationFrame(draw);return}
+ if(document.hidden||!onscreen||motionBlocked()){requestAnimationFrame(draw);return}
  const t=(now-start)/1000,w=1030,h=600;g.fillStyle=colors[0];g.fillRect(0,0,w,h);
  for(let i=0;i<84;i++){
  const a=i*2.39996+t*.35,r=30+Math.sqrt(i)*49,x=515+Math.cos(a)*r,y=300+Math.sin(a)*r*.65;
@@ -92,7 +94,7 @@ function prepare(film,layer,done){
  if(node.tagName==='VIDEO')node.play().catch(()=>{});
 }
 function advance(){
- if(disposed || !visible || !onscreen || !films.length || reduce.matches)return;
+ if(disposed || !visible || !onscreen || !films.length || motionBlocked())return;
  const next=(index+1)%films.length,back=1-front,film=films[next],layer=layers[back];
  prepare(film,layer,()=>{
   if(disposed||!visible||!onscreen)return;
@@ -104,9 +106,9 @@ function advance(){
   setTimeout(()=>{if(front===back)retire(layers[1-back])},420);
  });
 }
-function resume(){if(disposed||!visible||!onscreen||reduce.matches||!films.length)return;clear();for(const v of layers[front].querySelectorAll('video'))v.play().catch(()=>{});timer=setTimeout(advance,Math.max(1000,films[index].seconds*1000))}
+function resume(){if(disposed||!visible||!onscreen||motionBlocked()||!films.length)return;clear();for(const v of layers[front].querySelectorAll('video'))v.play().catch(()=>{});timer=setTimeout(advance,Math.max(1000,films[index].seconds*1000))}
 function pause(){clear();for(const layer of layers)for(const v of layer.querySelectorAll('video'))v.pause()}
-fetch('/assets/leaf-gallery/manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('gallery manifest '+r.status);return r.json()}).then(manifest=>{
+fetch('/assets/leaf-gallery/manifest.json?v=gallery-4-thirty',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('gallery manifest '+r.status);return r.json()}).then(manifest=>{
  films=(manifest.films||[]).filter(f=>f.poster&&f.seconds>0);
  if(!films.length)throw Error('empty gallery');
  const first=films[0];
@@ -123,5 +125,5 @@ fetch('/assets/leaf-gallery/manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok
 }).catch(e=>{host.dataset.leafGallery='fallback';console.error('[ChangeGrows gallery]',e)});
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)resume();else pause()});
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{onscreen=entries.some(x=>x.isIntersecting);if(onscreen)resume();else pause()},{threshold:.08});observer.observe(host)}
-if(reduce.addEventListener)reduce.addEventListener('change',()=>{if(reduce.matches){disposed=true;pause();layers.forEach(retire);host.classList.remove('is-ready','cg-gallery-ready');host.dataset.leafGallery='reduced-motion'}else window.location.reload()});
+if(reduce.addEventListener)reduce.addEventListener('change',()=>{if(motionBlocked()){disposed=true;pause();layers.forEach(retire);host.classList.remove('is-ready','cg-gallery-ready');host.dataset.leafGallery='reduced-motion'}else window.location.reload()});
 })();
