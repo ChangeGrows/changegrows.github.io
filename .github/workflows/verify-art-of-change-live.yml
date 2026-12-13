@@ -32,7 +32,7 @@ jobs:
           manifest=json.loads(Path('assets/leaf-gallery/manifest.json').read_text())
           version='art-of-change-approved-v13'
           motion='art-of-change-approved-v13-motion-3'
-          player='art-of-change-approved-v13-continuous-2'
+          player='art-of-change-approved-v13-continuous-3'
           films=manifest['films']
           assert len(films)==18
           assert manifest['leaf']=='/assets/changegrows-leaf.svg'

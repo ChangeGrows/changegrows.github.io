@@ -26,16 +26,16 @@
   const canPlay=()=>!reduced.matches&&pageVisible&&leafVisible;
   const stop=()=>{if(timer!==null)clearTimeout(timer);timer=null;};
   const readTimeline=()=>{
-    // sessionStorage survives page navigation in the same browser tab.
+    // localStorage survives page navigation in the same browser tab.
     // A durable origin means a route reload resumes at the same artwork and
     // phase instead of showing the first image and restarting from zero.
     let saved=NaN;
-    try{saved=Number(sessionStorage.getItem(timelineKey));}catch(_){}
+    try{saved=Number(localStorage.getItem(timelineKey));}catch(_){}
     if(Number.isFinite(saved)&&saved>0&&saved<=stamp()&&stamp()-saved<30*86400000){
       origin=saved;
     }else{
       origin=stamp();
-      try{sessionStorage.setItem(timelineKey,String(origin));}catch(_){}
+      try{localStorage.setItem(timelineKey,String(origin));}catch(_){}
     }
     epochStarted=true;
   };

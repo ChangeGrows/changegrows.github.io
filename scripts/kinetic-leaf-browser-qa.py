@@ -20,7 +20,7 @@ for i in range(1,19):
 
 js=(ROOT/"assets/leaf-gallery/film-player.js").read_text()
 css=(ROOT/"assets/leaf-gallery/film-player.css").read_text()
-assert "sessionStorage" in js and "timelineKey=" in js and "stateAt(" in js and "STEP=1000" in js
+assert "localStorage" in js and "timelineKey=" in js and "stateAt(" in js and "STEP=1000" in js
 assert VERSION in js
 assert "changegrows-leaf.svg" in css
 assert "mask:url('/assets/changegrows-leaf.svg')" in css
