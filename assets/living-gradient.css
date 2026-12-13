@@ -1,0 +1,22 @@
+/* Living Gradients — original ChangeGrows leaf silhouette; no glow, blur or motion of the shape. */
+.cg-living-leaf[data-living-leaf] {position:relative;isolation:isolate;}
+.cg-living-leaf[data-living-leaf] > .cg-gradient-stage {
+  position:absolute;inset:0;width:100%;height:100%;overflow:hidden;
+  pointer-events:none;contain:paint;
+  -webkit-mask:url('/assets/changegrows-leaf.svg') center / 100% 100% no-repeat;
+  mask:url('/assets/changegrows-leaf.svg') center / 100% 100% no-repeat;
+  filter:none!important;-webkit-filter:none!important;
+  box-shadow:none!important;transform:none!important;
+}
+.cg-living-leaf[data-living-leaf] .cg-gradient-sheet {
+  position:absolute;inset:-16%;width:132%;height:132%;
+  background:linear-gradient(120deg,#164C39,#B9DB9C);
+  filter:none!important;-webkit-filter:none!important;
+  box-shadow:none!important;will-change:transform;
+}
+.cg-living-leaf.cg-gradient-ready > .cg-leaf-fallback{opacity:0!important}
+.cg-living-leaf[data-living-leaf]::before,
+.cg-living-leaf[data-living-leaf]::after{content:none!important;display:none!important}
+@media(prefers-reduced-motion:reduce){
+ .cg-living-leaf[data-living-leaf] .cg-gradient-sheet{will-change:auto;transform:none!important}
+}
