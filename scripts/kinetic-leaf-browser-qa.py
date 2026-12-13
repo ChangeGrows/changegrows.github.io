@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Visual and functional QA for the 12-film, art-directed ChangeGrows leaf gallery."""
+"""Visual and functional QA for the 30-scene, art-directed ChangeGrows leaf gallery."""
 import hashlib
 import http.server
 import json
@@ -20,10 +20,10 @@ MANIFEST = json.loads((ROOT/"assets/leaf-gallery/manifest.json").read_text())
 FILMS = MANIFEST["films"]
 LEAF = ET.fromstring((ROOT/"assets/changegrows-leaf.svg").read_text())
 OFFICIAL_PATH = next(x for x in LEAF.iter() if x.tag.endswith("path")).attrib["d"]
-assert len(FILMS) == 12
-assert len(set(f["id"] for f in FILMS)) == 12
+assert len(FILMS) == 30
+assert len(set(f["id"] for f in FILMS)) == 30
 assert sum(f["seconds"] for f in FILMS) > 60
-assert MANIFEST["transitionMs"] == 900
+assert MANIFEST["transitionMs"] == 300
 assert 'A Beautiful Imperfection' in (ROOT/"index.html").read_text()
 assert "/assets/leaf-gallery/film-player.js" not in (ROOT/"index.html").read_text()
 for page in ("companies","careers","investors"):
@@ -33,8 +33,8 @@ for page in ("companies","careers","investors"):
     assert "/assets/kinetic-leaf.js" not in html
     assert html.count('data-living-leaf') == 1
 for film in FILMS:
-    assert film["kind"] in ("material","story")
-    assert film["seconds"] >= 5
+    assert film["kind"] in ("material","story","motion")
+    assert film["seconds"] == 2.5
     path = ROOT / film["poster"].lstrip("/")
     root = ET.fromstring(path.read_text())
     assert root.attrib.get("viewBox") == "110 360 1030 600", film["id"]
@@ -66,14 +66,14 @@ def test_page(engine, name, viewport, route, reduced=False):
         assert not pg.locator(".cg-gallery-artwork").count()
         assert pg.locator(".cg-leaf-fallback").evaluate("e=>getComputedStyle(e).opacity")=="1"
     else:
-        pg.wait_for_function("document.querySelector('[data-living-leaf]').dataset.leafGallery === 'gallery-1'",timeout=20000)
-        assert host.get_attribute("data-gallery-count")=="12"
+        pg.wait_for_function("document.querySelector('[data-living-leaf]').dataset.leafGallery === 'gallery-4-thirty'",timeout=20000)
+        assert host.get_attribute("data-gallery-count")=="30"
         assert host.get_attribute("data-gallery-scene")=="01-liquid-chrome"
-        assert pg.locator(".cg-gallery-layer.is-active img").evaluate("e=>e.complete && e.naturalWidth>0")
+        assert pg.locator(".cg-gallery-layer.is-active .cg-gallery-artwork").evaluate("e=>e.tagName==='CANVAS' ? e.width>0 : e.tagName==='VIDEO' ? e.readyState>=2 : e.complete && e.naturalWidth>0")
         assert pg.locator(".cg-gallery-layer").count()==2
         pg.screenshot(path=str(REPORT/f"{route}-{name}.png"),full_page=False,timeout=20000)
         pg.wait_for_function("document.querySelector('[data-living-leaf]').dataset.galleryScene === '02-opal-refraction'",timeout=13000)
-        assert pg.locator(".cg-gallery-layer.is-active img").evaluate("e=>e.complete && e.naturalWidth>0")
+        assert pg.locator(".cg-gallery-layer.is-active .cg-gallery-artwork").evaluate("e=>e.tagName==='CANVAS' ? e.width>0 : e.tagName==='VIDEO' ? e.readyState>=2 : e.complete && e.naturalWidth>0")
     assert not errors, f"{route} {name}: {errors}"
     ctx.close();browser.close()
     return {"page":route,"browser":name,"viewport":viewport,"reduced_motion":reduced,"result":"PASS"}
