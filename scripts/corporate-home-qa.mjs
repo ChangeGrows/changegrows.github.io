@@ -31,4 +31,16 @@ const about=readFileSync("about/index.html","utf8");
 assert.match(about,/The future grows from change\./,"About hero heading");
 assert.doesNotMatch(about,/id="cg-about-hero-proportions"/,"About leaf should use the original large corporate sizing");
 
+
+assert.match(about,/id="cg-about-warm-spectrum"/,"Warm spectrum styles must be present");
+assert.match(about,/id="cg-about-spectrum"/,"Warm spectrum must be scoped to About");
+for(const section of ["who","story","values-section","research","ending"]) {
+  assert.match(about,new RegExp('class="section '+section+'"'),"Warm-spectrum "+section+" section missing");
+}
+assert.match(about,/\.section p \{color:#f3e6e3;\}/,"Body text should remain light against dark warm-spectrum panels");
+assert.match(about,/\.section h2 \{color:#fff8f3;\}/,"Headings should remain light against dark warm-spectrum panels");
+assert.match(about,/@media \(prefers-contrast:more\)/,"Higher contrast preference supported");
+assert.match(about,/data-living-leaf/,"Original animated ChangeGrows leaf must remain");
+assert.doesNotMatch(about,/<img\b/,"Warm spectrum uses CSS color, not synthetic photography");
+
 console.log("PASS: Independent corporate homepage assets, Boho animation, Buzzi and brandmark");
