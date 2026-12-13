@@ -59,6 +59,17 @@ FALLBACKS = [
     "waterfall forest landscape photograph",
 ]
 
+# Review-selected sources; never silently substitute an unrelated image.
+PINNED = {
+    2: "File:Bees and Berries.jpg",
+    5: "File:Quaint Cottages.PNG",
+    8: "File:PeterRabbit4.jpg",
+    9: "File:Little plant growing.jpg",
+    14: "File:Francesco Guardi - Hot-Air Balloon Rising - WGA10880.jpg",
+    15: "File:A palette with a spatula and paint brushes.jpg",
+    16: "File:Arthur Edmund Grimshaw - The Quayside, Newcastle upon Tyne.jpg",
+}
+
 def get_json(params, tries=5):
     for attempt in range(tries):
         try:
@@ -77,18 +88,19 @@ def get_json(params, tries=5):
     raise RuntimeError("API retries exhausted")
 
 def find_candidates(query):
-    data = get_json({
+    params = {
         "action": "query",
-        "generator": "search",
-        "gsrsearch": query,
-        "gsrnamespace": "6",
-        "gsrlimit": "50",
         "prop": "imageinfo",
         "iiprop": "url|size|mime|extmetadata",
         "iiurlwidth": "1400",
         "format": "json",
         "formatversion": "2",
-    })
+    }
+    if query.startswith("File:"):
+        params["titles"] = query
+    else:
+        params.update({"generator": "search", "gsrsearch": query, "gsrnamespace": "6", "gsrlimit": "50"})
+    data = get_json(params)
     pages = data.get("query", {}).get("pages", [])
     candidates = []
     for page in pages:
@@ -103,7 +115,8 @@ def find_candidates(query):
             continue
         if info.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
             continue
-        if info.get("width", 0) < 700 or info.get("height", 0) < 400:
+        limit = 300 if query.startswith("File:") else 700
+        if info.get("width", 0) < limit or info.get("height", 0) < limit:
             continue
         title = page.get("title", "")
         if re.search(r"ai.generated|midjourney|stable.diffusion|dall.e|synthetic|diagram|map|chart|logo|flag|screenshot", title, re.I):
@@ -158,8 +171,15 @@ def main():
     mask = mask_for_leaf()
     used = set()
     notes = []
+    previous = json.loads(CREDITS.read_text()).get("sources", []) if CREDITS.exists() else []
     for index, film in enumerate(films):
-        queries = SEARCHES[index] + FALLBACKS
+        path = DEST / f"{index+1:02d}-{film['id']}.webp"
+        if index not in PINNED and len(previous) == 18 and path.exists() and previous[index].get("gallery_piece") == film["id"]:
+            notes.append(previous[index])
+            used.add(previous[index]["original_file"])
+            print(f"{index+1}/18 preserving reviewed imagery: {film['id']}", flush=True)
+            continue
+        queries = [PINNED[index]] if index in PINNED else SEARCHES[index] + FALLBACKS
         selected = None
         picture = None
         for query in queries:
@@ -183,7 +203,6 @@ def main():
         artwork = ImageOps.fit(picture, (1030, 600), Image.Resampling.LANCZOS, centering=(0.5, 0.5))
         artwork = ImageEnhance.Contrast(artwork).enhance(0.98).convert("RGBA")
         artwork.putalpha(mask)
-        path = DEST / f"{index+1:02d}-{film['id']}.webp"
         artwork.save(path, "WEBP", quality=78, method=6)
         notes.append({
             "gallery_piece": film["id"],
