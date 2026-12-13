@@ -57,16 +57,22 @@
  z-index:2;opacity:1;clip-path:inset(0);
 }
 .cg-art-image.is-active[data-transition="iris"],
-.cg-art-image.is-active[data-transition="ink"],
-.cg-art-image.is-active[data-transition="ripple"],
 .cg-art-image.is-active[data-transition="orbit"]{
  clip-path:circle(150% at 50% 50%);
 }
-.cg-art-image.is-active[data-transition="prism"],
-.cg-art-image.is-active[data-transition="diagonal"],
-.cg-art-image.is-active[data-transition="cross"],
-.cg-art-image.is-active[data-transition="mosaic"]{
+.cg-art-image.is-active[data-transition="ink"],
+.cg-art-image.is-active[data-transition="ripple"]{
+ clip-path:ellipse(150% 150% at 50% 50%);
+}
+.cg-art-image.is-active[data-transition="diagonal"]{
  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+.cg-art-image.is-active[data-transition="prism"],
+.cg-art-image.is-active[data-transition="cross"]{
+ clip-path:polygon(0 0,25% 0,50% 0,100% 0,100% 100%,75% 100%,50% 100%,0 100%);
+}
+.cg-art-image.is-active[data-transition="mosaic"]{
+ clip-path:polygon(0 0,25% 0,50% 0,75% 0,100% 0,100% 100%,75% 100%,50% 100%,25% 100%,0 100%);
 }
 .cg-art-image.is-active[data-transition="curtain"]{
  clip-path:inset(0);
