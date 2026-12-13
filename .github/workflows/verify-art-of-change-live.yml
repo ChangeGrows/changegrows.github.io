@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Verify material studio pages and unchanged approved artwork archive
+      - name: Verify all 18 restored approved artworks and subtle animation
         run: |
           python - <<'PY'
           import json
@@ -30,39 +30,39 @@ jobs:
           from pathlib import Path
           from urllib.parse import quote
           manifest=json.loads(Path('assets/leaf-gallery/manifest.json').read_text())
-          old_version=manifest['version']
-          version='material-studio-v1'
+          version='art-of-change-approved-v13'
+          motion='art-of-change-approved-v13-motion-2'
           films=manifest['films']
           assert len(films)==18
           assert manifest['leaf']=='/assets/changegrows-leaf.svg'
           origin='https://changegrowsinc.com'
           def get(path):
-              req=urllib.request.Request(origin+path,headers={'User-Agent':'ChangeGrows-ArtOfChange-QA/2.0','Cache-Control':'no-cache'})
+              req=urllib.request.Request(origin+path,headers={'User-Agent':'ChangeGrows-ArtOfChange-QA/3.0','Cache-Control':'no-cache'})
               with urllib.request.urlopen(req,timeout=25) as response:
                   if response.status!=200: raise RuntimeError(f'{path} HTTP {response.status}')
                   return response.read()
           for page in ['companies','careers','investors']:
               for attempt in range(24):
                   try:
-                      html=get(f'/{page}/?material_qa={quote(version)}-{os.environ.get("GITHUB_SHA","")[:7]}-{attempt}').decode()
-                      if f'material-studio.js?v={version}' in html and f'material-studio.css?v={version}' in html:
-                          assert 'film-player.js' not in html and 'artwork-motion.js' not in html
-                          print(f'PASS live {page}: {version}',flush=True)
+                      html=get(f'/{page}/?art_qa={quote(motion)}-{os.environ.get("GITHUB_SHA","")[:7]}-{attempt}').decode()
+                      if f'artwork-motion.js?v={motion}' in html and f'film-player.js?v={version}' in html:
+                          assert 'material-studio.js' not in html
+                          print(f'PASS live {page}: restored original gallery + scene animation',flush=True)
                           break
                   except Exception as e:
                       print(f'Live {page} attempt {attempt+1}: {e}',flush=True)
                   time.sleep(8)
-              else: raise AssertionError(f'Live {page} not updated to {version}')
-          js=get(f'/assets/leaf-gallery/material-studio.js?v={quote(version)}')
-          css=get(f'/assets/leaf-gallery/material-studio.css?v={quote(version)}')
-          assert b'liquid-chrome' in js and b'refractive-glass' in js
-          assert b'pigment-flow' in js and b'folded-paper' in js
-          assert b'duration=1000' in js and b'changegrows-leaf.svg' in css
-          live_manifest=json.loads(get(f'/assets/leaf-gallery/manifest.json?v={quote(old_version)}'))
-          assert live_manifest['version']==old_version and len(live_manifest['films'])==18
+              else: raise AssertionError(f'Live {page} not updated to {motion}')
+          js=get(f'/assets/leaf-gallery/film-player.js?v={quote(version)}')
+          overlay=get(f'/assets/leaf-gallery/artwork-motion.js?v={quote(motion)}')
+          css=get(f'/assets/leaf-gallery/film-player.css?v={quote(version)}')
+          assert version.encode() in js and b'first-horizon' in overlay and b'the-next-chapter' in overlay
+          assert b'changegrows-leaf.svg' in css
+          live_manifest=json.loads(get(f'/assets/leaf-gallery/manifest.json?v={quote(version)}'))
+          assert live_manifest['version']==version and len(live_manifest['films'])==18
           for i in range(1,19):
-              path=f'/assets/leaf-gallery/canonical/{i:02d}.webp?v={quote(old_version)}'
+              path=f'/assets/leaf-gallery/canonical/{i:02d}.webp?v={quote(version)}'
               data=get(path)
               assert data[:4]==b'RIFF' and data[8:12]==b'WEBP' and len(data)>3000,path
-          print('PASS: 3 live material-studio pages, four morphing scenes, exact SVG mask, 18 archived assets unchanged',flush=True)
+          print('PASS: three live art-first pages, all 18 approved artworks and subtle scene motion',flush=True)
           PY

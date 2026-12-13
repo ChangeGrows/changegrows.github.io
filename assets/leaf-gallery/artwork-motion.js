@@ -1,6 +1,7 @@
-/* ChangeGrows — motion inside the 18 approved artworks.
+/* ChangeGrows — subtle motion inside the 18 original approved artworks.
  * The original SVG silhouette, image assets, dimensions and page spacing remain unchanged.
- * Decorative motion never replaces, transforms, or resizes an approved image.
+ * Artwork is the full-bleed base. Scene-specific transparent motion is restrained,
+ * never replaces, transforms, or resizes an approved image.
  */
 (() => {
   'use strict';
@@ -215,6 +216,7 @@
     g.clearRect(0,0,W,H);
     if(scene<0)return;
     g.save();g.globalCompositeOperation='screen';
+    g.globalAlpha=.56;
     loop(now/1000,scene);
     g.restore();
   }
