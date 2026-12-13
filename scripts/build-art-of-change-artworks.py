@@ -175,6 +175,7 @@ def main():
     used = set()
     notes = []
     previous = json.loads(CREDITS.read_text()).get("sources", []) if CREDITS.exists() else []
+    # Hard-stop on missing hand-made sources. Do not publish stock photos.
     for index, film in enumerate(films):
         path = DEST / f"{index+1:02d}-{film['id']}.webp"
         if len(previous) == 18 and path.exists() and previous[index].get("gallery_piece") == film["id"] and not PHOTO_TERMS.search(previous[index].get("original_file", "")) and ART_TERMS.search(previous[index].get("original_file", "")) and (index not in PINNED or previous[index].get("original_file") == PINNED[index]):
