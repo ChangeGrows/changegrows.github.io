@@ -1,5 +1,5 @@
 {
-  "version": "art-of-change-material-v2",
+  "version": "art-of-change-life-v3",
   "title": "The Art of Change",
   "leaf": "/assets/changegrows-leaf.svg",
   "transitionMs": 700,
@@ -7,7 +7,7 @@
   "films": [
     {
       "id": "paper-poetry",
-      "title": "Paper Poetry",
+      "title": "Art in Motion",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -16,11 +16,13 @@
         "#e9a24b",
         "#386b64"
       ],
-      "scene": 0
+      "scene": 0,
+      "description": "Expressive human brushstrokes, texture, imagination",
+      "theme": "art"
     },
     {
       "id": "ink-on-water",
-      "title": "Ink on Water",
+      "title": "First Light",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -29,11 +31,13 @@
         "#566e83",
         "#b39d84"
       ],
-      "scene": 1
+      "scene": 1,
+      "description": "The sunrise breaking over our living world",
+      "theme": "nature"
     },
     {
       "id": "the-impressionist",
-      "title": "The Impressionist",
+      "title": "The Little Bee",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -42,11 +46,13 @@
         "#c57559",
         "#f2c973"
       ],
-      "scene": 2
+      "scene": 2,
+      "description": "A playful illustrated little explorer",
+      "theme": "cartoon"
     },
     {
       "id": "human-threads",
-      "title": "Human Threads",
+      "title": "Butterfly Day",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -55,11 +61,13 @@
         "#efc69c",
         "#6f99a9"
       ],
-      "scene": 3
+      "scene": 3,
+      "description": "Tiny wings in a blooming garden",
+      "theme": "nature"
     },
     {
       "id": "somewhere-else",
-      "title": "Somewhere Else",
+      "title": "After the Rain",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -68,11 +76,13 @@
         "#f2caa1",
         "#e9e6d1"
       ],
-      "scene": 4
+      "scene": 4,
+      "description": "Rainwater sparkling on fresh green leaves",
+      "theme": "nature"
     },
     {
       "id": "artists-hand",
-      "title": "The Artist's Hand",
+      "title": "A Storybook Home",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -81,11 +91,13 @@
         "#a2553a",
         "#a69b84"
       ],
-      "scene": 5
+      "scene": 5,
+      "description": "A charming illustrated world of cozy cottages",
+      "theme": "cartoon"
     },
     {
       "id": "suspended-color",
-      "title": "Suspended Color",
+      "title": "Ocean Breathing",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -94,11 +106,13 @@
         "#69c3bf",
         "#d8bc74"
       ],
-      "scene": 6
+      "scene": 6,
+      "description": "The quiet rhythm of waves and sunlight",
+      "theme": "nature"
     },
     {
       "id": "balance",
-      "title": "Balance",
+      "title": "The Garden Is Alive",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -107,11 +121,13 @@
         "#f4ddaa",
         "#6e818e"
       ],
-      "scene": 7
+      "scene": 7,
+      "description": "Flowers and color everywhere",
+      "theme": "nature"
     },
     {
       "id": "glass-garden",
-      "title": "Glass Garden",
+      "title": "A Cartoon Daydream",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -120,11 +136,13 @@
         "#ecb0c5",
         "#bcb1e7"
       ],
-      "scene": 8
+      "scene": 8,
+      "description": "Delightful hand-drawn animal characters",
+      "theme": "cartoon"
     },
     {
       "id": "sculpting-silence",
-      "title": "Sculpting Silence",
+      "title": "The Beginning of Something",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -133,11 +151,13 @@
         "#fff4df",
         "#8d8176"
       ],
-      "scene": 9
+      "scene": 9,
+      "description": "A tiny seed becoming a growing plant",
+      "theme": "nature"
     },
     {
       "id": "made-by-hand",
-      "title": "Made by Hand",
+      "title": "Winter Wonder",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -146,11 +166,13 @@
         "#a7a0d4",
         "#83bea6"
       ],
-      "scene": 10
+      "scene": 10,
+      "description": "The gentle beauty of snow-covered trees",
+      "theme": "nature"
     },
     {
       "id": "color-of-light",
-      "title": "The Color of Light",
+      "title": "A Million Stars",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -159,11 +181,13 @@
         "#f6a0b9",
         "#f5d9a3"
       ],
-      "scene": 11
+      "scene": 11,
+      "description": "The night sky full of possibility",
+      "theme": "wonder"
     },
     {
       "id": "a-thousand-lives",
-      "title": "A Thousand Lives",
+      "title": "The Joy of Being Human",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -172,11 +196,13 @@
         "#efdfb7",
         "#617991"
       ],
-      "scene": 12
+      "scene": 12,
+      "description": "Play, friendships, and real moments of life",
+      "theme": "life"
     },
     {
       "id": "possibility",
-      "title": "Possibility",
+      "title": "Wings of Freedom",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -185,11 +211,13 @@
         "#f4dec4",
         "#faf1e7"
       ],
-      "scene": 13
+      "scene": 13,
+      "description": "Birds moving freely across the sky",
+      "theme": "nature"
     },
     {
       "id": "living-sketchbook",
-      "title": "A Living Sketchbook",
+      "title": "Up, Up and Away",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -198,11 +226,13 @@
         "#a66052",
         "#d2ad66"
       ],
-      "scene": 14
+      "scene": 14,
+      "description": "A whimsical illustrated balloon adventure",
+      "theme": "cartoon"
     },
     {
       "id": "passing-tide",
-      "title": "The Passing Tide",
+      "title": "The Artist's Touch",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -211,11 +241,13 @@
         "#7caeb6",
         "#bdd2c6"
       ],
-      "scene": 15
+      "scene": 15,
+      "description": "Paint, craft, and the beauty of making things",
+      "theme": "art"
     },
     {
       "id": "the-imagination",
-      "title": "The Imagination",
+      "title": "Home Is a Feeling",
       "kind": "art",
       "seconds": 2.5,
       "palette": [
@@ -224,7 +256,9 @@
         "#e2a16d",
         "#7893ad"
       ],
-      "scene": 16
+      "scene": 16,
+      "description": "Warm windows and life glowing after sunset",
+      "theme": "life"
     },
     {
       "id": "what-we-grow",
@@ -237,8 +271,11 @@
         "#edbe79",
         "#db8d80"
       ],
-      "scene": 17
+      "scene": 17,
+      "description": "The beauty of flowers, growth, and new beginnings",
+      "theme": "nature"
     }
   ],
-  "production": "human-made public-domain artwork photographs, masked to original ChangeGrows logo"
+  "production": "human-made public-domain artwork photographs, masked to original ChangeGrows logo",
+  "story": "Nature, cartoons, art, curiosity and the beauty of everyday life"
 }
