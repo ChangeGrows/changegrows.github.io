@@ -9,7 +9,7 @@ from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "art-of-change-approved-v11"
+VERSION = "art-of-change-approved-v12"
 manifest = json.loads((ROOT/"assets/leaf-gallery/manifest.json").read_text())
 assert manifest["version"] == VERSION
 assert manifest["leaf"] == "/assets/changegrows-leaf.svg"
@@ -20,7 +20,7 @@ assert "cv2.remap(" not in (ROOT/"scripts/build-changegrows-canonical-leaf.py").
 assert "factor = min(W/w,H/h)" in (ROOT/"scripts/build-changegrows-canonical-leaf.py").read_text()
 for i, film in enumerate(manifest["films"], 1):
     assert film["kind"] == "approved-artwork"
-    assert film["seconds"] == 2.5
+    assert 1.3 <= film["seconds"] <= 1.9
     assert film["artwork"] == f"/assets/leaf-gallery/canonical/{i:02d}.webp"
     with Image.open(folder/f"{i:02d}.webp") as im:
         assert im.size == (1030,600), (i,im.size)
@@ -44,6 +44,9 @@ js=(ROOT/"assets/leaf-gallery/film-player.js").read_text()
 assert "changegrows-leaf.svg" in css and "aspect-ratio:1030/600!important" in css
 assert ".cg-art-foreground" in css and "cg-art-foreground" in js
 assert "height:100%" in css and "margin-bottom:clamp" not in css
+assert "transition:opacity .72s" in css and "filter:blur(3px)" in css
+assert "remove('is-initial')" in js
+assert manifest["transitionMs"] == 720
 assert "cg-art-pause" not in js and "cg-art-controls" not in js
 for page in ("companies","careers","investors"):
     html=(ROOT/page/"index.html").read_text()
