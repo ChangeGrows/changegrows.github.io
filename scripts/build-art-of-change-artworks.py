@@ -57,7 +57,7 @@ ART_TERMS = re.compile(r"paint|artwork|drawing|illustrat|watercolor|watercolour|
 PHOTO_TERMS = re.compile(r"photograph|photo of|unsplash|pixabay|panoramio|flickr|iphone|smartphone|camera|raw image|photography", re.I)
 # Exact sources we already visually identified as illustrations; no randomized substitutions.
 PINNED = {
-    0: "File:Abstract modern painting art on canvas with oil paint - title, 'no. 5.080' - painted on canvas in 1998 by Fons Heijnsbroek.jpg",
+    0: "File:Abstract modern painting art on canvas with oil paint - title, 'no. 5.080' - painted on canvas in 1998 by artist Fons Heijnsbroek - free download art image in high resolution.jpg",
     2: "File:Bees and Berries.jpg",
     5: "File:Quaint Cottages.PNG",
     8: "File:PeterRabbit4.jpg",
