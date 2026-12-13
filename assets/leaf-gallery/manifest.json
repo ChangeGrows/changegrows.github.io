@@ -1,5 +1,5 @@
 {
-  "version": "art-of-change-approved-v8",
+  "version": "art-of-change-approved-v9",
   "title": "The Art of Change",
   "source": "User-approved eighteen-artwork ChangeGrows poster",
   "sourceSha256": "f5e3d1825df7350844ef3c2e42ed6aa953ad20e36cebfe4191839a73258f9bdf",
@@ -7,7 +7,7 @@
     1536,
     864
   ],
-  "artDirection": "Use the approved artwork's actual pixels, texture, characters and colors. Transparent cutouts from the submitted composition; do not redraw, recolor or introduce new motifs.",
+  "artDirection": "Original user-approved source-sheet art inside unchanged official 1030/600 ChangeGrows leaf SVG; the seated person's illustrated shoes cross the outline as a separate unmasked foreground.",
   "transitionMs": 550,
   "loop": true,
   "films": [
@@ -16,16 +16,17 @@
       "title": "Human Nature",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/01.webp",
+      "artwork": "/assets/leaf-gallery/canonical/01.webp",
       "description": "A person resting with flowers and an open sky",
-      "scene": 0
+      "scene": 0,
+      "foreground": "/assets/leaf-gallery/canonical/01-foreground.webp"
     },
     {
       "id": "digital-pulse",
       "title": "Digital Pulse",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/02.webp",
+      "artwork": "/assets/leaf-gallery/canonical/02.webp",
       "description": "Warm red illustrated lights in motion",
       "scene": 1
     },
@@ -34,7 +35,7 @@
       "title": "Free Thought",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/03.webp",
+      "artwork": "/assets/leaf-gallery/canonical/03.webp",
       "description": "An expressive cobalt-blue pencil drawing",
       "scene": 2
     },
@@ -43,7 +44,7 @@
       "title": "Made by Hand",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/04.webp",
+      "artwork": "/assets/leaf-gallery/canonical/04.webp",
       "description": "Colored cut-paper and hand-painted organic shapes",
       "scene": 3
     },
@@ -52,7 +53,7 @@
       "title": "The Learning Journey",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/05.webp",
+      "artwork": "/assets/leaf-gallery/canonical/05.webp",
       "description": "A stack of books growing new leaves",
       "scene": 4
     },
@@ -61,7 +62,7 @@
       "title": "Connected People",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/06.webp",
+      "artwork": "/assets/leaf-gallery/canonical/06.webp",
       "description": "Friends together at sunset",
       "scene": 5
     },
@@ -70,7 +71,7 @@
       "title": "Creative Energy",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/07.webp",
+      "artwork": "/assets/leaf-gallery/canonical/07.webp",
       "description": "Visible coral, gold and navy paint strokes",
       "scene": 6
     },
@@ -79,7 +80,7 @@
       "title": "Playfulness",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/08.webp",
+      "artwork": "/assets/leaf-gallery/canonical/08.webp",
       "description": "A smiling storybook cloud in a bright sky",
       "scene": 7
     },
@@ -88,7 +89,7 @@
       "title": "Fluid Intelligence",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/09.webp",
+      "artwork": "/assets/leaf-gallery/canonical/09.webp",
       "description": "Flowing engraved ink, cream and dark blue",
       "scene": 8
     },
@@ -97,7 +98,7 @@
       "title": "Nature Meets Technology",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/10.webp",
+      "artwork": "/assets/leaf-gallery/canonical/10.webp",
       "description": "A green landscape opened by a glowing technical network",
       "scene": 9
     },
@@ -106,7 +107,7 @@
       "title": "Layers of Possibility",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/11.webp",
+      "artwork": "/assets/leaf-gallery/canonical/11.webp",
       "description": "Tactile pink, orange and purple layered craft",
       "scene": 10
     },
@@ -115,7 +116,7 @@
       "title": "Building Blocks",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/12.webp",
+      "artwork": "/assets/leaf-gallery/canonical/12.webp",
       "description": "A mosaic of colorful rectangular pieces",
       "scene": 11
     },
@@ -124,7 +125,7 @@
       "title": "New Horizons",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/13.webp",
+      "artwork": "/assets/leaf-gallery/canonical/13.webp",
       "description": "Hand-painted sunset and layered hills",
       "scene": 12
     },
@@ -133,7 +134,7 @@
       "title": "The Makers",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/14.webp",
+      "artwork": "/assets/leaf-gallery/canonical/14.webp",
       "description": "A maker's desktop, pencils, sketches and a lamp",
       "scene": 13
     },
@@ -142,7 +143,7 @@
       "title": "Wellness & Balance",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/15.webp",
+      "artwork": "/assets/leaf-gallery/canonical/15.webp",
       "description": "Painted plants, water and river stones",
       "scene": 14
     },
@@ -151,7 +152,7 @@
       "title": "Global Perspective",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/16.webp",
+      "artwork": "/assets/leaf-gallery/canonical/16.webp",
       "description": "An illustrated Earth with orbital lines and stars",
       "scene": 15
     },
@@ -160,7 +161,7 @@
       "title": "Everyday Innovation",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/17.webp",
+      "artwork": "/assets/leaf-gallery/canonical/17.webp",
       "description": "A welcoming painted neighborhood",
       "scene": 16
     },
@@ -169,9 +170,11 @@
       "title": "The Next Chapter",
       "kind": "approved-artwork",
       "seconds": 2.5,
-      "artwork": "/assets/leaf-gallery/approved/18.webp",
+      "artwork": "/assets/leaf-gallery/canonical/18.webp",
       "description": "An open book glowing with imagination",
       "scene": 17
     }
-  ]
+  ],
+  "leaf": "/assets/changegrows-leaf.svg",
+  "compositing": "18 pre-composited, alpha-masked exact canonical leaf silhouettes; first scene additionally uses its original illustrated shoe overhang."
 }

@@ -6,7 +6,7 @@
   const root = document.querySelector('[data-living-leaf]');
   if (!root || root.dataset.artChangeReady) return;
   root.dataset.artChangeReady = 'loading';
-  const version = 'art-of-change-approved-v8';
+  const version = 'art-of-change-approved-v9';
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const layers = [new Image(), new Image()];
   layers.forEach((img, i) => {
@@ -17,6 +17,13 @@
     img.setAttribute('aria-hidden','true');
     root.appendChild(img);
   });
+  // The only element outside the logo is the first scene's actual illustrated shoes.
+  const foreground = new Image();
+  foreground.className = 'cg-art-foreground';
+  foreground.alt = '';
+  foreground.decoding = 'async';
+  foreground.setAttribute('aria-hidden','true');
+  root.appendChild(foreground);
   let gallery = [], current = 0, visibleLayer = 0, timer = null;
   let pageVisible = !document.hidden, leafVisible = true, changing = false;
   const srcFor = (index) => gallery[index].artwork + '?v=' + version;
@@ -57,6 +64,7 @@
       current=nextIndex;
       root.dataset.galleryScene=gallery[current].id;
       root.dataset.galleryTitle=gallery[current].title;
+      foreground.classList.toggle('is-active',current===0);
       preload((current+1)%gallery.length);
     } catch(error) {
       root.dataset.artAssetError=gallery[nextIndex].id;
@@ -86,6 +94,10 @@
         throw new Error('Approved gallery version or scene count does not match');
       gallery=data.films;
       const src=await load(srcFor(0));
+      const shoes='/assets/leaf-gallery/canonical/01-foreground.webp?v='+version;
+      await load(shoes);
+      foreground.src=shoes;
+      foreground.classList.add('is-active');
       layers[0].src=src;
       layers[0].classList.add('is-active','is-initial');
       root.classList.add('is-ready','cg-gallery-ready');

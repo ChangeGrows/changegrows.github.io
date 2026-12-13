@@ -1,44 +1,32 @@
-/* The Art of Change — exact source-sheet image cutouts; no imposed SVG masking.
-   The approved artwork already contains its original leaf outline and hand-made texture. */
+/* The Art of Change — 18 actual approved illustrations within the OFFICIAL leaf.
+   The exact existing /assets/changegrows-leaf.svg controls the silhouette.
+   In Human Nature, only the person's original shoes intentionally cross outside. */
 .cg-living-leaf[data-living-leaf] {
+  aspect-ratio:1030/600!important;
   isolation:isolate;
-  overflow:visible;
+  overflow:visible!important;
+  margin-bottom:clamp(42px,5.5vw,56px)!important;
 }
+.cg-living-leaf[data-living-leaf]::before {opacity:0!important}
 .cg-art-image {
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:auto;
-  display:block;
-  opacity:0;
-  object-fit:contain;
-  object-position:top center;
-  pointer-events:none;
-  -webkit-mask:none!important;
-  mask:none!important;
-  filter:none!important;
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;object-fit:fill;object-position:center;
+  opacity:0;pointer-events:none;z-index:1;filter:none!important;
+  -webkit-mask:url('/assets/changegrows-leaf.svg') center/100% 100% no-repeat;
+  mask:url('/assets/changegrows-leaf.svg') center/100% 100% no-repeat;
   transition:opacity .55s ease-in-out;
 }
 .cg-art-image.is-active {opacity:1}
 .cg-art-image.is-initial {opacity:1!important;transition:none!important}
+.cg-art-foreground {
+  position:absolute;top:0;left:0;width:100%;height:119.34%;
+  display:block;object-fit:fill;opacity:0;z-index:2;
+  pointer-events:none;-webkit-mask:none;mask:none;
+  transition:opacity .55s ease-in-out;
+}
+.cg-art-foreground.is-active {opacity:1}
 .cg-living-leaf.cg-gallery-ready > .cg-leaf-fallback {opacity:0}
 .cg-living-leaf:not(.cg-gallery-ready) > .cg-leaf-fallback {opacity:1}
-.cg-living-leaf.cg-gallery-ready::before {opacity:0!important}
 @media(prefers-reduced-motion:reduce) {
-  .cg-art-image {transition:none!important;animation:none!important}
-}
-
-/* The approved first leaf has a character whose feet deliberately extend beyond
-   the silhouette. Reserve consistent space for all scenes so the artwork never
-   overlaps the Companies, Careers or Investors headline when it cycles. */
-html body main .hero .cg-living-leaf[data-living-leaf],
-html body main #companies > .cg-living-leaf[data-living-leaf] {
-  margin-bottom:98px!important;
-}
-@media(max-width:650px) {
-  html body main .hero .cg-living-leaf[data-living-leaf],
-  html body main #companies > .cg-living-leaf[data-living-leaf] {
-    margin-bottom:78px!important;
-  }
+  .cg-art-image,.cg-art-foreground {transition:none!important;animation:none!important}
 }

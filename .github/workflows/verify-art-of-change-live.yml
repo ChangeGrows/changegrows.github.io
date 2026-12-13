@@ -61,11 +61,15 @@ jobs:
           js=get(f'/assets/leaf-gallery/film-player.js?v={quote(version)}')
           assert version.encode() in js
           for i,film in enumerate(films,1):
-              path=f'/assets/leaf-gallery/approved/{i:02d}.webp?v={quote(version)}'
+              path=f'/assets/leaf-gallery/canonical/{i:02d}.webp?v={quote(version)}'
               data=get(path)
               assert data[:4]==b'RIFF' and data[8:12]==b'WEBP', (path,len(data))
               assert len(data)>3000, path
           assert b'cg-art-controls' not in js and b'cg-art-pause' not in js
           assert b'cg-art-mascot-layer' not in js
+          shoe=get(f'/assets/leaf-gallery/canonical/01-foreground.webp?v={quote(version)}')
+          assert shoe[:4]==b'RIFF' and len(shoe)>3000
+          css=get(f'/assets/leaf-gallery/film-player.css?v={quote(version)}')
+          assert b'changegrows-leaf.svg' in css and b'1030/600' in css
           print('PASS: 3 deployed pages, 18 exact approved artworks, no pause or overlays',flush=True)
           PY
