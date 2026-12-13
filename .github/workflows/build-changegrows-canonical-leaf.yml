@@ -5,6 +5,11 @@ on:
     paths:
       - 'scripts/build-changegrows-canonical-leaf.py'
       - '.github/workflows/build-changegrows-canonical-leaf.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/build-changegrows-canonical-leaf.py'
+      - '.github/workflows/build-changegrows-canonical-leaf.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -47,6 +52,7 @@ jobs:
           path: canonical-leaf-v13-qa.jpg
           retention-days: 14
       - name: Publish 18 sharp canonical compositions, preserve original approved sources
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
