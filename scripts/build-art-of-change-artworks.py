@@ -117,7 +117,7 @@ def find_candidates(query):
         title = page.get("title", "")
         if re.search(r"ai.generated|midjourney|stable.diffusion|dall.e|synthetic|diagram|map|chart|logo|flag|screenshot", title, re.I):
             continue
-        if PHOTO_TERMS.search(title) or not ART_TERMS.search(title):
+        if not query.startswith("File:") and (PHOTO_TERMS.search(title) or not ART_TERMS.search(title)):
             continue
         # Favor wide images and proper paintings rather than tiny scans or photos of people.
         aspect = info["width"] / max(1, info["height"])
