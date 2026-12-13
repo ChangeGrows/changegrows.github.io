@@ -112,7 +112,8 @@ html body .cg-living-leaf canvas.cg-material-canvas{
   }
 }
 @media(max-height:720px) and (min-width:651px){
-  html body main .hero .cg-living-leaf{width:clamp(310px,32vw,415px)!important;margin-bottom:24px!important}
+  html body main .hero .cg-living-leaf,html body #companies > .cg-living-leaf{width:clamp(310px,32vw,415px)!important}
+  html body main .hero .cg-living-leaf{margin-bottom:24px!important}
 }
 
 /* Flat backdrop behind the artwork, including its transparent vein cutouts. */
