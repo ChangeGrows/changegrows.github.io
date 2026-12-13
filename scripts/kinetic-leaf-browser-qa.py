@@ -20,7 +20,7 @@ assert "cv2.inpaint(" not in builder and "cv2.INTER_LINEAR" not in builder
 assert "distance_transform_edt(invalid,return_indices=True)" in builder
 assert "cv2.INTER_NEAREST" in builder
 assert "cover=max(W/w,H/h)" in builder
-assert "quality=92" in builder
+assert "lossless=True,method=6,exact=True" in builder
 assert len(list(folder.glob("*.webp")))==18
 for i in range(1,19):
     with Image.open(folder/f"{i:02d}.webp") as artwork:
@@ -36,7 +36,7 @@ assert "mask-image:url('/assets/changegrows-leaf.svg')" in css
 assert css.count("mask-image:url('/assets/changegrows-leaf.svg')")==2
 assert "-webkit-mask:none!important;mask:none!important" in css
 assert "stage.appendChild(img)" in js
-assert "zero-blur-hard-matte-20261212" in js
+assert "lossless-sharp-originals-20261212" in js
 assert "margin-bottom" not in css
 living_css=(ROOT/"assets/living-leaf.css").read_text()
 assert "filter:blur(30px)" not in living_css and "filter:blur(31px)" not in living_css
@@ -46,12 +46,12 @@ motion_css=(ROOT/"assets/leaf-gallery/artwork-motion.css").read_text()
 assert "first-horizon" in motion and "the-next-chapter" in motion
 assert "createRadialGradient" not in motion and "createLinearGradient" not in motion
 assert "globalAlpha=.52" in motion
-assert "zero-blur-hard-matte-20261212" in js
+assert "lossless-sharp-originals-20261212" in js
 assert "-webkit-mask:none!important;mask:none!important" in motion_css
 for section in ("companies","careers","investors"):
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
-    assert f"film-player.js?v={VERSION}-single-mask-v3-no-blur" in html
+    assert f"film-player.js?v={VERSION}-single-mask-v4-lossless" in html
     assert f"living-leaf.css?v={VERSION}-crisp-source-v2" in html
     assert f"film-player.css?v={VERSION}-single-mask-v1" in html
     assert f"artwork-motion.js?v={VERSION}-single-mask-v2-no-bloom" in html
