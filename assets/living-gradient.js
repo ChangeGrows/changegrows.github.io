@@ -37,8 +37,8 @@
     ["#34405D","#7183A5","#B5C5DF","#F1F5FF"],
     ["#243F82","#5268C6","#56BBD8","#C1F4EE"]
   ];
-  const DURATION = 4000;
-  const timelineKey = 'changegrows.living-gradient.epoch.v1';
+  const DURATION = 1000;
+  const timelineKey = 'changegrows.living-gradient.epoch.v2';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let origin = Date.now();
   try {
