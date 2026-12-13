@@ -51,3 +51,6 @@
   .cg-art-mascot-layer {transition:none!important;}
   .cg-art-mascot {animation:none!important; transform:none!important;}
 }
+
+/* First artwork is ready before revealing the leaf; never fade through an empty frame. */
+.cg-art-image.is-initial { opacity:1!important; transition:none!important; }
