@@ -68,8 +68,8 @@
     const img=layers[visibleLayer],other=layers[1-visibleLayer];
     other.classList.remove('is-active','is-initial','is-exiting');
     img.classList.remove('is-active','is-exiting');
-    img.classList.add('is-active','is-initial');
     img.dataset.transition='none';
+    img.classList.add('is-active','is-initial');
     img.src=url(index);
     current=index;describe(index);
   };
@@ -106,8 +106,8 @@
       }
       clearExit();
       incoming.classList.remove('is-active','is-exiting','is-initial');
-      setTransition(incoming,nextIndex);
       incoming.src=source;
+      setTransition(incoming,nextIndex);
       // Install the incoming mask before triggering the CSS reveal.
       void incoming.offsetWidth;
       leaving.classList.remove('is-active','is-initial');
