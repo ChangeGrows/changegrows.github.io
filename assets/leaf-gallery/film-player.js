@@ -127,7 +127,7 @@
       clear();
     }
   });
-  fetch('/assets/leaf-gallery/manifest.json?v=art-of-change-life-v3', { cache: 'no-store' })
+  fetch('/assets/leaf-gallery/manifest.json?v=art-of-change-life-v4', { cache: 'no-store' })
     .then((response) => {
       if (!response.ok) throw new Error('Art manifest HTTP ' + response.status);
       return response.json();
@@ -142,7 +142,7 @@
       layers[0].classList.add('is-active', 'is-initial');
       setTimeout(() => layers[0].classList.remove('is-initial'), 170);
       host.classList.add('is-ready', 'cg-gallery-ready');
-      host.dataset.leafGallery = 'art-of-change-life-v3';
+      host.dataset.leafGallery = 'art-of-change-life-v4';
       host.dataset.artChangeReady = 'yes';
       host.dataset.galleryCount = String(films.length);
       host.dataset.galleryScene = films[0].id;
