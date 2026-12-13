@@ -1,0 +1,72 @@
+name: Verify live Art of Change deployment
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/leaf-gallery/**'
+      - 'companies/index.html'
+      - 'careers/index.html'
+      - 'investors/index.html'
+      - '.github/workflows/verify-art-of-change-live.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: art-of-change-live-qa
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify deployed pages, manifest, and all 18 image resources
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.request
+          from pathlib import Path
+          from urllib.parse import quote
+          manifest=json.loads(Path('assets/leaf-gallery/manifest.json').read_text())
+          version=manifest['version']
+          films=manifest['films']
+          assert len(films)==18
+          origin='https://changegrowsinc.com'
+          def get(path):
+              url=origin+path
+              req=urllib.request.Request(url,headers={'User-Agent':'ChangeGrows-ArtOfChange-QA/1.0','Cache-Control':'no-cache','Pragma':'no-cache'})
+              with urllib.request.urlopen(req,timeout=25) as response:
+                  if response.status!=200:
+                      raise RuntimeError(f'{url} HTTP {response.status}')
+                  return response.read()
+          def wait_for_live(page):
+              for attempt in range(24):
+                  try:
+                      html=get(f'/{page}/?art_qa={quote(version)}-{os.environ.get("GITHUB_SHA","")[:7]}-{attempt}').decode()
+                      if version in html and 'film-player.js' in html and 'film-player.css' in html:
+                          print(f'PASS live {page}: {version}',flush=True)
+                          return
+                      print(f'Live {page} still has an earlier gallery',flush=True)
+                  except Exception as e:
+                      print(f'Live {page} attempt {attempt+1}: {e}',flush=True)
+                  time.sleep(8)
+              raise AssertionError(f'Live {page} never served {version}')
+          for page in ['companies','careers','investors']:
+              wait_for_live(page)
+          manifest_live=json.loads(get(f'/assets/leaf-gallery/manifest.json?v={quote(version)}'))
+          assert manifest_live['version']==version
+          assert len(manifest_live['films'])==18
+          js=get(f'/assets/leaf-gallery/film-player.js?v={quote(version)}')
+          assert version.encode() in js
+          for i,film in enumerate(films,1):
+              path=f'/assets/leaf-gallery/artworks/{i:02d}-{film["id"]}.webp?v={quote(version)}'
+              data=get(path)
+              assert data[:4]==b'RIFF' and data[8:12]==b'WEBP', (path,len(data))
+              assert len(data)>1000, path
+          for filename in ('buzzibee-curious.svg','buzzibee-pixel.svg'):
+              art=get('/assets/leaf-gallery/characters/'+filename)
+              assert b'<svg' in art
+          print('PASS: 3 publicly deployed pages, 18 actual artworks, 2 original cartoon characters',flush=True)
+          PY
