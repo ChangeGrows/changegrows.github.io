@@ -40,17 +40,18 @@
   const toggle = document.createElement('button');
   toggle.className = 'cg-art-pause';
   toggle.type = 'button';
+  toggle.title = 'Pause or resume the leaf artwork';
   controls.appendChild(toggle);
   host.appendChild(controls);
 
   let films = [], active = 0, index = 0, timer = 0, visible = !document.hidden;
   let inView = true, paused = motionPreference.matches, transitioning = false, killed = false;
   const defaultSeconds = 2.5;
-  const artworkUrl = (i) => '/assets/leaf-gallery/artworks/' + String(i + 1).padStart(2, '0') + '-' + films[i].id + '.webp';
+  const artworkUrl = (i) => '/assets/leaf-gallery/artworks/' + String(i + 1).padStart(2, '0') + '-' + films[i].id + '.webp?v=illustrated-v5';
   const playing = () => !paused && visible && inView && !killed;
   function clear() { clearTimeout(timer); timer = 0; }
   function updateButton() {
-    toggle.textContent = paused ? 'Play' : 'Pause';
+    toggle.textContent = paused ? '▶' : 'Ⅱ';
     toggle.setAttribute('aria-label', paused ? 'Play The Art of Change' : 'Pause The Art of Change');
     toggle.setAttribute('aria-pressed', String(paused));
   }
@@ -127,7 +128,7 @@
       clear();
     }
   });
-  fetch('/assets/leaf-gallery/manifest.json?v=art-of-change-life-v4', { cache: 'no-store' })
+  fetch('/assets/leaf-gallery/manifest.json?v=art-of-change-illustrated-v5', { cache: 'no-store' })
     .then((response) => {
       if (!response.ok) throw new Error('Art manifest HTTP ' + response.status);
       return response.json();
@@ -142,7 +143,7 @@
       layers[0].classList.add('is-active', 'is-initial');
       setTimeout(() => layers[0].classList.remove('is-initial'), 170);
       host.classList.add('is-ready', 'cg-gallery-ready');
-      host.dataset.leafGallery = 'art-of-change-life-v4';
+      host.dataset.leafGallery = 'art-of-change-illustrated-v5';
       host.dataset.artChangeReady = 'yes';
       host.dataset.galleryCount = String(films.length);
       host.dataset.galleryScene = films[0].id;

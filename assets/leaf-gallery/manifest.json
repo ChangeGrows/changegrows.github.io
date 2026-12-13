@@ -1,5 +1,5 @@
 {
-  "version": "art-of-change-life-v4",
+  "version": "art-of-change-illustrated-v5",
   "title": "The Art of Change",
   "leaf": "/assets/changegrows-leaf.svg",
   "transitionMs": 700,
@@ -276,6 +276,7 @@
       "theme": "nature"
     }
   ],
-  "production": "human-made public-domain artwork photographs, masked to original ChangeGrows logo",
-  "story": "Nature, cartoons, art, curiosity and the beauty of everyday life"
+  "production": "Handmade drawings, painted and illustrative artwork only; no photographs or photorealism",
+  "story": "Nature, cartoons, art, curiosity and the beauty of everyday life",
+  "artDirection": "A hand-crafted imaginary world: cartoons, illustrated wildlife, illustrated nature, painted skies and human warmth"
 }

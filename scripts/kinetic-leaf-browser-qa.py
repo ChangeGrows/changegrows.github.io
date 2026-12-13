@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 manifest = json.loads((ROOT / "assets/leaf-gallery/manifest.json").read_text())
 films = manifest["films"]
-assert manifest["version"] == "art-of-change-life-v4"
+assert manifest["version"] == "art-of-change-illustrated-v5"
 assert len(films) == 18
 assert len({film["id"] for film in films}) == 18
 assert all(film["kind"] == "art" and film["seconds"] == 2.5 for film in films)
@@ -33,8 +33,8 @@ assert "film-player.js" not in (ROOT / "index.html").read_text()
 for page in ("companies", "careers", "investors"):
     html = (ROOT / page / "index.html").read_text()
     assert html.count("data-living-leaf") == 1
-    assert "film-player.js?v=art-of-change-life-v4" in html
-    assert "film-player.css?v=art-of-change-life-v4" in html
+    assert "film-player.js?v=art-of-change-illustrated-v5" in html
+    assert "film-player.css?v=art-of-change-illustrated-v5" in html
 
 class Server(socketserver.ThreadingTCPServer): allow_reuse_address = True
 port = 18765
@@ -55,6 +55,7 @@ def test(browser_type, page_name, reduce):
     assert pg.locator(".cg-art-image.is-active").count() == 1
     assert pg.locator(".cg-art-image.is-active").evaluate("e=>e.complete&&e.naturalWidth>0")
     assert pg.locator(".cg-art-pause").count() == 1
+    assert pg.locator(".cg-art-pause").evaluate("e=>e.getBoundingClientRect().width<=32"), "Pause button must be discreet"
     assert pg.locator(".cg-art-mascot-layer img").count() == 2
     pg.wait_for_timeout(850) # capture settled full-color art, not the initial CSS crossfade
     pg.screenshot(path=str(report / f"{page_name}-{browser_type.name}-{'reduced' if reduce else 'normal'}.png"),full_page=False)

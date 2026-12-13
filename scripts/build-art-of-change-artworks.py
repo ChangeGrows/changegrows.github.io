@@ -31,42 +31,37 @@ S.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json"})
 DEST.mkdir(parents=True, exist_ok=True)
 
 # Art-direction search phrases map to the exact 18 existing gallery identities.
+# Scene-specific searches, all illustration/paint/animation media, NEVER photos.
 SEARCHES = [
-    ["abstract oil painting palette knife orange blue CC0", "Fons Heijnsbroek abstract oil painting", "impasto paint texture"],
-    ["sunrise landscape nature photograph CC0", "sunrise mountain landscape public domain photo", "sunrise over meadow landscape"],
-    ["vintage bee children's book illustration", "antique cartoon bumblebee drawing", "illustrated bees flowers storybook"],
-    ["butterfly on flower macro photo CC0", "butterflies wildflowers nature photograph", "butterfly butterfly garden flower"],
-    ["rain drops on leaves macro photograph", "dew drops green leaf nature", "rain on flowers closeup"],
-    ["vintage illustrated fairy tale village", "storybook village illustration 1900", "Arthur Rackham fairy cottage illustration"],
-    ["ocean waves sunlight photograph CC0", "sea waves surf photograph public domain", "underwater sunlight turquoise ocean photograph"],
-    ["flower garden spring nature photograph CC0", "colorful wildflowers meadow macro photo", "flowering garden sunlight"],
-    ["vintage illustrated rabbit children's book", "Beatrix Potter rabbit illustration", "vintage cartoon animal children's illustration"],
-    ["seedling growing soil hands photograph CC0", "little plant seedling green soil photograph", "young seedlings garden sprout"],
-    ["snowflakes snow covered trees forest CC0", "snow winter forest nature landscape", "winter frost trees photograph"],
-    ["starry night sky milky way photograph CC0", "fireflies night forest photograph", "stars sky northern lights photograph"],
-    ["children playing outdoors historic photograph", "children laughing playing park vintage photograph", "family picnic vintage photograph"],
-    ["birds in flight wildlife nature photo CC0", "flying birds flock sky wildlife", "bird flying in flowers photograph"],
-    ["vintage hot air balloon illustration children", "illustrated hot air balloon vintage storybook", "antique hot air balloon illustration painting"],
-    ["artist oil paint palette brushes close up CC0", "oil paint palette canvas brushstrokes photo", "paint brushes color artist studio photograph"],
-    ["cozy warm window light city night photo CC0", "village houses evening glowing windows photo", "cozy home window flowers photograph"],
-    ["flowers grow garden sunlight nature photograph", "hands hold plant flowers garden photograph", "flower sprout nature growth"],
+    ["abstract modern painting oil brush strokes canvas artwork", "abstract expressionist painting Wikimedia Commons"],
+    ["painted sunrise landscape illustration watercolor golden morning", "sunrise watercolor painting landscape"],
+    ["bee character children's book illustration painting", "illustrated bees and berries painting"],
+    ["butterfly flower watercolor botanical illustration art", "butterflies botanical illustration watercolor"],
+    ["illustrated rainy garden watercolor painting", "rain drops painting children picture book"],
+    ["fairytale village painting quaint cottages illustration", "Quaint Cottages"],
+    ["painted sea waves Japanese woodblock ukiyo-e", "Hokusai great wave painting"],
+    ["painted flower garden impressionist oil painting", "Monet garden flowers painting"],
+    ["Peter Rabbit Beatrix Potter illustration painting", "PeterRabbit4"],
+    ["illustration seedling flower grows botanical watercolor", "vintage botanical plant watercolor drawing"],
+    ["winter forest snow painting illustration", "painting winter trees snow landscape"],
+    ["starry night van gogh painting", "illustrated constellations star map art"],
+    ["children playing illustration painting children's book", "antique watercolor children playing painting"],
+    ["bird flight painted illustration watercolor", "Japanese bird painting ukiyo-e"],
+    ["hot air balloon painting illustration 18th century", "Francesco Guardi Hot-Air Balloon Rising"],
+    ["oil painting artists brushes colorful paint artwork", "abstract painterly brush strokes"],
+    ["painted village twilight illuminated windows oil painting", "Arthur Edmund Grimshaw The Quayside"],
+    ["garden hands growing flowers painting illustration", "vintage flowers painting botanical"],
 ]
-FALLBACKS = [
-    "flowers in bloom photograph CC0",
-    "birds in nature photo public domain",
-    "illustrated flowers antique botanical",
-    "butterfly on flower nature photograph",
-    "waterfall forest landscape photograph",
-]
-
-# Review-selected sources; never silently substitute an unrelated image.
+# All results must pass hand-created artwork indicators, never photograph metadata.
+ART_TERMS = re.compile(r"paint|artwork|drawing|illustrat|watercolor|watercolour|woodblock|ukiyo|etching|engraving|storybook|cartoon|comic|mural|sketch|lithograph|canvas|illuminat|marbl|abstract", re.I)
+PHOTO_TERMS = re.compile(r"photograph|photo of|unsplash|pixabay|panoramio|flickr|iphone|smartphone|camera|raw image|photography", re.I)
+# Exact sources we already visually identified as illustrations; no randomized substitutions.
 PINNED = {
+    0: "File:Abstract modern painting art on canvas with oil paint - title, 'no. 5.080' - painted on canvas in 1998 by Fons Heijnsbroek.jpg",
     2: "File:Bees and Berries.jpg",
     5: "File:Quaint Cottages.PNG",
     8: "File:PeterRabbit4.jpg",
-    9: "File:Little plant growing.jpg",
     14: "File:Francesco Guardi - Hot-Air Balloon Rising - WGA10880.jpg",
-    15: "File:A palette with a spatula and paint brushes.jpg",
     16: "File:Arthur Edmund Grimshaw - The Quayside, Newcastle upon Tyne.jpg",
 }
 
@@ -121,6 +116,8 @@ def find_candidates(query):
         title = page.get("title", "")
         if re.search(r"ai.generated|midjourney|stable.diffusion|dall.e|synthetic|diagram|map|chart|logo|flag|screenshot", title, re.I):
             continue
+        if PHOTO_TERMS.search(title) or not ART_TERMS.search(title):
+            continue
         # Favor wide images and proper paintings rather than tiny scans or photos of people.
         aspect = info["width"] / max(1, info["height"])
         score = max(0, 3 - abs(aspect - 1.65)) + (3 if "painting" in title.lower() else 0)
@@ -174,12 +171,12 @@ def main():
     previous = json.loads(CREDITS.read_text()).get("sources", []) if CREDITS.exists() else []
     for index, film in enumerate(films):
         path = DEST / f"{index+1:02d}-{film['id']}.webp"
-        if index not in PINNED and len(previous) == 18 and path.exists() and previous[index].get("gallery_piece") == film["id"]:
+        if len(previous) == 18 and path.exists() and previous[index].get("gallery_piece") == film["id"] and not PHOTO_TERMS.search(previous[index].get("original_file", "")) and ART_TERMS.search(previous[index].get("original_file", "")) and (index not in PINNED or previous[index].get("original_file") == PINNED[index]):
             notes.append(previous[index])
             used.add(previous[index]["original_file"])
             print(f"{index+1}/18 preserving reviewed imagery: {film['id']}", flush=True)
             continue
-        queries = [PINNED[index]] if index in PINNED else SEARCHES[index] + FALLBACKS
+        queries = [PINNED[index]] if index in PINNED else SEARCHES[index]
         selected = None
         picture = None
         for query in queries:
@@ -198,7 +195,7 @@ def main():
             if selected:
                 break
         if not selected or picture is None:
-            raise RuntimeError(f"No usable public-domain artwork for {film['id']}")
+            raise RuntimeError(f"No licensed hand-created illustration found for {film['id']}; refusing photographic fallback")
         used.add(selected["title"])
         artwork = ImageOps.fit(picture, (1030, 600), Image.Resampling.LANCZOS, centering=(0.5, 0.5))
         artwork = ImageEnhance.Contrast(artwork).enhance(0.98).convert("RGBA")
