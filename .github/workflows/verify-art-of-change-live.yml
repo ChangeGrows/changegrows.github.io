@@ -32,8 +32,8 @@ jobs:
           from urllib.parse import quote
           manifest=json.loads(Path('assets/leaf-gallery/manifest.json').read_text())
           version='art-of-change-approved-v13'
-          motion='art-of-change-approved-v13-motion-4-crisp'
-          player='art-of-change-approved-v13-continuous-4-crisp'
+          motion='art-of-change-approved-v13-single-mask-v1'
+          player='art-of-change-approved-v13-single-mask-v1'
           living='art-of-change-approved-v13-crisp-source-v2'
           films=manifest['films']
           assert len(films)==18
@@ -62,7 +62,9 @@ jobs:
           living_css=get(f'/assets/living-leaf.css?v={quote(living)}')
           assert version.encode() in js and b'localStorage' in js and b'transitionNames' in js
           assert b'first-horizon' in overlay and b'the-next-chapter' in overlay
-          assert b'changegrows-leaf.svg' in css
+          assert b'changegrows-leaf.svg' in css and b'cg-leaf-art-stage' in css
+          assert b'stage.appendChild(img)' in js
+          assert b'cg-leaf-art-stage' in overlay
           assert b'content:none!important' in living_css and b'filter:blur(30px)' not in living_css
           assert b'filter:blur(31px)' not in living_css and b'filter:drop-shadow(' not in living_css
           live_manifest=json.loads(get(f'/assets/leaf-gallery/manifest.json?v={quote(version)}'))

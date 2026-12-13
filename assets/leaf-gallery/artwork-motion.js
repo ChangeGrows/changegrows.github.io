@@ -12,7 +12,10 @@
   canvas.className='cg-art-motion';
   canvas.width=1030;canvas.height=600;
   canvas.setAttribute('aria-hidden','true');
-  root.appendChild(canvas);
+  // The artwork stage owns the only SVG edge mask. The motion canvas
+  // joins that same stage rather than adding a second anti-aliased mask.
+  const stage=root.querySelector('.cg-leaf-art-stage');
+  (stage||root).appendChild(canvas);
   const g=canvas.getContext('2d',{alpha:true});
   if(!g)return;
   const W=1030,H=600,TAU=Math.PI*2;

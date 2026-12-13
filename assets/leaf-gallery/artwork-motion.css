@@ -1,13 +1,11 @@
 /* Motion layer is only a transparent overlay. The approved image and the official leaf stay unchanged. */
-.cg-living-leaf[data-living-leaf] > .cg-art-motion{
+.cg-living-leaf[data-living-leaf] .cg-leaf-art-stage > .cg-art-motion{
   position:absolute;inset:0;width:100%;height:100%;
   display:block;z-index:3;pointer-events:none;opacity:1;
   filter:none!important;-webkit-filter:none!important;
   box-shadow:none!important;text-shadow:none!important;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-  -webkit-mask:url('/assets/changegrows-leaf.svg') center / 100% 100% no-repeat;
-  -webkit-mask-mode:alpha;mask-mode:alpha;
-  mask:url('/assets/changegrows-leaf.svg') center / 100% 100% no-repeat;
+  -webkit-mask:none!important;mask:none!important;
 }
 @media (prefers-reduced-motion:reduce){
   .cg-living-leaf[data-living-leaf] > .cg-art-motion{display:none}
