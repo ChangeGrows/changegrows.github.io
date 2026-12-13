@@ -5,7 +5,7 @@ import http.server
 import json
 import socketserver
 import threading
-from PIL import Image
+from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,8 +32,11 @@ for i, film in enumerate(manifest["films"], 1):
             for xx,yy in ((180,250),(775,190)):
                 assert image.getpixel((xx,yy))[3] > 240
 with Image.open(folder/"01-foreground.webp") as im:
-    assert im.size[0] == 1030 and im.size[1] > 600
-    assert im.convert("RGBA").getchannel("A").crop((0,600,1030,im.height)).getbbox()
+    assert im.size == (1030,600)
+    alpha = im.convert("RGBA").getchannel("A")
+    silhouette = Image.open(folder/"01.webp").convert("RGBA").getchannel("A")
+    exterior = ImageChops.subtract(alpha,silhouette)
+    assert exterior.crop((550,150,930,600)).getbbox(), "Shoe must cross outside the official logo"
 assert manifest["films"][0]["foreground"] == "/assets/leaf-gallery/canonical/01-foreground.webp"
 assert "film-player.js" not in (ROOT/"index.html").read_text()
 css=(ROOT/"assets/leaf-gallery/film-player.css").read_text()
@@ -76,7 +79,7 @@ def test(browser_type,page_name,reduce):
     assert page.locator(".cg-art-image.is-active").evaluate("e=>e.complete && e.naturalWidth===1030")
     assert page.locator(".cg-art-image.is-active").evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
     assert page.locator(".cg-art-foreground.is-active").count()==1
-    assert page.locator(".cg-art-foreground.is-active").evaluate("e=>e.complete && e.naturalHeight>600")
+    assert page.locator(".cg-art-foreground.is-active").evaluate("e=>e.complete && e.naturalHeight===600")
     assert host.evaluate("e=>Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-1030/600)<.035")
     gap=page.evaluate("""() => {
         const art=document.querySelector('.cg-art-foreground.is-active');
