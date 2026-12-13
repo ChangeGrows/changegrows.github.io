@@ -62,6 +62,7 @@ PINNED = {
     2: "File:Bees and Berries.jpg",
     4: "File:Marbled Paper (cropped).jpeg",
     5: "File:Quaint Cottages.PNG",
+    6: "File:'The Great Wave off Kanagawa' by Hokusai, Honolulu Museum of Art.jpg",
     8: "File:PeterRabbit4.jpg",
     14: "File:Francesco Guardi - Hot-Air Balloon Rising - WGA10880.jpg",
     16: "File:Arthur Edmund Grimshaw - The Quayside, Newcastle upon Tyne.jpg",
