@@ -1,6 +1,6 @@
 /* ChangeGrows Living Leaf: complete materials, one original silhouette. */
 .cg-living-leaf{width:min(64vw,440px);aspect-ratio:1030/600;height:auto;position:relative;display:block;isolation:isolate;margin:0 auto 32px;flex:none}
-.cg-living-leaf::before{content:"";position:absolute;inset:-12%;z-index:-1;background:radial-gradient(ellipse,var(--cg-leaf-glow,#87b4d7),transparent 67%);opacity:.21;filter:blur(30px);transition:background 1.2s ease,opacity 1.2s ease}
+.cg-living-leaf::before{content:none;display:none}
 .cg-leaf-fallback{position:absolute;inset:0;background:linear-gradient(120deg,#a7e4e2,#c6b1fc,#ffcf9c);-webkit-mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;transition:opacity .14s}
 .cg-living-leaf.is-ready .cg-leaf-fallback{opacity:0}
 .cg-material-canvas{position:relative;display:block;width:100%;height:100%;opacity:0;transition:opacity .14s}
@@ -12,15 +12,15 @@
 
 /* Kinetic material studies — art direction shared by Companies, Careers, Investors only. */
 .cg-living-leaf.cg-kinetic-ready{--cg-leaf-glow:#b9e6ff;transform:translateZ(0)}
-.cg-living-leaf.cg-kinetic-ready::before{
- inset:-16%;opacity:.33;filter:blur(31px);
- background:radial-gradient(ellipse at 48% 54%,var(--cg-leaf-glow),transparent 70%);
- transition:background-color .28s ease,opacity .28s ease;
-}
+.cg-living-leaf.cg-kinetic-ready::before{content:none;display:none}
 .cg-living-leaf.cg-kinetic-ready canvas.cg-kinetic-canvas{
- filter:drop-shadow(0 13px 20px rgba(0,0,0,.24)) drop-shadow(0 0 18px color-mix(in srgb,var(--cg-leaf-glow) 18%,transparent));
+ filter:none!important;-webkit-filter:none!important;
  transform:translateZ(0);backface-visibility:hidden;
 }
 @media(prefers-reduced-motion:reduce){
  .cg-living-leaf.cg-kinetic-ready::before,.cg-living-leaf.cg-kinetic-ready canvas{transition:none!important}
 }
+
+/* Exact ChangeGrows leaf art: eliminate the halo at its source. */
+.cg-living-leaf[data-living-leaf]::before,.cg-living-leaf[data-living-leaf]::after{content:none!important;display:none!important;background:none!important;filter:none!important;box-shadow:none!important}
+.cg-living-leaf[data-living-leaf],.cg-living-leaf[data-living-leaf] .cg-art-image,.cg-living-leaf[data-living-leaf] canvas{filter:none!important;-webkit-filter:none!important;box-shadow:none!important;text-shadow:none!important}
