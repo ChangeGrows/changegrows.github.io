@@ -67,6 +67,7 @@ PINNED = {
     8: "File:PeterRabbit4.jpg",
     9: "File:Karl Friedrich Schinkel, paesaggio greco di fantasia con pastori a riposo, 1823, 02.jpg",
     10: "File:Wheat Field with Cypresses - Vincent van Gogh.jpg",
+    11: "File:The Starry Night.jpg",
     14: "File:Francesco Guardi - Hot-Air Balloon Rising - WGA10880.jpg",
     16: "File:Arthur Edmund Grimshaw - The Quayside, Newcastle upon Tyne.jpg",
 }
