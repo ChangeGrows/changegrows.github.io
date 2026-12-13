@@ -83,8 +83,13 @@ def test(browser_type,section,reduced):
             "(initial)=>document.querySelector('[data-living-leaf]').dataset.galleryScene!==initial",
             arg=initial,timeout=4000)
         next_scene=leaf.get_attribute("data-gallery-scene")
-        assert next_scene=="digital-pulse"
-        assert leaf.get_attribute("data-gallery-transition") in ("iris","prism","ink","diagonal","ripple","cross","curtain","orbit","mosaic")
+        assert next_scene in [f["id"] for f in manifest["films"]]
+        elapsed=page.evaluate(
+            "()=>Date.now()-Number(document.querySelector('[data-living-leaf]').dataset.galleryEpoch)")
+        index=int(leaf.get_attribute("data-gallery-index"))
+        assert index==int(elapsed//1000)%18,(section,index,elapsed)
+        assert leaf.get_attribute("data-gallery-transition") in (
+            "iris","prism","ink","diagonal","ripple","cross","curtain","orbit","mosaic","none")
         page.wait_for_function(
             "(previous)=>document.querySelector('[data-living-leaf]').dataset.galleryScene!==previous",
             arg=next_scene,timeout=4000)
