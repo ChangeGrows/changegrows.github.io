@@ -20,8 +20,8 @@ assert "blur(" not in css and "drop-shadow" not in css
 for section in SECTIONS:
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
-    assert "living-gradient.js?v=living-gradients-v1" in html
-    assert "living-gradient.css?v=living-gradients-v1" in html
+    assert "living-gradient.js?v=living-gradients-v2" in html
+    assert "living-gradient.css?v=living-gradients-v2" in html
     assert "film-player.js" not in html
     assert "artwork-motion.js" not in html
 
