@@ -1,6 +1,6 @@
 {
   "gallery": "The Art of Change",
-  "created_utc": "2026-12-13T00:29:43.391851+00:00",
+  "created_utc": "2026-12-13T00:31:36.876661+00:00",
   "sources": [
     {
       "gallery_piece": "paper-poetry",
@@ -22,10 +22,10 @@
     },
     {
       "gallery_piece": "the-impressionist",
-      "original_file": "File:Red healthy Petunias floral flowers bloom garden flowerbed seamless texture.jpg",
-      "author": "Sisters.seamless",
-      "license": "cc0",
-      "source": "https://commons.wikimedia.org/wiki/File:Red_healthy_Petunias_floral_flowers_bloom_garden_flowerbed_seamless_texture.jpg",
+      "original_file": "File:Bees and Berries.jpg",
+      "author": "Seeley, Jackson, &amp; Halliday publisher",
+      "license": "public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Bees_and_Berries.jpg",
       "output": "/assets/leaf-gallery/artworks/03-the-impressionist.webp",
       "transformation": "Cropped and composited into the unchanged ChangeGrows leaf silhouette."
     },
@@ -49,10 +49,10 @@
     },
     {
       "gallery_piece": "artists-hand",
-      "original_file": "File:Allergies In Full Bloom (Unsplash).jpg",
-      "author": "paul morris oldskool2016",
-      "license": "cc0",
-      "source": "https://commons.wikimedia.org/wiki/File:Allergies_In_Full_Bloom_(Unsplash).jpg",
+      "original_file": "File:Quaint Cottages.PNG",
+      "author": "William Gordon Stables",
+      "license": "public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Quaint_Cottages.PNG",
       "output": "/assets/leaf-gallery/artworks/06-artists-hand.webp",
       "transformation": "Cropped and composited into the unchanged ChangeGrows leaf silhouette."
     },
@@ -76,19 +76,19 @@
     },
     {
       "gallery_piece": "glass-garden",
-      "original_file": "File:The Tale of Peter Rabbit - letter to Noel Moore part 3.jpg",
-      "author": "Beatrix Potter",
+      "original_file": "File:PeterRabbit4.jpg",
+      "author": "Artist: Beatrix Potter (1866\u20131943)\nEngraver: Edmund Evans (1826\u20131905).",
       "license": "public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:The_Tale_of_Peter_Rabbit_-_letter_to_Noel_Moore_part_3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:PeterRabbit4.jpg",
       "output": "/assets/leaf-gallery/artworks/09-glass-garden.webp",
       "transformation": "Cropped and composited into the unchanged ChangeGrows leaf silhouette."
     },
     {
       "gallery_piece": "sculpting-silence",
-      "original_file": "File:Fotoreproductie van een afbeelding van een liggende vrouw in het water tussen waterlelies Beautiful Lily (titel op object), RP-F-2001-7-85-13.jpg",
-      "author": "Rijksmuseum",
+      "original_file": "File:Little plant growing.jpg",
+      "author": "\u30b4\u30b9\u30ed\u30ea",
       "license": "cc0",
-      "source": "https://commons.wikimedia.org/wiki/File:Fotoreproductie_van_een_afbeelding_van_een_liggende_vrouw_in_het_water_tussen_waterlelies_Beautiful_Lily_(titel_op_object),_RP-F-2001-7-85-13.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Little_plant_growing.jpg",
       "output": "/assets/leaf-gallery/artworks/10-sculpting-silence.webp",
       "transformation": "Cropped and composited into the unchanged ChangeGrows leaf silhouette."
     },
@@ -130,28 +130,28 @@
     },
     {
       "gallery_piece": "living-sketchbook",
-      "original_file": "File:Margherita (fiore).jpg",
-      "author": "Bessi",
-      "license": "cc0",
-      "source": "https://commons.wikimedia.org/wiki/File:Margherita_(fiore).jpg",
+      "original_file": "File:Francesco Guardi - Hot-Air Balloon Rising - WGA10880.jpg",
+      "author": "Francesco Guardi",
+      "license": "public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Francesco_Guardi_-_Hot-Air_Balloon_Rising_-_WGA10880.jpg",
       "output": "/assets/leaf-gallery/artworks/15-living-sketchbook.webp",
       "transformation": "Cropped and composited into the unchanged ChangeGrows leaf silhouette."
     },
     {
       "gallery_piece": "passing-tide",
-      "original_file": "File:Lilacs in Bloom (Unsplash).jpg",
-      "author": "Eddy Boom eddyboom",
-      "license": "cc0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lilacs_in_Bloom_(Unsplash).jpg",
+      "original_file": "File:A palette with a spatula and paint brushes.jpg",
+      "author": "Jean Fran\u00e7ois de le Motte",
+      "license": "public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:A_palette_with_a_spatula_and_paint_brushes.jpg",
       "output": "/assets/leaf-gallery/artworks/16-passing-tide.webp",
       "transformation": "Cropped and composited into the unchanged ChangeGrows leaf silhouette."
     },
     {
       "gallery_piece": "the-imagination",
-      "original_file": "File:Bloom and droop (14047914058).jpg",
-      "author": "cogdogblog",
-      "license": "cc0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bloom_and_droop_(14047914058).jpg",
+      "original_file": "File:Arthur Edmund Grimshaw - The Quayside, Newcastle upon Tyne.jpg",
+      "author": "Arthur Edmund Grimshaw",
+      "license": "public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Arthur_Edmund_Grimshaw_-_The_Quayside,_Newcastle_upon_Tyne.jpg",
       "output": "/assets/leaf-gallery/artworks/17-the-imagination.webp",
       "transformation": "Cropped and composited into the unchanged ChangeGrows leaf silhouette."
     },
