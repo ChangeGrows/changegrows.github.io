@@ -18,7 +18,7 @@ function sculpturalScene(film){
  const shapes=Array.from({length:145},(_,i)=>({x:rand()*1030,y:rand()*600,r:18+rand()*65,c:palette[i%palette.length],a:rand()*6.28,k:(i+scene)%4,p:rand()*6.28}));
  let frame=0,start=performance.now();
  function draw(now){
- if(!canvas.isConnected){if(now-start<1000)frame=requestAnimationFrame(draw);return}
+ if(!canvas.isConnected)return;
  if(document.hidden||!onscreen||reduce.matches){frame=requestAnimationFrame(draw);return}
  const t=(now-start)/1000;ctx.clearRect(0,0,1030,600);
  const bg=ctx.createLinearGradient(0,600,1030,0);bg.addColorStop(0,'#21104b');bg.addColorStop(.5,'#111d48');bg.addColorStop(1,'#51213f');ctx.fillStyle=bg;ctx.fillRect(0,0,1030,600);
@@ -44,7 +44,7 @@ function motionArtwork(film){
  const c=document.createElement('canvas');c.width=1030;c.height=600;c.className='cg-gallery-artwork';c.setAttribute('aria-hidden','true');
  const g=c.getContext('2d'),mode=film.motion,colors=film.colors;let start=performance.now();
  function draw(now){
- if(!c.isConnected){if(now-start<500)requestAnimationFrame(draw);return}
+ if(!c.isConnected)return;
  if(document.hidden||!onscreen||reduce.matches){requestAnimationFrame(draw);return}
  const t=(now-start)/1000,w=1030,h=600;g.fillStyle=colors[0];g.fillRect(0,0,w,h);
  for(let i=0;i<84;i++){
