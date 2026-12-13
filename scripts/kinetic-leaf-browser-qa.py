@@ -60,7 +60,9 @@ def test(browser_type,section,reduced):
     assert canvas.evaluate("e=>e.width===1030 && e.height===600")
     assert canvas.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
     assert page.locator(".cg-art-image,.cg-art-motion,.cg-art-controls").count()==0
-    assert canvas.evaluate("e=>e.getContext('2d').getImageData(520,300,1,1).data[3]===255")
+    page.wait_for_function(
+        "()=>document.querySelector('.cg-material-studio').getContext('2d').getImageData(520,300,1,1).data[3]===255",
+        timeout=5000)
     bounds=leaf.bounding_box()
     page.wait_for_timeout(100)
     assert abs(leaf.bounding_box()["y"]-bounds["y"])<1,section
