@@ -14,77 +14,56 @@
 <link rel="stylesheet" href="/assets/living-gradient.css?v=living-gradients-v2">
 
 <style id="cg-about-warm-spectrum">
-/* ChangeGrows About: warm immersive light as environmental color, not behind body copy. */
-body:has(#cg-about-spectrum) {background:#0d0a10;color:#fff7ee;}
-#cg-about-spectrum {background:#0d0a10;}
-#cg-about-spectrum .hero {
+/* Individual soft color atmospheres—not a sitewide warm pink wash. */
+body:has(#cg-about-spectrum){background:#0b0c12;color:#f6f7fb}
+#cg-about-spectrum{background:#0b0c12}
+#cg-about-spectrum .hero{
   position:relative;isolation:isolate;overflow:hidden;
   background:
-    radial-gradient(ellipse 46% 55% at 16% 70%,rgba(253,119,61,.30),transparent 78%),
-    radial-gradient(ellipse 55% 68% at 84% 20%,rgba(228,56,126,.24),transparent 78%),
-    linear-gradient(155deg,#100b14 4%,#27131e 54%,#160e17 100%);
+    radial-gradient(ellipse 50% 70% at 84% 30%,rgba(164,84,141,.12),transparent 80%),
+    radial-gradient(ellipse 44% 62% at 12% 88%,rgba(210,130,78,.12),transparent 84%),
+    linear-gradient(140deg,#0b0c12,#17131d 58%,#121019);
 }
-#cg-about-spectrum .hero::after {
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 34% 36% at 50% 102%,rgba(255,166,71,.22),transparent 85%);
+#cg-about-spectrum .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 34% 40% at 52% 100%,rgba(232,145,88,.07),transparent 85%)}
+#cg-about-spectrum .hero h1{color:#fffaf7;text-shadow:none}
+#cg-about-spectrum .section{border-top:1px solid rgba(233,235,241,.12)}
+#cg-about-spectrum .section:not(.hero) .section-inner{position:relative;z-index:1}
+#cg-about-spectrum .section p{color:#e6e6ee}
+#cg-about-spectrum .section .eyebrow{color:#d7d9e5}
+#cg-about-spectrum .section h2{color:#fff}
+#cg-about-spectrum .section .action{color:#f6f6fa;text-underline-offset:6px}
+#cg-about-spectrum .section .action:hover{color:#ffe7ca}
+#cg-about-spectrum .section.who{
+  background:radial-gradient(ellipse 62% 110% at 95% 40%,rgba(119,98,181,.16),transparent 84%),linear-gradient(125deg,#10111d,#1b1830 70%,#211c36);
 }
-#cg-about-spectrum .hero h1 {color:#fffaf5;text-shadow:0 2px 22px rgba(22,7,18,.38);}
-#cg-about-spectrum .section {border-top-color:rgba(255,227,218,.16);}
-#cg-about-spectrum .section:not(.hero) .section-inner {position:relative;z-index:1;}
-#cg-about-spectrum .section p {color:#f3e6e3;}
-#cg-about-spectrum .section .eyebrow {color:#ffe0d2;}
-#cg-about-spectrum .section h2 {color:#fff8f3;}
-#cg-about-spectrum .section .action {color:#fff3e9;text-underline-offset:6px;}
-#cg-about-spectrum .section .action:hover {color:#ffe29b;}
-#cg-about-spectrum .section.who {
-  background:
-    radial-gradient(ellipse 48% 85% at 93% 38%,rgba(255,171,86,.28),transparent 85%),
-    linear-gradient(120deg,#3a172a,#67263d 60%,#a04448);
+#cg-about-spectrum .section.story{
+  background:radial-gradient(ellipse 63% 110% at 8% 70%,rgba(221,151,87,.14),transparent 85%),linear-gradient(115deg,#19171a,#25201e 72%,#2d241d);
 }
-#cg-about-spectrum .section.story {
-  background:
-    radial-gradient(ellipse 52% 100% at 8% 92%,rgba(255,162,87,.26),transparent 90%),
-    linear-gradient(115deg,#2a1530,#58213c 65%,#752e48);
+#cg-about-spectrum .section.values-section{
+  background:radial-gradient(ellipse 65% 110% at 90% 10%,rgba(92,164,150,.13),transparent 87%),linear-gradient(130deg,#101a1c,#162826 70%,#1b302c);
 }
-#cg-about-spectrum .section.values-section {
-  background:
-    radial-gradient(ellipse 48% 75% at 75% 8%,rgba(250,149,75,.30),transparent 87%),
-    linear-gradient(130deg,#301326,#7a2d46 62%,#99414a);
+#cg-about-spectrum .section.research{
+  background:radial-gradient(ellipse 60% 115% at 12% 30%,rgba(88,149,206,.16),transparent 86%),linear-gradient(120deg,#101923,#152537 68%,#1a2c42);
 }
-#cg-about-spectrum .values article {border-top-color:rgba(255,239,229,.58);}
-#cg-about-spectrum .values h3 {color:#fff8f1;}
-#cg-about-spectrum .values p {color:#f3e6e3;}
-#cg-about-spectrum .section.research {
-  background:
-    radial-gradient(ellipse 48% 90% at 12% 22%,rgba(250,143,76,.24),transparent 85%),
-    linear-gradient(120deg,#301321,#62243c 58%,#a64e48);
+#cg-about-spectrum .section.ending{
+  background:radial-gradient(ellipse 62% 110% at 90% 90%,rgba(209,107,112,.14),transparent 85%),linear-gradient(120deg,#1b151d,#2a1b2b 66%,#30202c);
 }
-#cg-about-spectrum .section.ending {
-  background:
-    radial-gradient(ellipse 60% 105% at 88% 95%,rgba(255,170,81,.29),transparent 84%),
-    linear-gradient(115deg,#351827,#743345 62%,#a04c43);
+#cg-about-spectrum .values article{border-top-color:rgba(236,239,247,.3)}
+#cg-about-spectrum .values h3{color:#fff}
+#cg-about-spectrum .values p{color:#e6e6ee}
+@media(max-width:650px){
+  #cg-about-spectrum .hero{background:linear-gradient(150deg,#0e0d17,#1b1422)}
+  #cg-about-spectrum .section.who{background:linear-gradient(145deg,#121320,#211c36)}
+  #cg-about-spectrum .section.story{background:linear-gradient(145deg,#1b191c,#2a241f)}
+  #cg-about-spectrum .section.values-section{background:linear-gradient(145deg,#121e1e,#1e302b)}
+  #cg-about-spectrum .section.research{background:linear-gradient(145deg,#131c28,#1d2e42)}
+  #cg-about-spectrum .section.ending{background:linear-gradient(145deg,#1d1720,#30212e)}
 }
-#cg-about-spectrum .section.who .section-inner,
-#cg-about-spectrum .section.story .section-inner,
-#cg-about-spectrum .section.values-section .section-inner,
-#cg-about-spectrum .section.research .section-inner,
-#cg-about-spectrum .section.ending .section-inner {max-width:1130px;}
-@media (prefers-contrast:more) {
-  #cg-about-spectrum .hero,
-  #cg-about-spectrum .section.who,
-  #cg-about-spectrum .section.story,
-  #cg-about-spectrum .section.values-section,
-  #cg-about-spectrum .section.research,
-  #cg-about-spectrum .section.ending {background:#24121e!important;}
-  #cg-about-spectrum .section p {color:#fff;}
-}
-@media (max-width:650px) {
-  #cg-about-spectrum .hero {background:radial-gradient(ellipse at 50% 80%,#512039 0%,#170c1b 75%);}
-  #cg-about-spectrum .section.who {background:linear-gradient(140deg,#41172a,#833448);}
-  #cg-about-spectrum .section.story {background:linear-gradient(140deg,#34172d,#77334e);}
-  #cg-about-spectrum .section.values-section {background:linear-gradient(145deg,#41182d,#873848);}
-  #cg-about-spectrum .section.research {background:linear-gradient(145deg,#411729,#853a43);}
-  #cg-about-spectrum .section.ending {background:linear-gradient(145deg,#411a2a,#8b3d48);}
+@media(prefers-contrast:more){
+  #cg-about-spectrum .hero,#cg-about-spectrum .section.who,#cg-about-spectrum .section.story,
+  #cg-about-spectrum .section.values-section,#cg-about-spectrum .section.research,
+  #cg-about-spectrum .section.ending{background:#101017!important}
+  #cg-about-spectrum .section p,#cg-about-spectrum .values p{color:#fff}
 }
 </style>
 </head>
