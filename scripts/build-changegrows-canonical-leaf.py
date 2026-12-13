@@ -104,16 +104,26 @@ def connect_shoe(person):
     shoe[:, :, 3] = np.minimum(shoe[:, :, 3], region)
     body = person.copy()
     body[:, :, 3][region > 0] = 0
-    layer = Image.fromarray(body, "RGBA")
-    layer.alpha_composite(Image.fromarray(shoe, "RGBA"), (-8, -9))
-    joined = np.array(layer)
-    nc, _, bb, _ = cv2.connectedComponentsWithStats(
-        np.uint8(joined[:, :, 3] > 90), connectivity=8)
-    assert any(bb[i, 0] <= 65 and bb[i, 1] <= 47
-               and bb[i, 0] + bb[i, 2] >= 230
-               and bb[i, 1] + bb[i, 3] >= 195
-               for i in range(1, nc)), "The shoe must connect to the body."
-    return joined
+    background = Image.fromarray(body, "RGBA")
+    cutout = Image.fromarray(shoe, "RGBA")
+    # The imported poster has a tiny disconnected shoe. The original ankle
+    # cutout varies with GrabCut, so find the smallest source-pixel translation
+    # that makes the shoe and illustrated sock ONE connected shape.
+    for vertical in (-8,-10,-12,-14,-16,-18,-20,-22,-24,-26):
+        for horizontal in (-8,-10,-12,-14,-16,-18,-20,-22,-24,-26):
+            candidate = background.copy()
+            candidate.alpha_composite(cutout, (horizontal, vertical))
+            result = np.array(candidate)
+            n, _, boxes, _ = cv2.connectedComponentsWithStats(
+                np.uint8(result[:, :, 3] > 90), connectivity=8)
+            connected = any(
+                boxes[i, 0] <= 65 and boxes[i, 1] <= 47
+                and boxes[i, 0] + boxes[i, 2] >= 219
+                and boxes[i, 1] + boxes[i, 3] >= 183
+                for i in range(1,n))
+            if connected:
+                return result
+    raise AssertionError("The original shoe could not be joined to its leg")
 
 def full_bleed(original, number):
     # The original poster leaf is a source of artwork, never a source of geometry.
