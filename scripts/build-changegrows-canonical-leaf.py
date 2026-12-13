@@ -142,8 +142,17 @@ def full_bleed(art, number):
         layer.save(TARGET/"01-foreground.webp","WEBP",quality=90,method=4)
         assert np.asarray(layer.getchannel("A")).sum()>0
 
-    interior = cv2.remap(paint,source_x,source_y,cv2.INTER_CUBIC,
-                         borderMode=cv2.BORDER_REPLICATE)
+    # Preserve the original illustration geometry: one uniform scale, no
+    # column-by-column warping. Extend the painted interior beyond its old rim.
+    from scipy.ndimage import distance_transform_edt
+    nearest = distance_transform_edt(~valid, return_distances=False, return_indices=True)
+    extended = paint[nearest[0], nearest[1]]
+    extended[valid] = paint[valid]
+    scale = max(W/w, H/h)
+    sw, sh = round(w*scale), round(h*scale)
+    canvas = cv2.resize(extended, (sw,sh), interpolation=cv2.INTER_CUBIC)
+    x0,y0 = (sw-W)//2,(sh-H)//2
+    interior = canvas[y0:y0+H,x0:x0+W]
     # The exact SVG ALPHA is the single geometry authority across all scenes.
     image = Image.fromarray(np.dstack([interior,leaf]),"RGBA")
     image.save(TARGET/f"{number:02d}.webp","WEBP",quality=88,method=4)
