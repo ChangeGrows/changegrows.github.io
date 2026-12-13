@@ -90,7 +90,14 @@ def test(browser_type,section,reduced):
             "document.querySelector('[data-living-leaf]').dataset.galleryScene!=='first-horizon'",
             timeout=4000)
         elapsed=time.monotonic()-t0
-        assert 0.75<=elapsed<=2.4,(section,elapsed)
+        assert 0.1<=elapsed<=2.4,(section,elapsed)
+        first_new=host.get_attribute("data-gallery-scene")
+        start=time.monotonic()
+        page.wait_for_function(
+            "(last)=>document.querySelector('[data-living-leaf]').dataset.galleryScene!==last",
+            arg=first_new,timeout=4000)
+        interval=time.monotonic()-start
+        assert 0.65<=interval<=1.8,(section,interval)
         assert page.locator(".cg-art-image.is-active").count()==1
         assert host.get_attribute("data-art-asset-error") is None
     assert not errors,errors
