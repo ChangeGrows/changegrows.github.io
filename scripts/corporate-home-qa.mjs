@@ -37,9 +37,10 @@ assert.match(about,/id="cg-about-spectrum"/,"Warm spectrum must be scoped to Abo
 for(const section of ["who","story","values-section","research","ending"]) {
   assert.match(about,new RegExp('class="section '+section+'"'),"Warm-spectrum "+section+" section missing");
 }
-assert.match(about,/\.section p \{color:#f3e6e3;\}/,"Body text should remain light against dark warm-spectrum panels");
-assert.match(about,/\.section h2 \{color:#fff8f3;\}/,"Headings should remain light against dark warm-spectrum panels");
-assert.match(about,/@media \(prefers-contrast:more\)/,"Higher contrast preference supported");
+assert.match(about,/\.section p\{color:#e6e6ee\}/,"Body text stays readable on dark panels");
+assert.match(about,/\.section h2\{color:#fff\}/,"Headings stay white on dark panels");
+assert.match(about,/@media\(prefers-contrast:more\)/,"Higher contrast preference supported");
+for(const color of ["#1b1830","#25201e","#162826","#152537","#2a1b2b"]) assert.ok(about.includes(color),`Distinct section tone ${color} missing`);
 assert.match(about,/data-living-leaf/,"Original animated ChangeGrows leaf must remain");
 assert.doesNotMatch(about,/<img\b/,"Warm spectrum uses CSS color, not synthetic photography");
 
