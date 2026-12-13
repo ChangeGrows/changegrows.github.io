@@ -139,7 +139,8 @@
       films = data.films;
       const first = await loadedImage(artworkUrl(0));
       layers[0].src = first.src;
-      layers[0].classList.add('is-active');
+      layers[0].classList.add('is-active', 'is-initial');
+      setTimeout(() => layers[0].classList.remove('is-initial'), 170);
       host.classList.add('is-ready', 'cg-gallery-ready');
       host.dataset.leafGallery = 'art-of-change-life-v3';
       host.dataset.artChangeReady = 'yes';
