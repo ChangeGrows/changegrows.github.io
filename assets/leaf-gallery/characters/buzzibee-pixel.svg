@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" shape-rendering="crispEdges" role="img" aria-label="BuzziBee, a striped orange pixel bee with white wings">
+<!-- antennae, wings and face are intentionally oversized for the mobile header -->
+<path d="M38 8V4h4V2h4v4h-4v4M50 12V8h4V6h4v4h-4v4" fill="#30201c"/>
+<path d="M10 7h16v4h5v12H8v-5H4v-7h6z" fill="#fff8df" stroke="#30201c" stroke-width="2"/>
+<path d="M17 10h10v3h-10zM12 16h13v3H12z" fill="#b6d5e9"/>
+<path d="M29 5h14v4h5v10h-5v4H28V9h1z" fill="#fff8df" stroke="#30201c" stroke-width="2"/>
+<path d="M32 10h10v3H32z" fill="#b6d5e9"/>
+<path d="M10 21h6v-5h34v5h7v6h3v7h-5v5h-8v4H19v-4h-7v-5H6v-9h4z" fill="#35231f"/>
+<path d="M16 20h10v20h-8v-4h-4V23h2zM33 18h11v23H33z" fill="#f5a029"/>
+<path d="M18 24h7v5h-7zM18 33h7v5h-7zM35 24h7v5h-7zM35 33h7v6h-7z" fill="#ffd45e"/>
+<path d="M46 22h9v4h3v9h-4v4h-8z" fill="#f6b548"/>
+<path d="M49 25h4v5h-4z" fill="#25201c"/>
+<path d="M53 24h2v2h-2z" fill="#fff"/>
+<path d="M47 34h7v2h-7z" fill="#9b4b2a"/>
+<path d="M20 41h5v5h-5zM37 41h5v5h-5z" fill="#35231f"/>
+<path d="M6 31H2v3h4z" fill="#35231f"/>
+</svg>

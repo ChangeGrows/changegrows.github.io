@@ -14,6 +14,27 @@
     image.setAttribute('aria-hidden', 'true');
     host.appendChild(image);
   });
+  // Original ChangeGrows/BuzziBee character artwork: an actual cartoon,
+  // not an algorithmically drawn geometric substitute.
+  const mascotLayer = document.createElement('div');
+  mascotLayer.className = 'cg-art-mascot-layer';
+  mascotLayer.setAttribute('aria-hidden', 'true');
+  const curiousBee = new Image();
+  curiousBee.className = 'cg-art-mascot cg-art-mascot--curious';
+  curiousBee.src = '/assets/leaf-gallery/characters/buzzibee-curious.svg';
+  curiousBee.alt = '';
+  const pixelBee = new Image();
+  pixelBee.className = 'cg-art-mascot cg-art-mascot--pixel';
+  pixelBee.src = '/assets/leaf-gallery/characters/buzzibee-pixel.svg';
+  pixelBee.alt = '';
+  mascotLayer.append(curiousBee, pixelBee);
+  host.appendChild(mascotLayer);
+  function syncMascot(scene) {
+    mascotLayer.classList.toggle('is-active', scene === 2 || scene === 8);
+    curiousBee.hidden = scene !== 2;
+    pixelBee.hidden = scene !== 8;
+  }
+  syncMascot(0);
   const controls = document.createElement('div');
   controls.className = 'cg-art-controls';
   const toggle = document.createElement('button');
@@ -69,6 +90,7 @@
       active = nextLayer;
       index = nextIndex;
       host.dataset.galleryScene = films[index].id;
+      syncMascot(index);
       prefetch((index + 1) % films.length);
     } catch (error) {
       console.error('[The Art of Change] Gallery artwork missing:', error.message);
@@ -123,6 +145,7 @@
       host.dataset.artChangeReady = 'yes';
       host.dataset.galleryCount = String(films.length);
       host.dataset.galleryScene = films[0].id;
+      syncMascot(0);
       updateButton();
       prefetch(1);
       schedule();
@@ -133,5 +156,6 @@
       console.error('[The Art of Change]', error);
       controls.remove();
       layers.forEach((layer) => layer.remove());
+      mascotLayer.remove();
     });
 })();
