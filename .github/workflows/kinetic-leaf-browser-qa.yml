@@ -46,7 +46,7 @@ jobs:
         run: |
           python -m pip install playwright==1.56.0 Pillow
           python -m playwright install --with-deps chromium webkit
-      - name: Test 18 original illustrations, no pause UI, reduced motion and desktop/mobile
+      - name: Test approved poster artworks, no overlays, reduced motion and desktop/mobile
         run: python scripts/kinetic-leaf-browser-qa.py
       - name: Save browser screenshots and timings
         if: always()

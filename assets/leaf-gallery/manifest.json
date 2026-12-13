@@ -1,300 +1,177 @@
 {
-  "version": "art-of-change-illustrated-v6",
+  "version": "art-of-change-approved-v7",
   "title": "The Art of Change",
-  "leaf": "/assets/changegrows-leaf.svg",
-  "transitionMs": 300,
+  "source": "User-approved eighteen-artwork ChangeGrows poster",
+  "sourceSha256": "f5e3d1825df7350844ef3c2e42ed6aa953ad20e36cebfe4191839a73258f9bdf",
+  "sourceDimensions": [
+    1536,
+    864
+  ],
+  "artDirection": "Use the approved artwork's actual pixels, texture, characters and colors. Transparent cutouts from the submitted composition; do not redraw, recolor or introduce new motifs.",
+  "transitionMs": 550,
   "loop": true,
   "films": [
     {
-      "id": "paper-poetry",
-      "title": "Art in Motion",
-      "kind": "illustration",
+      "id": "human-nature",
+      "title": "Human Nature",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#f2dfc8",
-        "#d2483f",
-        "#e9a24b",
-        "#386b64"
-      ],
-      "scene": 0,
-      "description": "Expressive human brushstrokes, texture, imagination",
-      "theme": "art",
-      "artwork": "/assets/leaf-gallery/illustrations/01.svg"
+      "artwork": "/assets/leaf-gallery/approved/01.webp",
+      "description": "A person resting with flowers and an open sky",
+      "scene": 0
     },
     {
-      "id": "ink-on-water",
-      "title": "First Light",
-      "kind": "illustration",
+      "id": "digital-pulse",
+      "title": "Digital Pulse",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#e9e4d7",
-        "#191b2d",
-        "#566e83",
-        "#b39d84"
-      ],
-      "scene": 1,
-      "description": "The sunrise breaking over our living world",
-      "theme": "nature",
-      "artwork": "/assets/leaf-gallery/illustrations/02.svg"
+      "artwork": "/assets/leaf-gallery/approved/02.webp",
+      "description": "Warm red illustrated lights in motion",
+      "scene": 1
     },
     {
-      "id": "the-impressionist",
-      "title": "The Little Bee",
-      "kind": "illustration",
+      "id": "free-thought",
+      "title": "Free Thought",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#e1e6cb",
-        "#648c77",
-        "#c57559",
-        "#f2c973"
-      ],
-      "scene": 2,
-      "description": "A playful illustrated little explorer",
-      "theme": "cartoon",
-      "artwork": "/assets/leaf-gallery/illustrations/03.svg"
-    },
-    {
-      "id": "human-threads",
-      "title": "Butterfly Day",
-      "kind": "illustration",
-      "seconds": 2.5,
-      "palette": [
-        "#1b2331",
-        "#cf8f74",
-        "#efc69c",
-        "#6f99a9"
-      ],
-      "scene": 3,
-      "description": "Tiny wings in a blooming garden",
-      "theme": "nature",
-      "artwork": "/assets/leaf-gallery/illustrations/04.svg"
-    },
-    {
-      "id": "somewhere-else",
-      "title": "After the Rain",
-      "kind": "illustration",
-      "seconds": 2.5,
-      "palette": [
-        "#aaa3c4",
-        "#675c9e",
-        "#f2caa1",
-        "#e9e6d1"
-      ],
-      "scene": 4,
-      "description": "Rainwater sparkling on fresh green leaves",
-      "theme": "nature",
-      "artwork": "/assets/leaf-gallery/illustrations/05.svg"
-    },
-    {
-      "id": "artists-hand",
-      "title": "A Storybook Home",
-      "kind": "illustration",
-      "seconds": 2.5,
-      "palette": [
-        "#e7ded0",
-        "#34312e",
-        "#a2553a",
-        "#a69b84"
-      ],
-      "scene": 5,
-      "description": "A charming illustrated world of cozy cottages",
-      "theme": "cartoon",
-      "artwork": "/assets/leaf-gallery/illustrations/06.svg"
-    },
-    {
-      "id": "suspended-color",
-      "title": "Ocean Breathing",
-      "kind": "illustration",
-      "seconds": 2.5,
-      "palette": [
-        "#111d32",
-        "#eb8e9f",
-        "#69c3bf",
-        "#d8bc74"
-      ],
-      "scene": 6,
-      "description": "The quiet rhythm of waves and sunlight",
-      "theme": "nature",
-      "artwork": "/assets/leaf-gallery/illustrations/07.svg"
-    },
-    {
-      "id": "balance",
-      "title": "The Garden Is Alive",
-      "kind": "illustration",
-      "seconds": 2.5,
-      "palette": [
-        "#191c24",
-        "#ccb590",
-        "#f4ddaa",
-        "#6e818e"
-      ],
-      "scene": 7,
-      "description": "Flowers and color everywhere",
-      "theme": "nature",
-      "artwork": "/assets/leaf-gallery/illustrations/08.svg"
-    },
-    {
-      "id": "glass-garden",
-      "title": "A Cartoon Daydream",
-      "kind": "illustration",
-      "seconds": 2.5,
-      "palette": [
-        "#19263c",
-        "#74c7bf",
-        "#ecb0c5",
-        "#bcb1e7"
-      ],
-      "scene": 8,
-      "description": "Delightful hand-drawn animal characters",
-      "theme": "cartoon",
-      "artwork": "/assets/leaf-gallery/illustrations/09.svg"
-    },
-    {
-      "id": "sculpting-silence",
-      "title": "The Beginning of Something",
-      "kind": "illustration",
-      "seconds": 2.5,
-      "palette": [
-        "#ddd7c9",
-        "#c0b5a1",
-        "#fff4df",
-        "#8d8176"
-      ],
-      "scene": 9,
-      "description": "A tiny seed becoming a growing plant",
-      "theme": "nature",
-      "artwork": "/assets/leaf-gallery/illustrations/10.svg"
+      "artwork": "/assets/leaf-gallery/approved/03.webp",
+      "description": "An expressive cobalt-blue pencil drawing",
+      "scene": 2
     },
     {
       "id": "made-by-hand",
-      "title": "Winter Wonder",
-      "kind": "illustration",
+      "title": "Made by Hand",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#29223b",
-        "#e49a66",
-        "#a7a0d4",
-        "#83bea6"
-      ],
-      "scene": 10,
-      "description": "The gentle beauty of snow-covered trees",
-      "theme": "nature",
-      "artwork": "/assets/leaf-gallery/illustrations/11.svg"
+      "artwork": "/assets/leaf-gallery/approved/04.webp",
+      "description": "Colored cut-paper and hand-painted organic shapes",
+      "scene": 3
     },
     {
-      "id": "color-of-light",
-      "title": "A Million Stars",
-      "kind": "illustration",
+      "id": "the-learning-journey",
+      "title": "The Learning Journey",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#1b1830",
-        "#6ae0cc",
-        "#f6a0b9",
-        "#f5d9a3"
-      ],
-      "scene": 11,
-      "description": "The night sky full of possibility",
-      "theme": "wonder",
-      "artwork": "/assets/leaf-gallery/illustrations/12.svg"
+      "artwork": "/assets/leaf-gallery/approved/05.webp",
+      "description": "A stack of books growing new leaves",
+      "scene": 4
     },
     {
-      "id": "a-thousand-lives",
-      "title": "The Joy of Being Human",
-      "kind": "illustration",
+      "id": "connected-people",
+      "title": "Connected People",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#151f30",
-        "#e9a65c",
-        "#efdfb7",
-        "#617991"
-      ],
-      "scene": 12,
-      "description": "Play, friendships, and real moments of life",
-      "theme": "life",
-      "artwork": "/assets/leaf-gallery/illustrations/13.svg"
+      "artwork": "/assets/leaf-gallery/approved/06.webp",
+      "description": "Friends together at sunset",
+      "scene": 5
     },
     {
-      "id": "possibility",
-      "title": "Wings of Freedom",
-      "kind": "illustration",
+      "id": "creative-energy",
+      "title": "Creative Energy",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#d8cbda",
-        "#998cb9",
-        "#f4dec4",
-        "#faf1e7"
-      ],
-      "scene": 13,
-      "description": "Birds moving freely across the sky",
-      "theme": "nature",
-      "artwork": "/assets/leaf-gallery/illustrations/14.svg"
+      "artwork": "/assets/leaf-gallery/approved/07.webp",
+      "description": "Visible coral, gold and navy paint strokes",
+      "scene": 6
     },
     {
-      "id": "living-sketchbook",
-      "title": "Up, Up and Away",
-      "kind": "illustration",
+      "id": "playfulness",
+      "title": "Playfulness",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#e8e1cb",
-        "#47684d",
-        "#a66052",
-        "#d2ad66"
-      ],
-      "scene": 14,
-      "description": "A whimsical illustrated balloon adventure",
-      "theme": "cartoon",
-      "artwork": "/assets/leaf-gallery/illustrations/15.svg"
+      "artwork": "/assets/leaf-gallery/approved/08.webp",
+      "description": "A smiling storybook cloud in a bright sky",
+      "scene": 7
     },
     {
-      "id": "passing-tide",
-      "title": "The Artist's Touch",
-      "kind": "illustration",
+      "id": "fluid-intelligence",
+      "title": "Fluid Intelligence",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#e4e6df",
-        "#28566a",
-        "#7caeb6",
-        "#bdd2c6"
-      ],
-      "scene": 15,
-      "description": "Paint, craft, and the beauty of making things",
-      "theme": "art",
-      "artwork": "/assets/leaf-gallery/illustrations/16.svg"
+      "artwork": "/assets/leaf-gallery/approved/09.webp",
+      "description": "Flowing engraved ink, cream and dark blue",
+      "scene": 8
     },
     {
-      "id": "the-imagination",
-      "title": "Home Is a Feeling",
-      "kind": "illustration",
+      "id": "nature-meets-technology",
+      "title": "Nature Meets Technology",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#e3cbb7",
-        "#ae8ac7",
-        "#e2a16d",
-        "#7893ad"
-      ],
-      "scene": 16,
-      "description": "Warm windows and life glowing after sunset",
-      "theme": "life",
-      "artwork": "/assets/leaf-gallery/illustrations/17.svg"
+      "artwork": "/assets/leaf-gallery/approved/10.webp",
+      "description": "A green landscape opened by a glowing technical network",
+      "scene": 9
     },
     {
-      "id": "what-we-grow",
-      "title": "What We Grow",
-      "kind": "illustration",
+      "id": "layers-of-possibility",
+      "title": "Layers of Possibility",
+      "kind": "approved-artwork",
       "seconds": 2.5,
-      "palette": [
-        "#1e2930",
-        "#a1be84",
-        "#edbe79",
-        "#db8d80"
-      ],
-      "scene": 17,
-      "description": "The beauty of flowers, growth, and new beginnings",
-      "theme": "nature",
-      "artwork": "/assets/leaf-gallery/illustrations/18.svg"
+      "artwork": "/assets/leaf-gallery/approved/11.webp",
+      "description": "Tactile pink, orange and purple layered craft",
+      "scene": 10
+    },
+    {
+      "id": "building-blocks",
+      "title": "Building Blocks",
+      "kind": "approved-artwork",
+      "seconds": 2.5,
+      "artwork": "/assets/leaf-gallery/approved/12.webp",
+      "description": "A mosaic of colorful rectangular pieces",
+      "scene": 11
+    },
+    {
+      "id": "new-horizons",
+      "title": "New Horizons",
+      "kind": "approved-artwork",
+      "seconds": 2.5,
+      "artwork": "/assets/leaf-gallery/approved/13.webp",
+      "description": "Hand-painted sunset and layered hills",
+      "scene": 12
+    },
+    {
+      "id": "the-makers",
+      "title": "The Makers",
+      "kind": "approved-artwork",
+      "seconds": 2.5,
+      "artwork": "/assets/leaf-gallery/approved/14.webp",
+      "description": "A maker's desktop, pencils, sketches and a lamp",
+      "scene": 13
+    },
+    {
+      "id": "wellness-and-balance",
+      "title": "Wellness & Balance",
+      "kind": "approved-artwork",
+      "seconds": 2.5,
+      "artwork": "/assets/leaf-gallery/approved/15.webp",
+      "description": "Painted plants, water and river stones",
+      "scene": 14
+    },
+    {
+      "id": "global-perspective",
+      "title": "Global Perspective",
+      "kind": "approved-artwork",
+      "seconds": 2.5,
+      "artwork": "/assets/leaf-gallery/approved/16.webp",
+      "description": "An illustrated Earth with orbital lines and stars",
+      "scene": 15
+    },
+    {
+      "id": "everyday-innovation",
+      "title": "Everyday Innovation",
+      "kind": "approved-artwork",
+      "seconds": 2.5,
+      "artwork": "/assets/leaf-gallery/approved/17.webp",
+      "description": "A welcoming painted neighborhood",
+      "scene": 16
+    },
+    {
+      "id": "the-next-chapter",
+      "title": "The Next Chapter",
+      "kind": "approved-artwork",
+      "seconds": 2.5,
+      "artwork": "/assets/leaf-gallery/approved/18.webp",
+      "description": "An open book glowing with imagination",
+      "scene": 17
     }
-  ],
-  "production": "Deterministic, self-contained original SVG illustrations. No remote image lookups or pause controls.",
-  "story": "Nature, cartoons, art, curiosity and the beauty of everyday life",
-  "artDirection": "Eighteen original illustrated SVG compositions: nature, storybooks, cartoons, art and beautiful everyday human life. No photography, no photorealism."
+  ]
 }

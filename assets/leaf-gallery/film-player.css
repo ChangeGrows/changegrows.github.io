@@ -1,42 +1,30 @@
-/* Material artwork. Original SVG is the only silhouette; never change its outline. */
-.cg-living-leaf { isolation:isolate; overflow:visible; }
+/* The Art of Change — exact source-sheet image cutouts; no imposed SVG masking.
+   The approved artwork already contains its original leaf outline and hand-made texture. */
+.cg-living-leaf[data-living-leaf] {
+  isolation:isolate;
+  overflow:visible;
+}
 .cg-art-image {
-  position:absolute; inset:0; width:100%; height:100%;
-  display:block; object-fit:contain; object-position:center;
-  opacity:0; pointer-events:none;
-  -webkit-mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;
-  mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;
-  transition:opacity .3s ease-in-out;
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:auto;
+  display:block;
+  opacity:0;
+  object-fit:contain;
+  object-position:top center;
+  pointer-events:none;
+  -webkit-mask:none!important;
+  mask:none!important;
+  filter:none!important;
+  transition:opacity .55s ease-in-out;
 }
-.cg-art-image.is-active { opacity:1; }
-.cg-living-leaf.cg-gallery-ready > .cg-leaf-fallback { opacity:0; }
-.cg-living-leaf:not(.cg-gallery-ready) > .cg-leaf-fallback { opacity:1; }
-.cg-living-leaf.cg-gallery-ready::before { opacity:.10; filter:blur(31px); }
-/* No player chrome: like a gallery installation, the leaf itself is the artwork. */
-@media(prefers-reduced-motion:reduce){.cg-art-image{transition:none!important}}
-
-/* Playful BuzziBee appearances: real brand illustrations, clipped to the same unchanged leaf. */
-.cg-art-mascot-layer {
-  position:absolute; inset:0; z-index:1; opacity:0; pointer-events:none;
-  -webkit-mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;
-  mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;
-  transition:opacity .3s ease-in-out;
-}
-.cg-art-mascot-layer.is-active { opacity:1; }
-.cg-art-mascot { position:absolute; object-fit:contain; width:18%; height:auto;
-  top:35%; left:42%; filter:drop-shadow(0 4px 5px rgba(0,0,0,.24));
-  animation:cg-art-bee-float 2.5s ease-in-out infinite alternate;
-}
-.cg-art-mascot--pixel {width:16%;top:40%;left:40%;image-rendering:pixelated;}
-.cg-art-mascot[hidden] {display:none!important;}
-@keyframes cg-art-bee-float {
-  from {transform:translate3d(-2px,2px,0) rotate(-2deg)}
-  to {transform:translate3d(3px,-5px,0) rotate(2deg)}
-}
+.cg-art-image.is-active {opacity:1}
+.cg-art-image.is-initial {opacity:1!important;transition:none!important}
+.cg-living-leaf.cg-gallery-ready > .cg-leaf-fallback {opacity:0}
+.cg-living-leaf:not(.cg-gallery-ready) > .cg-leaf-fallback {opacity:1}
+.cg-living-leaf.cg-gallery-ready::before {opacity:0!important}
 @media(prefers-reduced-motion:reduce) {
-  .cg-art-mascot-layer {transition:none!important;}
-  .cg-art-mascot {animation:none!important; transform:none!important;}
+  .cg-art-image {transition:none!important;animation:none!important}
 }
-
-/* First artwork is ready before revealing the leaf; never fade through an empty frame. */
-.cg-art-image.is-initial { opacity:1!important; transition:none!important; }

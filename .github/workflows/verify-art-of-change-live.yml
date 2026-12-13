@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Verify deployed pages, manifest, and all 18 original illustrations
+      - name: Verify deployed pages, manifest, and all 18 user-approved poster artworks
         run: |
           python - <<'PY'
           import json
@@ -61,13 +61,11 @@ jobs:
           js=get(f'/assets/leaf-gallery/film-player.js?v={quote(version)}')
           assert version.encode() in js
           for i,film in enumerate(films,1):
-              path=f'/assets/leaf-gallery/illustrations/{i:02d}.svg?v={quote(version)}'
+              path=f'/assets/leaf-gallery/approved/{i:02d}.webp?v={quote(version)}'
               data=get(path)
-              assert b'<svg' in data and b'viewBox="0 0 1030 600"' in data, (path,len(data))
-              assert b'<image' not in data and b'<script' not in data, path
+              assert data[:4]==b'RIFF' and data[8:12]==b'WEBP', (path,len(data))
+              assert len(data)>3000, path
           assert b'cg-art-controls' not in js and b'cg-art-pause' not in js
-          for filename in ('buzzibee-curious.svg','buzzibee-pixel.svg'):
-              art=get('/assets/leaf-gallery/characters/'+filename)
-              assert b'<svg' in art
-          print('PASS: 3 publicly deployed pages, 18 original illustrations, 2 original cartoon characters',flush=True)
+          assert b'cg-art-mascot-layer' not in js
+          print('PASS: 3 deployed pages, 18 exact approved artworks, no pause or overlays',flush=True)
           PY

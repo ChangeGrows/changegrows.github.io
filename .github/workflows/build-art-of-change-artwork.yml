@@ -1,9 +1,9 @@
-name: Verify original Art of Change illustrations
+name: Verify approved Art of Change artwork
 on:
   push:
     branches: [main]
     paths:
-      - 'assets/leaf-gallery/illustrations/**'
+      - 'assets/leaf-gallery/approved/**'
       - 'assets/leaf-gallery/manifest.json'
       - 'scripts/build-art-of-change-artworks.py'
       - '.github/workflows/build-art-of-change-artwork.yml'
@@ -16,5 +16,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Verify all 18 original illustrated SVGs, without external assets
+      - name: Install Pillow for approved WebP asset validation
+        run: python -m pip install Pillow
+      - name: Verify all 18 approved poster artwork cutouts
         run: python scripts/build-art-of-change-artworks.py
