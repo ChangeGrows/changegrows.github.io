@@ -6,7 +6,7 @@ from PIL import Image
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 folder=ROOT/"assets/leaf-gallery/approved"
 manifest=json.loads((ROOT/"assets/leaf-gallery/manifest.json").read_text())
-assert manifest["version"]=="art-of-change-approved-v7"
+assert manifest["version"]=="art-of-change-approved-v8"
 assert manifest["sourceSha256"]=="f5e3d1825df7350844ef3c2e42ed6aa953ad20e36cebfe4191839a73258f9bdf"
 assert manifest["transitionMs"]==550
 assert len(manifest["films"])==18

@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 manifest=json.loads((ROOT/"assets/leaf-gallery/manifest.json").read_text())
-assert manifest["version"]=="art-of-change-approved-v7"
+assert manifest["version"]=="art-of-change-approved-v8"
 assert manifest["transitionMs"]==550
 assert len(manifest["films"])==18
 assert all(f["seconds"]==2.5 and f["kind"]=="approved-artwork" for f in manifest["films"])
@@ -29,9 +29,9 @@ assert "transition:opacity .55s" in css and "mask:none!important" in css
 for page in ("companies","careers","investors"):
     html=(ROOT/page/"index.html").read_text()
     assert html.count("data-living-leaf")==1
-    assert "film-player.js?v=art-of-change-approved-v7" in html
+    assert "film-player.js?v=art-of-change-approved-v8" in html
     assert "aspect-ratio:250/184!important" in html
-    assert "film-player.css?v=art-of-change-approved-v7" in html
+    assert "film-player.css?v=art-of-change-approved-v8" in html
 report=ROOT/"kinetic-leaf-browser-report"
 report.mkdir(exist_ok=True)
 class Server(socketserver.ThreadingTCPServer):
