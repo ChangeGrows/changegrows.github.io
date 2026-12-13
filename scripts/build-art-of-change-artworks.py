@@ -63,7 +63,7 @@ PINNED = {
     4: "File:Marbled Paper (cropped).jpeg",
     5: "File:Quaint Cottages.PNG",
     6: "File:'The Great Wave off Kanagawa' by Hokusai, Honolulu Museum of Art.jpg",
-    7: "File:Van Gogh - Irises (1889).jpg",
+    7: "File:Vincent van Gogh - Irises - Google Art Project.jpg",
     8: "File:PeterRabbit4.jpg",
     14: "File:Francesco Guardi - Hot-Air Balloon Rising - WGA10880.jpg",
     16: "File:Arthur Edmund Grimshaw - The Quayside, Newcastle upon Tyne.jpg",
