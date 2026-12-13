@@ -9,7 +9,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "art-of-change-approved-v9"
+VERSION = "art-of-change-approved-v10"
 manifest = json.loads((ROOT/"assets/leaf-gallery/manifest.json").read_text())
 assert manifest["version"] == VERSION
 assert manifest["leaf"] == "/assets/changegrows-leaf.svg"
@@ -23,6 +23,12 @@ for i, film in enumerate(manifest["films"], 1):
     with Image.open(folder/f"{i:02d}.webp") as im:
         assert im.size == (1030,600), (i,im.size)
         assert im.getchannel("A").getextrema() == (0,255)
+        # This asset must fill every opaque pixel of the original logo, not just
+        # carry over the smaller shape of the poster's old leaves.
+        if i in (2,4,7,10,12,16):
+            image = im.convert("RGBA")
+            for xx,yy in ((180,250),(775,190)):
+                assert image.getpixel((xx,yy))[3] > 240
 with Image.open(folder/"01-foreground.webp") as im:
     assert im.size[0] == 1030 and im.size[1] > 600
     assert im.convert("RGBA").getchannel("A").crop((0,600,1030,im.height)).getbbox()

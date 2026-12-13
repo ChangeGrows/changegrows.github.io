@@ -1,5 +1,5 @@
 {
-  "version": "art-of-change-approved-v9",
+  "version": "art-of-change-approved-v10",
   "title": "The Art of Change",
   "source": "User-approved eighteen-artwork ChangeGrows poster",
   "sourceSha256": "f5e3d1825df7350844ef3c2e42ed6aa953ad20e36cebfe4191839a73258f9bdf",
@@ -7,7 +7,7 @@
     1536,
     864
   ],
-  "artDirection": "Original user-approved source-sheet art inside unchanged official 1030/600 ChangeGrows leaf SVG; the seated person's illustrated shoes cross the outline as a separate unmasked foreground.",
+  "artDirection": "Original 18 approved hand-painted illustrations, remapped from the source's painted interior to the exact unchanged official SVG. Old poster leaf outlines, rim ink and blank corners excluded. Human Nature figure and flowers float in separate foreground, with shoes outside.",
   "transitionMs": 550,
   "loop": true,
   "films": [
@@ -176,5 +176,5 @@
     }
   ],
   "leaf": "/assets/changegrows-leaf.svg",
-  "compositing": "18 pre-composited, alpha-masked exact canonical leaf silhouettes; first scene additionally uses its original illustrated shoe overhang."
+  "compositing": "Full bleed painted content across all official logo pixels. One canonical 1030x600 SVG alpha for all scenes; no old poster-outline pixels. Foreground Human Nature illustration keeps its flowers and connected seated body."
 }
