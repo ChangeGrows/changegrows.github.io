@@ -5,6 +5,7 @@ The original seated person and ALL foreground cutouts are removed.
 """
 from pathlib import Path
 from PIL import Image, ImageFilter
+from scipy.ndimage import distance_transform_edt
 import io
 import cv2
 import numpy as np
@@ -42,9 +43,11 @@ def compose(number):
         np.uint8(art[:,:,3]>245),cv2.DIST_L2,cv2.DIST_MASK_PRECISE)>=6
     assert valid.any()
     paint=art[:,:,:3]
-    filled=cv2.cvtColor(cv2.inpaint(
-        cv2.cvtColor(paint,cv2.COLOR_RGB2BGR),
-        np.uint8(~valid)*255,9,cv2.INPAINT_TELEA),cv2.COLOR_BGR2RGB)
+    # Extend original opaque brushwork outside crop edges using the closest
+    # actual painted pixels. Inpainting smeared fine lines.
+    invalid=~valid
+    _,indices=distance_transform_edt(invalid,return_indices=True)
+    filled=paint[tuple(indices)].copy()
     # The previous 11px blurred backdrop and 21px wide blend baked soft
     # patches into every WebP. That cannot be fixed by CSS filters or masks.
     # Make a proportionally scaled, center-cropped, sharp, full-bleed backdrop.
@@ -55,14 +58,14 @@ def compose(number):
     canvas=background[by:by+H,bx:bx+W].astype(np.float32).copy()
     assert canvas.shape==(H,W,3)
 
-    # Restore the recognisable artwork in its original aspect ratio. No
-    # 21px feathering: antialias only the source alpha edge, with no blur.
+    # Restore the recognisable artwork in its original aspect ratio.
+    # Crisp source boundary (no 21px feather or blurred halo).
     factor=min(W/w,H/h)
     sw,sh=round(w*factor),round(h*factor)
     core=cv2.resize(filled,(sw,sh),interpolation=cv2.INTER_CUBIC)
     x0,y0=(W-sw)//2,(H-sh)//2
     coverage=cv2.resize(np.uint8(valid)*255,(sw,sh),
-                        interpolation=cv2.INTER_LINEAR).astype(np.float32)[:,:,None]/255
+                        interpolation=cv2.INTER_NEAREST).astype(np.float32)[:,:,None]/255
     region=canvas[y0:y0+sh,x0:x0+sw]
     canvas[y0:y0+sh,x0:x0+sw]=region*(1-coverage)+core*coverage
 
