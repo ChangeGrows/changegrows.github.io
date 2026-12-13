@@ -12,6 +12,12 @@ assert manifest["leaf"]=="/assets/changegrows-leaf.svg"
 assert len(manifest["films"])==18  # approved artwork remains preserved in Git
 assert manifest["films"][0]["id"]=="first-horizon"
 folder=ROOT/"assets/leaf-gallery/canonical"
+# Prevent reintroducing blurred fill or wide feathering into the artwork assets.
+builder=(ROOT/"scripts/build-changegrows-canonical-leaf.py").read_text()
+assert "GaussianBlur" not in builder
+assert "ImageFilter.UnsharpMask" in builder
+assert "cover=max(W/w,H/h)" in builder
+assert "quality=92" in builder
 assert len(list(folder.glob("*.webp")))==18
 for i in range(1,19):
     with Image.open(folder/f"{i:02d}.webp") as artwork:

@@ -4,7 +4,7 @@ Artwork 01 is a painted landscape, adapted from the approved artwork 13.
 The original seated person and ALL foreground cutouts are removed.
 """
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageFilter
 import io
 import cv2
 import numpy as np
@@ -45,23 +45,34 @@ def compose(number):
     filled=cv2.cvtColor(cv2.inpaint(
         cv2.cvtColor(paint,cv2.COLOR_RGB2BGR),
         np.uint8(~valid)*255,9,cv2.INPAINT_TELEA),cv2.COLOR_BGR2RGB)
-    # Only the softly extended BACKGROUND scales to full width;
-    # recognisable illustration details keep uniform proportions.
-    backdrop=cv2.GaussianBlur(
-        cv2.resize(filled,(W,H),interpolation=cv2.INTER_CUBIC),(0,0),11)
+    # The previous 11px blurred backdrop and 21px wide blend baked soft
+    # patches into every WebP. That cannot be fixed by CSS filters or masks.
+    # Make a proportionally scaled, center-cropped, sharp, full-bleed backdrop.
+    cover=max(W/w,H/h)
+    cw,ch=max(W,round(w*cover)),max(H,round(h*cover))
+    background=cv2.resize(filled,(cw,ch),interpolation=cv2.INTER_CUBIC)
+    bx,by=(cw-W)//2,(ch-H)//2
+    canvas=background[by:by+H,bx:bx+W].astype(np.float32).copy()
+    assert canvas.shape==(H,W,3)
+
+    # Restore the recognisable artwork in its original aspect ratio. No
+    # 21px feathering: antialias only the source alpha edge, with no blur.
     factor=min(W/w,H/h)
     sw,sh=round(w*factor),round(h*factor)
     core=cv2.resize(filled,(sw,sh),interpolation=cv2.INTER_CUBIC)
     x0,y0=(W-sw)//2,(H-sh)//2
-    blend=cv2.GaussianBlur(cv2.resize(
-        np.uint8(valid)*255,(sw,sh),interpolation=cv2.INTER_LINEAR),
-        (0,0),21).astype(np.float32)[:,:,None]/255
-    canvas=backdrop.astype(np.float32)
+    coverage=cv2.resize(np.uint8(valid)*255,(sw,sh),
+                        interpolation=cv2.INTER_LINEAR).astype(np.float32)[:,:,None]/255
     region=canvas[y0:y0+sh,x0:x0+sw]
-    canvas[y0:y0+sh,x0:x0+sw]=region*(1-blend)+core*blend
-    result=Image.fromarray(np.dstack([
-        np.uint8(np.clip(canvas,0,255)),leaf]),"RGBA")
-    result.save(TARGET/f"{number:02d}.webp","WEBP",quality=88,method=4)
+    canvas[y0:y0+sh,x0:x0+sw]=region*(1-coverage)+core*coverage
+
+    # Recover fine line and brush detail from upscaled original cutouts.
+    # This is restrained unsharp enhancement, not a softened image.
+    painted=Image.fromarray(np.uint8(np.clip(canvas,0,255)),"RGB")
+    painted=painted.filter(ImageFilter.UnsharpMask(radius=1.0,percent=90,threshold=2))
+    result=painted.convert("RGBA")
+    result.putalpha(Image.fromarray(leaf,"L"))
+    result.save(TARGET/f"{number:02d}.webp","WEBP",quality=92,method=6)
     assert np.array_equal(np.asarray(result.getchannel("A")),leaf)
     print(f"PASS artwork {number:02d}",flush=True)
 
