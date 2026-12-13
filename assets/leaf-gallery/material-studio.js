@@ -184,6 +184,8 @@
     host.dataset.artChangeReady='yes';
     host.dataset.leafGallery='material-studio-v1';
     host.dataset.galleryCount=String(scenes.length);
+    host.dataset.galleryScene=scenes[0];
+    host.dataset.galleryTitle='Liquid Chrome';
     update();
     if(reduced.matches){
       mesh(ac,0,0);front.drawImage(a,0,0);
