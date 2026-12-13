@@ -70,6 +70,20 @@ def test(browser_type,section,reduced):
     margin=host.evaluate("e=>parseFloat(getComputedStyle(e).marginBottom)")
     assert 24<=margin<=45,(section,margin)
     assert page.locator(".cg-art-foreground,.cg-art-pause,.cg-art-controls").count()==0
+    motion_layer=page.locator(".cg-artwork-internal-motion")
+    assert motion_layer.count()==1, "Per-scene motion canvas not mounted"
+    assert motion_layer.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
+    assert motion_layer.evaluate("e=>e.width===1030 && e.height===600")
+    if reduced:
+        assert motion_layer.evaluate("e=>!e.getContext('2d').getImageData(515,300,1,1).data[3]")
+    else:
+        page.wait_for_function(
+            "document.querySelector('[data-living-leaf]').dataset.galleryMotionScene==='first-horizon'",
+            timeout=10000)
+        first_motion=motion_layer.evaluate("e=>e.toDataURL('image/png')")
+        page.wait_for_timeout(160)
+        next_motion=motion_layer.evaluate("e=>e.toDataURL('image/png')")
+        assert first_motion!=next_motion, "Artwork details must move between frames"
     art=page.locator(".cg-art-image.is-active")
     assert art.count()==1
     assert art.evaluate("e=>e.complete && e.naturalWidth===1030")
