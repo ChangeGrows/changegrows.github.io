@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-const files=["index.html","companies/index.html","careers/index.html","investors/index.html"];
+const files=["index.html","about/index.html","companies/index.html","careers/index.html","investors/index.html"];
 for(const name of files){
   const html=readFileSync(name,"utf8");
   assert.doesNotMatch(html,/https?:\/\/[^"')\s]*base44\./i,`${name} still depends on legacy hosted media`);
@@ -16,4 +16,19 @@ assert.match(home, /@keyframes cg-boho-true-blink/);
 assert.match(home, /@keyframes cg-boho-open-between-blinks/);
 assert.match(home, /href="https:\/\/boho\.chat\//);
 assert.match(home, /data-company="3" href="https:\/\/buzzi\.changegrowsinc\.com\//);
+
+for(const name of files){
+  const html=readFileSync(name,"utf8");
+  const nav=html.match(/<nav[^>]*aria-label="Corporate navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav,`${name} must include corporate navigation`);
+  assert.match(nav,/<a href="\/about\/"[^>]*>About<\/a>|<a href="\/about\/"[^>]*>ABOUT<\/a>/,`${name} must keep a visible About link`);
+  assert.ok(nav.indexOf('href="/about/"') < nav.indexOf('href="/companies/'),`${name} must put About before Companies`);
+  for(const route of ["/companies/","/careers/","/investors/"]) {
+    assert.ok(nav.includes('href="'+route),`${name} missing navigation to ${route}`);
+  }
+}
+const about=readFileSync("about/index.html","utf8");
+assert.match(about,/The future grows from change\./,"About hero heading");
+assert.match(about,/id="cg-about-hero-proportions"/,"About leaf size override");
+
 console.log("PASS: Independent corporate homepage assets, Boho animation, Buzzi and brandmark");
