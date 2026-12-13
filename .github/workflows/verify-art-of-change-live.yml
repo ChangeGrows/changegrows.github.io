@@ -31,7 +31,7 @@ jobs:
           from urllib.parse import quote
           manifest=json.loads(Path('assets/leaf-gallery/manifest.json').read_text())
           version='art-of-change-approved-v13'
-          motion='art-of-change-approved-v13-motion-2'
+          motion='art-of-change-approved-v13-motion-3'
           player='art-of-change-approved-v13-continuous-2'
           films=manifest['films']
           assert len(films)==18

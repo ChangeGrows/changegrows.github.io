@@ -217,7 +217,8 @@
     if(scene<0)return;
     g.save();g.globalCompositeOperation='screen';
     g.globalAlpha=.56;
-    loop(now/1000,scene);
+    const epoch=Number(root.dataset.galleryEpoch);
+    loop(Number.isFinite(epoch)&&epoch>0?(Date.now()-epoch)/1000:now/1000,scene);
     g.restore();
   }
   function sync(){
