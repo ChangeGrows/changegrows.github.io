@@ -39,10 +39,10 @@ assert "-webkit-mask:none!important;mask:none!important" in motion_css
 for section in ("companies","careers","investors"):
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
-    assert f"film-player.js?v={VERSION}-continuous-4-crisp" in html
+    assert f"film-player.js?v={VERSION}-single-mask-v1" in html
     assert f"living-leaf.css?v={VERSION}-crisp-source-v2" in html
-    assert f"film-player.css?v={VERSION}-continuous-4-crisp" in html
-    assert f"artwork-motion.js?v={VERSION}-motion-4-crisp" in html
+    assert f"film-player.css?v={VERSION}-single-mask-v1" in html
+    assert f"artwork-motion.js?v={VERSION}-single-mask-v1" in html
     assert "material-studio.js" not in html
     assert "material-studio.css" not in html
 
