@@ -145,18 +145,20 @@
       const v=smooth(progress/blendMs);
       const strips=70,band=W/strips;
       const refract=Math.sin(v*Math.PI)*16;
+      // A full base prevents transparent seams between warped columns.
+      front.drawImage(b,0,0);
       for(let col=0;col<strips;col++){
         const x=col*band;
         const phase=col/strips;
         const wave=(Math.sin(phase*TAU*2.6+seconds*8)+Math.sin(phase*TAU*.9-seconds*5))*.064;
         const reveal=smooth((v-phase*.53-wave)*2.2);
         const offset=Math.sin(phase*32+seconds*11)*refract;
-        front.drawImage(b,x,0,band+1,H,x+offset,0,band+1,H);
         if(reveal>.001){
           front.save();front.beginPath();
-          front.rect(x+offset-.5,0,band+2,H);front.clip();
+          front.rect(x-.5,0,band+1.5,H);front.clip();
           front.globalAlpha=reveal;
-          front.drawImage(a,0,0);front.restore();
+          // Each entering material column refracts relative to its neighbor.
+          front.drawImage(a,offset,0);front.restore();
         }
       }
     }else front.drawImage(a,0,0);
