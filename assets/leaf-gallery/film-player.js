@@ -29,7 +29,9 @@
   let origin=Date.now(),epochStarted=false;
   const stamp=()=>Date.now();
   const mod=(n,m)=>((n%m)+m)%m;
-  const url=i=>gallery[i].artwork+'?v='+version;
+  // Force clients to fetch regenerated sharp WebPs, not cached blurred v13 files.
+  const artworkRevision='crisp-original-fill-20261212';
+  const url=i=>gallery[i].artwork+'?v='+version+'-'+artworkRevision;
   const canPlay=()=>!reduced.matches&&pageVisible&&leafVisible;
   const stop=()=>{if(timer!==null)clearTimeout(timer);timer=null;};
   const readTimeline=()=>{
