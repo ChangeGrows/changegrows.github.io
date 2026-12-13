@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 manifest = json.loads((ROOT / "assets/leaf-gallery/manifest.json").read_text())
 films = manifest["films"]
-assert manifest["version"] == "art-of-change-material-v2"
+assert manifest["version"] == "art-of-change-life-v3"
 assert len(films) == 18
 assert len({film["id"] for film in films}) == 18
 assert all(film["kind"] == "art" and film["seconds"] == 2.5 for film in films)
@@ -33,8 +33,8 @@ assert "film-player.js" not in (ROOT / "index.html").read_text()
 for page in ("companies", "careers", "investors"):
     html = (ROOT / page / "index.html").read_text()
     assert html.count("data-living-leaf") == 1
-    assert "film-player.js?v=art-of-change-material-v2" in html
-    assert "film-player.css?v=art-of-change-material-v2" in html
+    assert "film-player.js?v=art-of-change-life-v3" in html
+    assert "film-player.css?v=art-of-change-life-v3" in html
 
 class Server(socketserver.ThreadingTCPServer): allow_reuse_address = True
 port = 18765
