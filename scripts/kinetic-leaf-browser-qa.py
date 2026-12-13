@@ -25,6 +25,9 @@ assert VERSION in js
 assert "changegrows-leaf.svg" in css
 assert "mask:url('/assets/changegrows-leaf.svg')" in css
 assert "margin-bottom" not in css
+living_css=(ROOT/"assets/living-leaf.css").read_text()
+assert "filter:blur(30px)" not in living_css and "filter:blur(31px)" not in living_css
+assert "filter:drop-shadow(" not in living_css
 motion=(ROOT/"assets/leaf-gallery/artwork-motion.js").read_text()
 motion_css=(ROOT/"assets/leaf-gallery/artwork-motion.css").read_text()
 assert "first-horizon" in motion and "the-next-chapter" in motion
@@ -34,6 +37,7 @@ for section in ("companies","careers","investors"):
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
     assert f"film-player.js?v={VERSION}-continuous-4-crisp" in html
+    assert f"living-leaf.css?v={VERSION}-crisp-source-v2" in html
     assert f"film-player.css?v={VERSION}-continuous-4-crisp" in html
     assert f"artwork-motion.js?v={VERSION}-motion-4-crisp" in html
     assert "material-studio.js" not in html
