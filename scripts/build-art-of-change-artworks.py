@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the material-based Art of Change gallery from human-made, openly licensed artwork.
 
-Source artworks are searched on Wikimedia Commons and accepted only when their
+The 18 scenes include nature, storybook cartoons, human life and fine art.\nSource imagery is searched on Wikimedia Commons and accepted only when its
 metadata reports public-domain/CC0 status. Generated files are leaf-masked WebP.
 The old JavaScript procedural pictures are not used.
 """
@@ -33,30 +33,30 @@ DEST.mkdir(parents=True, exist_ok=True)
 # Art-direction search phrases map to the exact 18 existing gallery identities.
 SEARCHES = [
     ["abstract oil painting palette knife orange blue CC0", "Fons Heijnsbroek abstract oil painting", "impasto paint texture"],
-    ["marbled paper antique", "suminagashi marbled paper 19th century", "marbling paper"],
-    ["Vincent van Gogh flowers painting detail", "impressionist painting brush strokes flowers", "Van Gogh irises"],
-    ["antique woven textile pattern", "woven tapestry textile detail antique", "19th century tapestry pattern"],
-    ["surreal landscape painting antique", "fantasy landscape oil painting 19th century", "dream landscape illustration"],
-    ["charcoal figure drawing 19th century", "charcoal sketch drawing historical", "charcoal line study"],
-    ["stained glass window color detail", "stained glass pattern antique", "vitrail glass art"],
-    ["antique brass hanging sculpture museum", "bronze sculpture detail public domain", "brass sculpture ornament"],
-    ["Venetian blown glass art antique", "glass museum vase colored", "art glass vessel museum"],
-    ["plaster relief sculpture antique", "marble sculpted relief detail", "ancient relief carving"],
-    ["ceramic sculpture handmade glazed", "art pottery museum vase antique", "ceramic sculpture detail"],
-    ["prismatic light glass rainbow", "prism color refraction photograph", "colored glass light"],
-    ["impressionist city painting dusk", "city night oil painting 19th century", "impressionist buildings painting"],
-    ["Giovanni Battista Piranesi stairs etching", "architectural staircase antique etching", "Piranesi imaginary prisons"],
-    ["botanical illustration roses vintage", "flower botanical painting 19th century", "botanical plate flowers"],
-    ["Hokusai great wave woodblock", "Japanese wave woodblock print historical", "Japanese woodcut sea waves"],
-    ["antique hot air balloon illustration painting", "vintage balloon flight illustration", "historical hot air balloons"],
-    ["hands holding flower artwork", "gardening flowers vintage illustration", "garden hands illustration antique"],
+    ["sunrise landscape nature photograph CC0", "sunrise mountain landscape public domain photo", "sunrise over meadow landscape"],
+    ["vintage bee children's book illustration", "antique cartoon bumblebee drawing", "illustrated bees flowers storybook"],
+    ["butterfly on flower macro photo CC0", "butterflies wildflowers nature photograph", "butterfly butterfly garden flower"],
+    ["rain drops on leaves macro photograph", "dew drops green leaf nature", "rain on flowers closeup"],
+    ["vintage illustrated fairy tale village", "storybook village illustration 1900", "Arthur Rackham fairy cottage illustration"],
+    ["ocean waves sunlight photograph CC0", "sea waves surf photograph public domain", "underwater sunlight turquoise ocean photograph"],
+    ["flower garden spring nature photograph CC0", "colorful wildflowers meadow macro photo", "flowering garden sunlight"],
+    ["vintage illustrated rabbit children's book", "Beatrix Potter rabbit illustration", "vintage cartoon animal children's illustration"],
+    ["seedling growing soil hands photograph CC0", "little plant seedling green soil photograph", "young seedlings garden sprout"],
+    ["snowflakes snow covered trees forest CC0", "snow winter forest nature landscape", "winter frost trees photograph"],
+    ["starry night sky milky way photograph CC0", "fireflies night forest photograph", "stars sky northern lights photograph"],
+    ["children playing outdoors historic photograph", "children laughing playing park vintage photograph", "family picnic vintage photograph"],
+    ["birds in flight wildlife nature photo CC0", "flying birds flock sky wildlife", "bird flying in flowers photograph"],
+    ["vintage hot air balloon illustration children", "illustrated hot air balloon vintage storybook", "antique hot air balloon illustration painting"],
+    ["artist oil paint palette brushes close up CC0", "oil paint palette canvas brushstrokes photo", "paint brushes color artist studio photograph"],
+    ["cozy warm window light city night photo CC0", "village houses evening glowing windows photo", "cozy home window flowers photograph"],
+    ["flowers grow garden sunlight nature photograph", "hands hold plant flowers garden photograph", "flower sprout nature growth"],
 ]
 FALLBACKS = [
-    "Fons Heijnsbroek abstract painting oil canvas",
-    "public domain abstract oil painting canvas",
-    "vintage textile design decorative arts",
-    "antique marbled paper texture",
-    "botanical illustration 19th century",
+    "flowers in bloom photograph CC0",
+    "birds in nature photo public domain",
+    "illustrated flowers antique botanical",
+    "butterfly on flower nature photograph",
+    "waterfall forest landscape photograph",
 ]
 
 def get_json(params, tries=5):
