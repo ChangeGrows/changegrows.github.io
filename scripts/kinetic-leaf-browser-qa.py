@@ -16,6 +16,8 @@ assert manifest["leaf"] == "/assets/changegrows-leaf.svg"
 assert len(manifest["films"]) == 18
 folder = ROOT/"assets/leaf-gallery/canonical"
 assert len(list(folder.glob("*.webp"))) == 19
+assert "cv2.remap(" not in (ROOT/"scripts/build-changegrows-canonical-leaf.py").read_text()
+assert "factor = min(W/w,H/h)" in (ROOT/"scripts/build-changegrows-canonical-leaf.py").read_text()
 for i, film in enumerate(manifest["films"], 1):
     assert film["kind"] == "approved-artwork"
     assert film["seconds"] == 2.5
@@ -67,6 +69,8 @@ def test(browser_type,page_name,reduce):
     page.wait_for_function("document.querySelector('[data-living-leaf]').dataset.artChangeReady==='yes'",timeout=20000)
     assert host.get_attribute("data-gallery-count")=="18"
     assert host.get_attribute("data-gallery-title")=="Human Nature"
+    margin=host.evaluate("e=>parseFloat(getComputedStyle(e).marginBottom)")
+    assert 24<=margin<=45, f"Unexpected changed leaf/text spacing {page_name}: {margin}"
     assert page.locator(".cg-art-pause,.cg-art-controls").count()==0
     assert page.locator(".cg-art-image.is-active").count()==1
     assert page.locator(".cg-art-image.is-active").evaluate("e=>e.complete && e.naturalWidth===1030")
