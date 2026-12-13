@@ -32,6 +32,7 @@ jobs:
           manifest=json.loads(Path('assets/leaf-gallery/manifest.json').read_text())
           version='art-of-change-approved-v13'
           motion='art-of-change-approved-v13-motion-2'
+          player='art-of-change-approved-v13-continuous-2'
           films=manifest['films']
           assert len(films)==18
           assert manifest['leaf']=='/assets/changegrows-leaf.svg'
@@ -45,7 +46,7 @@ jobs:
               for attempt in range(24):
                   try:
                       html=get(f'/{page}/?art_qa={quote(motion)}-{os.environ.get("GITHUB_SHA","")[:7]}-{attempt}').decode()
-                      if f'artwork-motion.js?v={motion}' in html and f'film-player.js?v={version}' in html:
+                      if f'artwork-motion.js?v={motion}' in html and f'film-player.js?v={player}' in html:
                           assert 'material-studio.js' not in html
                           print(f'PASS live {page}: restored original gallery + scene animation',flush=True)
                           break
@@ -53,10 +54,11 @@ jobs:
                       print(f'Live {page} attempt {attempt+1}: {e}',flush=True)
                   time.sleep(8)
               else: raise AssertionError(f'Live {page} not updated to {motion}')
-          js=get(f'/assets/leaf-gallery/film-player.js?v={quote(version)}')
+          js=get(f'/assets/leaf-gallery/film-player.js?v={quote(player)}')
           overlay=get(f'/assets/leaf-gallery/artwork-motion.js?v={quote(motion)}')
           css=get(f'/assets/leaf-gallery/film-player.css?v={quote(version)}')
-          assert version.encode() in js and b'first-horizon' in overlay and b'the-next-chapter' in overlay
+          assert version.encode() in js and b'sessionStorage' in js and b'transitionNames' in js
+          assert b'first-horizon' in overlay and b'the-next-chapter' in overlay
           assert b'changegrows-leaf.svg' in css
           live_manifest=json.loads(get(f'/assets/leaf-gallery/manifest.json?v={quote(version)}'))
           assert live_manifest['version']==version and len(live_manifest['films'])==18

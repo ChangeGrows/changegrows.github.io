@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the four material studies use the unchanged ChangeGrows SVG mask."""
+"""Verify continuous Art of Change timeline and cinematic transitions on all three pages."""
 from pathlib import Path
 import http.server,json,socketserver,threading
 from PIL import Image
@@ -20,7 +20,7 @@ for i in range(1,19):
 
 js=(ROOT/"assets/leaf-gallery/film-player.js").read_text()
 css=(ROOT/"assets/leaf-gallery/film-player.css").read_text()
-assert "lastReveal=performance.now()" in js
+assert "sessionStorage" in js and "timelineKey=" in js and "stateAt(" in js and "STEP=1000" in js
 assert VERSION in js
 assert "changegrows-leaf.svg" in css
 assert "mask:url('/assets/changegrows-leaf.svg')" in css
@@ -33,7 +33,8 @@ assert "changegrows-leaf.svg" in motion_css
 for section in ("companies","careers","investors"):
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
-    assert f"film-player.js?v={VERSION}" in html
+    assert f"film-player.js?v={VERSION}-continuous-2" in html
+    assert f"film-player.css?v={VERSION}-continuous-2" in html
     assert f"artwork-motion.js?v={VERSION}-motion-2" in html
     assert "material-studio.js" not in html
     assert "material-studio.css" not in html
@@ -59,6 +60,7 @@ def test(browser_type,section,reduced):
         "document.querySelector('[data-living-leaf]').dataset.artChangeReady==='yes'",timeout=15000)
     assert leaf.get_attribute("data-gallery-count")=="18"
     assert leaf.get_attribute("data-gallery-scene")=="first-horizon"
+    assert leaf.get_attribute("data-gallery-timeline")=="shared-v2"
     assert leaf.evaluate("e=>Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-1030/600)<.04")
     art=page.locator(".cg-art-image.is-active")
     assert art.count()==1
@@ -82,9 +84,24 @@ def test(browser_type,section,reduced):
             arg=initial,timeout=4000)
         next_scene=leaf.get_attribute("data-gallery-scene")
         assert next_scene=="digital-pulse"
+        assert leaf.get_attribute("data-gallery-transition") in ("iris","prism","ink","diagonal","ripple","cross","curtain","orbit","mosaic")
         page.wait_for_function(
             "(previous)=>document.querySelector('[data-living-leaf]').dataset.galleryScene!==previous",
             arg=next_scene,timeout=4000)
+    if section=="companies" and not reduced:
+        # Navigate to another corporate page in the same browser tab: the
+        # session timeline persists, and a reload resumes the correct scene.
+        epoch=leaf.get_attribute("data-gallery-epoch")
+        page.goto(f"http://127.0.0.1:{PORT}/careers/",wait_until="domcontentloaded")
+        page.wait_for_function(
+            "document.querySelector('[data-living-leaf]').dataset.artChangeReady==='yes'",timeout=15000)
+        other=page.locator("[data-living-leaf]")
+        assert other.get_attribute("data-gallery-epoch")==epoch
+        assert other.get_attribute("data-gallery-timeline")=="shared-v2"
+        idx=int(other.get_attribute("data-gallery-index"))
+        elapsed=page.evaluate(
+            "()=>Date.now()-Number(document.querySelector('[data-living-leaf]').dataset.galleryEpoch)")
+        assert idx==int(elapsed//1000)%18,(idx,elapsed)
     assert not errors,errors
     ctx.close();browser.close()
     print("PASS",section,browser_type.name,"reduced" if reduced else "animated",flush=True)
