@@ -1,32 +1,86 @@
-/* Art of Change — fixed official ChangeGrows logo, fast crisp material wipes.
-   No artwork blur, image scaling, pulsing, breathing or user-facing controls. */
+/* The Art of Change: one unchanged official leaf shape, varied cinematic
+   reveals of the 18 original artworks. No img-scale, blur or moved silhouette. */
 .cg-living-leaf[data-living-leaf]{
-  aspect-ratio:1030/600!important;isolation:isolate;overflow:visible!important;
+ aspect-ratio:1030/600!important;isolation:isolate;overflow:visible!important;
 }
 .cg-living-leaf[data-living-leaf]::before{opacity:0!important}
 .cg-art-image{
-  position:absolute;inset:0;width:100%;height:100%;
-  display:block;object-fit:contain;object-position:center;
-  opacity:0;z-index:1;pointer-events:none;
-  clip-path:inset(0 100% 0 0);
-  -webkit-mask:url('/assets/changegrows-leaf.svg') center/100% 100% no-repeat;
-  mask:url('/assets/changegrows-leaf.svg') center/100% 100% no-repeat;
-  transition:clip-path 230ms cubic-bezier(.2,.85,.24,1),opacity 140ms linear;
-  will-change:clip-path;
+ position:absolute;inset:0;width:100%;height:100%;
+ display:block;object-fit:contain;object-position:center;
+ opacity:0;z-index:1;pointer-events:none;
+ clip-path:inset(0 100% 0 0);
+ -webkit-mask:url('/assets/changegrows-leaf.svg') center/100% 100% no-repeat;
+ mask:url('/assets/changegrows-leaf.svg') center/100% 100% no-repeat;
+ transition:clip-path 470ms cubic-bezier(.2,.78,.23,1),opacity 470ms ease;
+ will-change:clip-path,opacity;
 }
-.cg-art-image[data-reveal="right"]{clip-path:inset(0 0 0 100%)}
-.cg-art-image[data-reveal="up"]{clip-path:inset(100% 0 0 0)}
-.cg-art-image[data-reveal="down"]{clip-path:inset(0 0 100% 0)}
+.cg-art-image[data-transition="iris"]{
+ clip-path:circle(0% at 49% 54%);
+ transition:clip-path 470ms cubic-bezier(.18,.8,.24,1),opacity 470ms ease;
+}
+.cg-art-image[data-transition="prism"]{
+ clip-path:polygon(15% 50%,36% 50%,57% 50%,79% 50%,79% 50%,57% 50%,36% 50%,15% 50%);
+ transition:clip-path 470ms cubic-bezier(.18,.85,.25,1),opacity 470ms ease;
+}
+.cg-art-image[data-transition="ink"]{
+ clip-path:ellipse(0% 0% at 68% 43%);
+ transition:clip-path 470ms cubic-bezier(.18,.75,.19,1),opacity 470ms ease;
+}
+.cg-art-image[data-transition="diagonal"]{
+ clip-path:polygon(0 0,0 0,0 100%,0 100%);
+ transition:clip-path 470ms cubic-bezier(.2,.82,.2,1),opacity 470ms ease;
+}
+.cg-art-image[data-transition="ripple"]{
+ clip-path:ellipse(0% 15% at 48% 54%);
+ transition:clip-path 470ms cubic-bezier(.15,.72,.14,1),opacity 470ms ease;
+}
+.cg-art-image[data-transition="cross"]{
+ clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%);
+ transition:clip-path 470ms cubic-bezier(.23,.79,.24,1),opacity 470ms ease;
+}
+.cg-art-image[data-transition="curtain"]{
+ clip-path:inset(0 50% 0 50%);
+ transition:clip-path 470ms cubic-bezier(.2,.72,.2,1),opacity 470ms ease;
+}
+.cg-art-image[data-transition="orbit"]{
+ clip-path:circle(0% at 80% 15%);
+ transition:clip-path 470ms cubic-bezier(.12,.78,.22,1),opacity 470ms ease;
+}
+.cg-art-image[data-transition="mosaic"]{
+ clip-path:polygon(0 0,25% 0,25% 25%,50% 25%,50% 50%,75% 50%,75% 75%,100% 75%,100% 100%,0 100%);
+ transition:clip-path 470ms cubic-bezier(.22,.68,.22,1),opacity 470ms ease;
+}
 .cg-art-image.is-exiting{
-  z-index:1;opacity:1;clip-path:inset(0)!important;transition:none!important;
+ z-index:1;opacity:1;clip-path:inset(0)!important;transition:none!important;
 }
 .cg-art-image.is-active{
-  z-index:2;opacity:1;clip-path:inset(0)!important;
+ z-index:2;opacity:1;clip-path:inset(0);
+}
+.cg-art-image.is-active[data-transition="iris"],
+.cg-art-image.is-active[data-transition="orbit"]{
+ clip-path:circle(150% at 50% 50%);
+}
+.cg-art-image.is-active[data-transition="ink"],
+.cg-art-image.is-active[data-transition="ripple"]{
+ clip-path:ellipse(150% 150% at 50% 50%);
+}
+.cg-art-image.is-active[data-transition="diagonal"]{
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+.cg-art-image.is-active[data-transition="prism"],
+.cg-art-image.is-active[data-transition="cross"]{
+ clip-path:polygon(0 0,25% 0,50% 0,100% 0,100% 100%,75% 100%,50% 100%,0 100%);
+}
+.cg-art-image.is-active[data-transition="mosaic"]{
+ clip-path:polygon(0 0,25% 0,50% 0,75% 0,100% 0,100% 100%,75% 100%,50% 100%,25% 100%,0 100%);
+}
+.cg-art-image.is-active[data-transition="curtain"]{
+ clip-path:inset(0);
 }
 .cg-art-image.is-initial{transition:none!important}
 .cg-living-leaf.cg-gallery-ready>.cg-leaf-fallback{opacity:0}
 .cg-living-leaf:not(.cg-gallery-ready)>.cg-leaf-fallback{opacity:1}
 @media(prefers-reduced-motion:reduce){
-  .cg-art-image{transition:none!important;animation:none!important;will-change:auto!important}
+ .cg-art-image{transition:none!important;animation:none!important;will-change:auto!important}
 }
-/* The corporate page's original spacing owns the logo-to-heading distance. */
+/* The corporate page's original spacing owns the leaf-to-heading distance. */
