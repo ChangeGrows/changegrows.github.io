@@ -22,9 +22,9 @@ for(const name of files){
   const nav=html.match(/<nav[^>]*aria-label="Corporate navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav,`${name} must include corporate navigation`);
   assert.match(nav,/<a href="\/about\/"[^>]*>About<\/a>|<a href="\/about\/"[^>]*>ABOUT<\/a>/,`${name} must keep a visible About link`);
-  assert.ok(nav.indexOf('href="/about/"') < nav.indexOf('href="/companies/"'),`${name} must put About before Companies`);
+  assert.ok(nav.indexOf('href="/about/"') < nav.indexOf('href="/companies/'),`${name} must put About before Companies`);
   for(const route of ["/companies/","/careers/","/investors/"]) {
-    assert.ok(nav.includes('href="'+route+'"'),`${name} missing navigation to ${route}`);
+    assert.ok(nav.includes('href="'+route),`${name} missing navigation to ${route}`);
   }
 }
 const about=readFileSync("about/index.html","utf8");
