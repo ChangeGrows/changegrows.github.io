@@ -58,15 +58,15 @@ PHOTO_TERMS = re.compile(r"photograph|photo of|unsplash|pixabay|panoramio|flickr
 # Exact sources we already visually identified as illustrations; no randomized substitutions.
 PINNED = {
     0: "File:Abstract modern painting art on canvas with oil paint - title, 'no. 5.080' - painted on canvas in 1998 by artist Fons Heijnsbroek - free download art image in high resolution.jpg",
-    1: "File:Van Gogh - Blühender Garten mit Pfad.jpeg",
+    10: "File:Van Gogh - Blühender Garten mit Pfad.jpeg",
     2: "File:Bees and Berries.jpg",
     4: "File:Marbled Paper (cropped).jpeg",
     5: "File:Quaint Cottages.PNG",
     6: "File:'The Great Wave off Kanagawa' by Hokusai, Honolulu Museum of Art.jpg",
     7: "File:Vincent van Gogh - Irises - Google Art Project.jpg",
     8: "File:PeterRabbit4.jpg",
-    9: "File:Karl Friedrich Schinkel, paesaggio greco di fantasia con pastori a riposo, 1823, 02.jpg",
-    10: "File:Van Gogh - Blühender Garten mit Pfad.jpeg",
+    1: "File:Karl Friedrich Schinkel, paesaggio greco di fantasia con pastori a riposo, 1823, 02.jpg",
+
     11: "File:The Starry Night.jpg",
     14: "File:Francesco Guardi - Hot-Air Balloon Rising - WGA10880.jpg",
     16: "File:Arthur Edmund Grimshaw - The Quayside, Newcastle upon Tyne.jpg",
