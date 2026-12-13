@@ -41,18 +41,15 @@
     g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x,y);
     g.quadraticCurveTo((x+X)/2,controlY,X,Y);g.stroke();
   };
+  // No radial light blooms: keep fine point highlights only.
   const shine=(x,y,r,color)=>{
-    const a=g.createRadialGradient(x,y,0,x,y,r);
-    a.addColorStop(0,color);a.addColorStop(1,'transparent');
-    g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2);
+    g.save();g.fillStyle=color;g.beginPath();
+    g.arc(x,y,Math.min(2.5,Math.max(1,r*.07)),0,TAU);g.fill();g.restore();
   };
   const sweep=(time,color,slant=.14)=>{
     const x=frac(time*.26)*1370-170;
-    const a=g.createLinearGradient(x-120,0,x+125,0);
-    a.addColorStop(0,'transparent');a.addColorStop(.46,color);
-    a.addColorStop(1,'transparent');
     g.save();g.translate(x,0);g.transform(1,0,slant,1,-x,0);
-    g.fillStyle=a;g.fillRect(x-120,0,245,H);g.restore();
+    g.strokeStyle=color;g.lineWidth=2;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();g.restore();
   };
   const particles=(time,count,color,up=true)=>{
     for(let i=0;i<count;i++){
@@ -218,8 +215,8 @@
     const scene=scenes.indexOf(root.dataset.galleryScene);
     g.clearRect(0,0,W,H);
     if(scene<0)return;
-    g.save();g.globalCompositeOperation='screen';
-    g.globalAlpha=.56;
+    g.save();g.globalCompositeOperation='source-over';
+    g.globalAlpha=.52;
     const epoch=Number(root.dataset.galleryEpoch);
     loop(Number.isFinite(epoch)&&epoch>0?(Date.now()-epoch)/1000:now/1000,scene);
     g.restore();

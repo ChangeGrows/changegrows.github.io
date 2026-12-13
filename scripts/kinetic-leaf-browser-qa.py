@@ -16,6 +16,9 @@ folder=ROOT/"assets/leaf-gallery/canonical"
 builder=(ROOT/"scripts/build-changegrows-canonical-leaf.py").read_text()
 assert "GaussianBlur" not in builder
 assert "ImageFilter.UnsharpMask" in builder
+assert "cv2.inpaint(" not in builder and "cv2.INTER_LINEAR" not in builder
+assert "distance_transform_edt(invalid,return_indices=True)" in builder
+assert "cv2.INTER_NEAREST" in builder
 assert "cover=max(W/w,H/h)" in builder
 assert "quality=92" in builder
 assert len(list(folder.glob("*.webp")))==18
@@ -41,15 +44,17 @@ assert "filter:drop-shadow(" not in living_css
 motion=(ROOT/"assets/leaf-gallery/artwork-motion.js").read_text()
 motion_css=(ROOT/"assets/leaf-gallery/artwork-motion.css").read_text()
 assert "first-horizon" in motion and "the-next-chapter" in motion
-assert "globalAlpha=.56" in motion
+assert "createRadialGradient" not in motion and "createLinearGradient" not in motion
+assert "globalAlpha=.52" in motion
+assert "zero-blur-hard-matte-20261212" in js
 assert "-webkit-mask:none!important;mask:none!important" in motion_css
 for section in ("companies","careers","investors"):
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
-    assert f"film-player.js?v={VERSION}-single-mask-v2-crisp" in html
+    assert f"film-player.js?v={VERSION}-single-mask-v3-no-blur" in html
     assert f"living-leaf.css?v={VERSION}-crisp-source-v2" in html
     assert f"film-player.css?v={VERSION}-single-mask-v1" in html
-    assert f"artwork-motion.js?v={VERSION}-single-mask-v1" in html
+    assert f"artwork-motion.js?v={VERSION}-single-mask-v2-no-bloom" in html
     assert "material-studio.js" not in html
     assert "material-studio.css" not in html
 
