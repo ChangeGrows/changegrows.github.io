@@ -13,7 +13,7 @@ js=(ROOT/"assets/living-gradient.js").read_text()
 css=(ROOT/"assets/living-gradient.css").read_text()
 leaf=(ROOT/"assets/changegrows-leaf.svg").read_text()
 assert "viewBox=\"110 360 1030 600\"" in leaf
-assert "const DURATION = 4000" in js
+assert "const DURATION = 1000" in js
 assert "palette.length" in js and "localStorage" in js and "toLab" in js
 assert "changegrows-leaf.svg" in css and "filter:none!important" in css
 assert "blur(" not in css and "drop-shadow" not in css
@@ -41,7 +41,7 @@ def test(browser_type,section,reduced):
     leaf.scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('[data-living-leaf]').dataset.gradientLeafReady==='yes'",timeout=15000)
     assert leaf.get_attribute("data-gradient-count")=="30"
-    assert leaf.get_attribute("data-gradient-duration")=="4000"
+    assert leaf.get_attribute("data-gradient-duration")=="1000"
     assert leaf.evaluate("e=>Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-1030/600)<.04")
     assert leaf.evaluate("e=>getComputedStyle(e,'::before').display==='none'")
     stage=leaf.locator(".cg-gradient-stage")
