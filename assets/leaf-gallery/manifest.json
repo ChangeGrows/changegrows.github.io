@@ -1,8 +1,8 @@
 {
-  "version": "art-of-change-v1",
+  "version": "art-of-change-material-v2",
   "title": "The Art of Change",
   "leaf": "/assets/changegrows-leaf.svg",
-  "transitionMs": 300,
+  "transitionMs": 700,
   "loop": true,
   "films": [
     {
@@ -239,5 +239,6 @@
       ],
       "scene": 17
     }
-  ]
+  ],
+  "production": "human-made public-domain artwork photographs, masked to original ChangeGrows logo"
 }
