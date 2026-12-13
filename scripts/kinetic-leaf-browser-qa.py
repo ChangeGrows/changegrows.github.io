@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Visual and functional QA for the 30-scene, art-directed ChangeGrows leaf gallery."""
+"""Visual and functional QA for the 42-scene, art-directed ChangeGrows leaf gallery."""
 import hashlib
 import http.server
 import json
@@ -20,10 +20,10 @@ MANIFEST = json.loads((ROOT/"assets/leaf-gallery/manifest.json").read_text())
 FILMS = MANIFEST["films"]
 LEAF = ET.fromstring((ROOT/"assets/changegrows-leaf.svg").read_text())
 OFFICIAL_PATH = next(x for x in LEAF.iter() if x.tag.endswith("path")).attrib["d"]
-assert len(FILMS) == 30
-assert len(set(f["id"] for f in FILMS)) == 30
+assert len(FILMS) == 42
+assert len(set(f["id"] for f in FILMS)) == 42
 assert sum(f["seconds"] for f in FILMS) > 60
-assert MANIFEST["transitionMs"] == 300
+assert MANIFEST["transitionMs"] == 420
 assert 'A Beautiful Imperfection' in (ROOT/"index.html").read_text()
 assert "/assets/leaf-gallery/film-player.js" not in (ROOT/"index.html").read_text()
 for page in ("companies","careers","investors"):
@@ -67,7 +67,7 @@ def test_page(engine, name, viewport, route, reduced=False):
         assert pg.locator(".cg-leaf-fallback").evaluate("e=>getComputedStyle(e).opacity")=="1"
     else:
         pg.wait_for_function("document.querySelector('[data-living-leaf]').dataset.leafGallery === 'gallery-4-thirty'",timeout=20000)
-        assert host.get_attribute("data-gallery-count")=="30"
+        assert host.get_attribute("data-gallery-count")=="42"
         assert host.get_attribute("data-gallery-scene") in {f["id"] for f in FILMS}, "Gallery did not initialize"
         assert pg.locator(".cg-gallery-layer.is-active .cg-gallery-artwork").evaluate("e=>e.tagName==='CANVAS' ? e.width>0 : e.tagName==='VIDEO' ? e.readyState>=2 : e.complete && e.naturalWidth>0")
         assert pg.locator(".cg-gallery-layer").count()==2
