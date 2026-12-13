@@ -6,16 +6,36 @@
   if (!host || host.dataset.gradientLeafReady) return;
   host.dataset.gradientLeafReady = 'loading';
   const palette = [
-    ['#164C39','#B9DB9C'],['#267B63','#D8DF9B'],['#AD681B','#FFE49A'],
-    ['#D89025','#FBE6B3'],['#E87942','#FFE2A1'],['#E65C55','#FFBD9B'],
-    ['#F49B80','#FFE4CD'],['#C36B91','#FAD6DF'],['#D17C9F','#FFE8EF'],
-    ['#B94E8A','#E4A9D7'],['#78274D','#D78FAE'],['#48204F','#C382A6'],
-    ['#8534AD','#F1A7E7'],['#6841A5','#E4C8FF'],['#696AC7','#BFCBFF'],
-    ['#25265D','#9A81D9'],['#1835A8','#799BFF'],['#345E9D','#A4C8EF'],
-    ['#72A5CE','#E3F7FF'],['#328E9E','#B7ECED'],['#007F9B','#9CE7DC'],
-    ['#216E91','#B4F1C4'],['#007C68','#A8E5BD'],['#667F60','#D8E4CB'],
-    ['#163F2A','#759F61'],['#654735','#D8BFA1'],['#BB8A60','#F4DCC1'],
-    ['#B6A080','#FFF0D1'],['#707D91','#E5E9EF'],['#526A9E','#9DC5D7']
+    ["#073B35","#008C72","#80D44C","#E7F8A1"],
+    ["#004D40","#00A88F","#B9DF48","#FFF0A0"],
+    ["#743009","#D76A0A","#FFB52B","#FFE69A"],
+    ["#913A08","#F08012","#FFC747","#FFF0C2"],
+    ["#A52D43","#F36A32","#FFB85C","#FFE4A1"],
+    ["#A91E52","#EF435B","#FF9670","#FFD1A3"],
+    ["#A12C66","#EF7290","#FFAE8D","#FFE2C7"],
+    ["#702A80","#C44C9A","#F68DB9","#FFD7E7"],
+    ["#8E286F","#E94D9A","#FF9DBA","#FFE5EF"],
+    ["#51227C","#A739B4","#E86AC7","#F8B6E3"],
+    ["#45123F","#9C285F","#E06B96","#FFC2D4"],
+    ["#25134D","#70328F","#C25CA9","#F1B3D5"],
+    ["#3B168A","#8737D8","#D56DF0","#F9B5E9"],
+    ["#312078","#6950D7","#B18CFF","#EED1FF"],
+    ["#252D91","#5368E8","#8DA7FF","#D5DFFF"],
+    ["#171B56","#4C39A9","#9771E8","#D6B9FF"],
+    ["#092A8C","#1559ED","#39A5FF","#A9E6FF"],
+    ["#123C79","#2476C8","#5AC9F2","#C9F4FF"],
+    ["#1856A2","#3397DE","#70DDF5","#D5FFFF"],
+    ["#07536A","#009AA9","#4BDCCB","#C3FFF1"],
+    ["#004C77","#008EB9","#28D8B7","#C1F8CF"],
+    ["#154D86","#00A0A9","#52D59A","#D3F7AE"],
+    ["#005440","#009D77","#60D695","#C8F6B5"],
+    ["#304E32","#6B9B42","#B6D86D","#E9F4B9"],
+    ["#143D28","#347B39","#83B64D","#D2E99D"],
+    ["#48241D","#95512F","#D89B5B","#F5D4A4"],
+    ["#78412C","#C47B43","#EAB47A","#FFE2B9"],
+    ["#77502E","#B78B48","#E9C581","#FFF0CA"],
+    ["#34405D","#7183A5","#B5C5DF","#F1F5FF"],
+    ["#243F82","#5268C6","#56BBD8","#C1F4EE"]
   ];
   const DURATION = 4000;
   const timelineKey = 'changegrows.living-gradient.epoch.v1';
@@ -68,14 +88,12 @@
     const step=Math.floor(elapsed/DURATION)%labs.length;
     const t=(elapsed%DURATION)/DURATION;
     const next=(step+1)%labs.length;
-    const left=blended(labs[step][0],labs[next][0],t);
-    const right=blended(labs[step][1],labs[next][1],t);
-    // Gentle directional gradient drift is independent from the palette timeline.
+    const colors=labs[step].map((color,i)=>css(blended(color,labs[next][i],t)));
     const drift=elapsed/1000;
-    const x=50+Math.sin(drift*.31)*18;
-    const y=45+Math.sin(drift*.23+1.2)*20;
-    sheet.style.background=`linear-gradient(${120+Math.sin(drift*.29)*18}deg,${css(left)} 0%,${css(right)} 100%)`;
-    sheet.style.transform=`translate3d(${(x-50)*.17}%,${(y-45)*.17}%,0) scale(1.24)`;
+    const angle=90+Math.sin(drift*.29)*22;
+    const mid=35+Math.sin(drift*.31)*6;
+    sheet.style.background=`linear-gradient(${angle}deg,${colors[0]} 0%,${colors[1]} ${mid}%,${colors[2]} ${mid+32}%,${colors[3]} 100%)`;
+    sheet.style.transform='none';
     host.dataset.gradientIndex=String(step);
   }
   function tick(now) {
