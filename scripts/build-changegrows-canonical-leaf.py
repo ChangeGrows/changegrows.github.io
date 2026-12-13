@@ -92,70 +92,82 @@ def isolate_person(art):
     result[:,:,3] = np.minimum(alpha, np.maximum(contour, bloom))
     return result
 
-def full_bleed(art, number):
-    if number == 1:
-        art = art[:181]
+def connect_shoe(person):
+    """Connect the original shoe to the original sock, never draw a replacement."""
+    count, components, boxes, _ = cv2.connectedComponentsWithStats(
+        np.uint8(person[:, :, 3] > 90), connectivity=8)
+    assert any(boxes[i, 0] >= 175 and boxes[i, 1] >= 178
+               and boxes[i, 4] >= 100 for i in range(1, count))
+    region = np.zeros(person.shape[:2], np.uint8)
+    region[179:, 186:] = 255
+    shoe = person.copy()
+    shoe[:, :, 3] = np.minimum(shoe[:, :, 3], region)
+    body = person.copy()
+    body[:, :, 3][region > 0] = 0
+    layer = Image.fromarray(body, "RGBA")
+    layer.alpha_composite(Image.fromarray(shoe, "RGBA"), (-8, -9))
+    joined = np.array(layer)
+    nc, _, bb, _ = cv2.connectedComponentsWithStats(
+        np.uint8(joined[:, :, 3] > 90), connectivity=8)
+    assert any(bb[i, 0] <= 65 and bb[i, 1] <= 47
+               and bb[i, 0] + bb[i, 2] >= 230
+               and bb[i, 1] + bb[i, 3] >= 195
+               for i in range(1, nc)), "The shoe must connect to the body."
+    return joined
+
+def full_bleed(original, number):
+    # The original poster leaf is a source of artwork, never a source of geometry.
+    art = original[:181] if number == 1 else original
     h, w = art.shape[:2]
-    alpha = art[:,:,3]
-    # Sample the painted interior, excluding the ORIGINAL poster ink outline.
-    dist = cv2.distanceTransform(np.uint8(alpha>245),
-                                 cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
-    valid = dist >= 5
+    alpha = art[:, :, 3]
+    dist = cv2.distanceTransform(
+        np.uint8(alpha > 245), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+    valid = dist >= 6
     assert valid.any(), number
-    ys, xs = np.nonzero(valid)
-    left = max(2, float(np.percentile(xs,1)+1))
-    right = min(w-3, float(np.percentile(xs,99)-1))
-    source_x = np.float32(left+(right-left)*dx/(W-1))
-    upper = np.full(w, np.nan)
-    lower = np.full(w, np.nan)
-    for i in range(w):
-        yi = np.flatnonzero(valid[:,i])
-        if len(yi):
-            upper[i], lower[i] = yi[0], yi[-1]
-    known = np.flatnonzero(np.isfinite(upper))
-    upper = gaussian_filter1d(np.interp(np.arange(w),known,upper[known]),2)
-    lower = gaussian_filter1d(np.interp(np.arange(w),known,lower[known]),2)
-    sy0 = np.float32(np.interp(source_x,np.arange(w),upper))
-    sy1 = np.float32(np.interp(source_x,np.arange(w),lower))
-    progress = np.clip((dy-top_target[None,:])/
-                       np.maximum(1,bottom_target-top_target)[None,:],0,1)
-    source_y = np.float32(sy0+progress*(sy1-sy0))
-    paint = art[:,:,:3].copy()
+    paint = art[:, :, :3].copy()
 
     if number == 1:
-        # Only the sky gets inpainted to avoid doubling the character.
-        original = np.array(Image.open(SOURCE/"01.webp").convert("RGBA"))
-        person = isolate_person(original)
-        clear = np.uint8((alpha<245)|(person[:181,:,3]>45))*255
-        clear[59:116,110:173] = 255
-        clear = cv2.dilate(clear,cv2.getStructuringElement(
-            cv2.MORPH_ELLIPSE,(13,13)))
+        person = connect_shoe(isolate_person(original))
+        erase = np.uint8((alpha < 245) | (person[:181, :, 3] > 35)) * 255
+        erase[59:116, 110:173] = 255
+        erase = cv2.dilate(
+            erase, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11,11)))
         paint = cv2.cvtColor(cv2.inpaint(
-            cv2.cvtColor(paint,cv2.COLOR_RGB2BGR),clear,15,cv2.INPAINT_TELEA
-        ),cv2.COLOR_BGR2RGB)
-        # Front of the human is NOT clipped through the logo veins, and only
-        # his legs/shoes intentionally cross the exterior edge.
-        layer = Image.new("RGBA",(1030,716))
-        rendered_person = Image.fromarray(person,"RGBA").resize(
-            (637,555),Image.Resampling.LANCZOS)
-        layer.alpha_composite(rendered_person,(85,56))
-        layer.save(TARGET/"01-foreground.webp","WEBP",quality=90,method=4)
-        assert np.asarray(layer.getchannel("A")).sum()>0
+            cv2.cvtColor(paint, cv2.COLOR_RGB2BGR),
+            erase, 12, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB)
+        sprite = Image.fromarray(person, "RGBA").resize(
+            (round(original.shape[1]*2.62), round(original.shape[0]*2.62)),
+            Image.Resampling.LANCZOS)
+        # The shoe extends across the logo boundary but not below the gallery.
+        layer = Image.new("RGBA", (W, H))
+        layer.alpha_composite(sprite, (80,26))
+        assert np.asarray(layer.getchannel("A"))[200:, 600:].max() > 0
+        layer.save(TARGET/"01-foreground.webp", "WEBP", quality=92, method=4)
 
-    # Preserve the original illustration geometry: one uniform scale, no
-    # column-by-column warping. Extend the painted interior beyond its old rim.
-    from scipy.ndimage import distance_transform_edt
-    nearest = distance_transform_edt(~valid, return_distances=False, return_indices=True)
-    extended = paint[nearest[0], nearest[1]]
-    extended[valid] = paint[valid]
-    scale = max(W/w, H/h)
-    sw, sh = round(w*scale), round(h*scale)
-    canvas = cv2.resize(extended, (sw,sh), interpolation=cv2.INTER_CUBIC)
-    x0,y0 = (sw-W)//2,(sh-H)//2
-    interior = canvas[y0:y0+H,x0:x0+W]
-    # The exact SVG ALPHA is the single geometry authority across all scenes.
-    image = Image.fromarray(np.dstack([interior,leaf]),"RGBA")
-    image.save(TARGET/f"{number:02d}.webp","WEBP",quality=88,method=4)
+    # Extend the original painting's boundary without carrying old poster ink.
+    # Only a softened backdrop is resized to full bleed; recognizable details
+    # stay at their native aspect ratio, with no per-column warping.
+    holes = np.uint8(~valid) * 255
+    filled = cv2.cvtColor(cv2.inpaint(
+        cv2.cvtColor(paint, cv2.COLOR_RGB2BGR),
+        holes, 9, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB)
+    background = cv2.resize(filled, (W,H), interpolation=cv2.INTER_CUBIC)
+    background = cv2.GaussianBlur(background, (0,0), 11)
+    factor = min(W/w,H/h)
+    sw, sh = round(w*factor), round(h*factor)
+    core = cv2.resize(filled, (sw,sh), interpolation=cv2.INTER_CUBIC)
+    x0,y0 = (W-sw)//2,(H-sh)//2
+    blend = cv2.resize(
+        np.uint8(valid)*255, (sw,sh),
+        interpolation=cv2.INTER_LINEAR).astype(np.float32)/255
+    blend = cv2.GaussianBlur(blend,(0,0),21)[:,:,None]
+    canvas = background.astype(np.float32)
+    target = canvas[y0:y0+sh,x0:x0+sw]
+    canvas[y0:y0+sh,x0:x0+sw] = (
+        target*(1-blend) + core.astype(np.float32)*blend)
+    rgb = np.uint8(np.clip(canvas,0,255))
+    image = Image.fromarray(np.dstack([rgb,leaf]),"RGBA")
+    image.save(TARGET/f"{number:02d}.webp", "WEBP", quality=88,method=4)
     assert (TARGET/f"{number:02d}.webp").stat().st_size>4000
     return image
 
