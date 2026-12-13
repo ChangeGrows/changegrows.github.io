@@ -101,4 +101,11 @@
       root.dataset.leafGallery='fallback';
       console.error('[The Art of Change]',error);
     });
+  // This optional layer draws moving details above the original approved frames.
+  // It never changes the poster assets, leaf SVG, image transforms or page spacing.
+  const motionScript = document.createElement('script');
+  motionScript.src = '/assets/leaf-gallery/artwork-motion.js?v=art-of-change-motion-v1';
+  motionScript.async = true;
+  document.head.appendChild(motionScript);
+
 })();
