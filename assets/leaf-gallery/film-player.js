@@ -30,7 +30,7 @@
   const stamp=()=>Date.now();
   const mod=(n,m)=>((n%m)+m)%m;
   // Force clients to fetch regenerated sharp WebPs, not cached blurred v13 files.
-  const artworkRevision='zero-blur-hard-matte-20261212';
+  const artworkRevision='lossless-sharp-originals-20261212';
   const url=i=>gallery[i].artwork+'?v='+version+'-'+artworkRevision;
   const canPlay=()=>!reduced.matches&&pageVisible&&leafVisible;
   const stop=()=>{if(timer!==null)clearTimeout(timer);timer=null;};

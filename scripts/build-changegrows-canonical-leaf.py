@@ -72,10 +72,10 @@ def compose(number):
     # Recover fine line and brush detail from upscaled original cutouts.
     # This is restrained unsharp enhancement, not a softened image.
     painted=Image.fromarray(np.uint8(np.clip(canvas,0,255)),"RGB")
-    painted=painted.filter(ImageFilter.UnsharpMask(radius=1.0,percent=90,threshold=2))
+    painted=painted.filter(ImageFilter.UnsharpMask(radius=0.7,percent=120,threshold=1))
     result=painted.convert("RGBA")
     result.putalpha(Image.fromarray(leaf,"L"))
-    result.save(TARGET/f"{number:02d}.webp","WEBP",quality=92,method=6)
+    result.save(TARGET/f"{number:02d}.webp","WEBP",lossless=True,method=6,exact=True)
     assert np.array_equal(np.asarray(result.getchannel("A")),leaf)
     print(f"PASS artwork {number:02d}",flush=True)
 

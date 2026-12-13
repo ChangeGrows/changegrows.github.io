@@ -33,7 +33,7 @@ jobs:
           manifest=json.loads(Path('assets/leaf-gallery/manifest.json').read_text())
           version='art-of-change-approved-v13'
           motion='art-of-change-approved-v13-single-mask-v2-no-bloom'
-          player='art-of-change-approved-v13-single-mask-v3-no-blur'
+          player='art-of-change-approved-v13-single-mask-v4-lossless'
           living='art-of-change-approved-v13-crisp-source-v2'
           films=manifest['films']
           assert len(films)==18
@@ -61,7 +61,7 @@ jobs:
           css=get(f'/assets/leaf-gallery/film-player.css?v={quote(player)}')
           living_css=get(f'/assets/living-leaf.css?v={quote(living)}')
           assert version.encode() in js and b'localStorage' in js and b'transitionNames' in js
-          assert b'zero-blur-hard-matte-20261212' in js
+          assert b'lossless-sharp-originals-20261212' in js
           assert b'first-horizon' in overlay and b'the-next-chapter' in overlay
           assert b'changegrows-leaf.svg' in css and b'cg-leaf-art-stage' in css
           assert b'stage.appendChild(img)' in js
