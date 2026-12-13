@@ -54,12 +54,23 @@
  z-index:1;opacity:1;clip-path:inset(0)!important;transition:none!important;
 }
 .cg-art-image.is-active{
- z-index:2;opacity:1;clip-path:inset(0)!important;
+ z-index:2;opacity:1;clip-path:inset(0);
 }
-/* The reveal animates by transitioning from each pre-set clipping shape to
-   full coverage. Use a second selector to prevent the !important rule above
-   from eliminating the geometry transition. */
-.cg-art-image.is-active{transition:clip-path 470ms cubic-bezier(.18,.78,.23,1),opacity 470ms ease!important}
+.cg-art-image.is-active[data-transition="iris"],
+.cg-art-image.is-active[data-transition="ink"],
+.cg-art-image.is-active[data-transition="ripple"],
+.cg-art-image.is-active[data-transition="orbit"]{
+ clip-path:circle(150% at 50% 50%);
+}
+.cg-art-image.is-active[data-transition="prism"],
+.cg-art-image.is-active[data-transition="diagonal"],
+.cg-art-image.is-active[data-transition="cross"],
+.cg-art-image.is-active[data-transition="mosaic"]{
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+.cg-art-image.is-active[data-transition="curtain"]{
+ clip-path:inset(0);
+}
 .cg-art-image.is-initial{transition:none!important}
 .cg-living-leaf.cg-gallery-ready>.cg-leaf-fallback{opacity:0}
 .cg-living-leaf:not(.cg-gallery-ready)>.cg-leaf-fallback{opacity:1}
