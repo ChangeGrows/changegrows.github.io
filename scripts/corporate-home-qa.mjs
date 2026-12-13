@@ -29,6 +29,6 @@ for(const name of files){
 }
 const about=readFileSync("about/index.html","utf8");
 assert.match(about,/The future grows from change\./,"About hero heading");
-assert.match(about,/id="cg-about-hero-proportions"/,"About leaf size override");
+assert.doesNotMatch(about,/id="cg-about-hero-proportions"/,"About leaf should use the original large corporate sizing");
 
 console.log("PASS: Independent corporate homepage assets, Boho animation, Buzzi and brandmark");
