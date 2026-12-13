@@ -40,8 +40,8 @@ jobs:
                   try:
                       html=fetch(f'/{page}/?gradient_live={revision}-{attempt}').decode('utf-8')
                       if not (
-                          'living-gradient.js?v=living-gradients-v1' in html
-                          and 'living-gradient.css?v=living-gradients-v1' in html
+                          'living-gradient.js?v=living-gradients-v2' in html
+                          and 'living-gradient.css?v=living-gradients-v2' in html
                           and 'data-living-leaf' in html
                           and 'film-player.js' not in html
                           and 'artwork-motion.js' not in html
@@ -57,8 +57,8 @@ jobs:
               time.sleep(10)
           else:
               raise AssertionError('Live domain still serves old leaf HTML')
-          js=fetch('/assets/living-gradient.js?v=living-gradients-v1')
-          css=fetch('/assets/living-gradient.css?v=living-gradients-v1')
+          js=fetch('/assets/living-gradient.js?v=living-gradients-v2')
+          css=fetch('/assets/living-gradient.css?v=living-gradients-v2')
           assert b'const DURATION = 1000' in js
           assert b'const palette = [' in js and b'toLab' in js
           assert b'changegrows-leaf.svg' in css and b'filter:none!important' in css
