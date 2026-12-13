@@ -10,11 +10,18 @@
   const timelineKey='changegrows.art-of-change.timeline.v2';
   const STEP=1000, TRANSITION=470;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  // A single fixed SVG mask clips every artwork + scene motion together.
+  // Keeping the mask on one static parent avoids Safari re-rasterizing
+  // softened image edges on every transition frame.
+  const stage=document.createElement('div');
+  stage.className='cg-leaf-art-stage';
+  stage.setAttribute('aria-hidden','true');
+  root.appendChild(stage);
   const layers=[new Image(),new Image()];
   layers.forEach((img,i)=>{
     img.className='cg-art-image';
     img.alt='';img.decoding='async';img.dataset.artLayer=String(i);
-    img.setAttribute('aria-hidden','true');root.appendChild(img);
+    img.setAttribute('aria-hidden','true');stage.appendChild(img);
   });
   const transitionNames=['iris','prism','ink','diagonal','ripple','cross','curtain','orbit','mosaic'];
   let gallery=[],visibleLayer=0,current=-1,timer=null,exitTimer=null;

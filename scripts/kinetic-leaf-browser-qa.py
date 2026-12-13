@@ -23,7 +23,10 @@ css=(ROOT/"assets/leaf-gallery/film-player.css").read_text()
 assert "localStorage" in js and "timelineKey=" in js and "stateAt(" in js and "STEP=1000" in js
 assert VERSION in js
 assert "changegrows-leaf.svg" in css
-assert "mask:url('/assets/changegrows-leaf.svg')" in css
+assert "mask-image:url('/assets/changegrows-leaf.svg')" in css
+assert css.count("mask-image:url('/assets/changegrows-leaf.svg')")==2
+assert "-webkit-mask:none!important;mask:none!important" in css
+assert "stage.appendChild(img)" in js
 assert "margin-bottom" not in css
 living_css=(ROOT/"assets/living-leaf.css").read_text()
 assert "filter:blur(30px)" not in living_css and "filter:blur(31px)" not in living_css
@@ -71,7 +74,11 @@ def test(browser_type,section,reduced):
     art=page.locator(".cg-art-image.is-active")
     assert art.count()==1
     assert art.evaluate("e=>e.complete && e.naturalWidth===1030")
-    assert art.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
+    assert art.evaluate("e=>getComputedStyle(e).maskImage==='none'")
+    stage=leaf.locator(".cg-leaf-art-stage")
+    assert stage.count()==1
+    assert stage.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
+    assert stage.evaluate("e=>getComputedStyle(e).filter==='none'")
     # No blurred halo or soft focus is allowed around the official silhouette.
     assert leaf.evaluate("e=>getComputedStyle(e,'::before').display==='none'")
     assert art.evaluate("e=>getComputedStyle(e).filter==='none'")
@@ -79,7 +86,7 @@ def test(browser_type,section,reduced):
     assert page.locator(".cg-material-studio").count()==0
     overlay=page.locator(".cg-art-motion")
     assert overlay.count()==1
-    assert overlay.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
+    assert overlay.evaluate("e=>getComputedStyle(e).maskImage==='none'")
     assert overlay.evaluate("e=>getComputedStyle(e).filter==='none'")
     assert overlay.evaluate("e=>getComputedStyle(e).boxShadow==='none'")
     bounds=leaf.bounding_box()
