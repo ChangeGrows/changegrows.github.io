@@ -12,6 +12,12 @@ assert manifest["leaf"]=="/assets/changegrows-leaf.svg"
 assert len(manifest["films"])==18  # approved artwork remains preserved in Git
 assert manifest["films"][0]["id"]=="first-horizon"
 folder=ROOT/"assets/leaf-gallery/canonical"
+# Prevent reintroducing blurred fill or wide feathering into the artwork assets.
+builder=(ROOT/"scripts/build-changegrows-canonical-leaf.py").read_text()
+assert "GaussianBlur" not in builder
+assert "ImageFilter.UnsharpMask" in builder
+assert "cover=max(W/w,H/h)" in builder
+assert "quality=92" in builder
 assert len(list(folder.glob("*.webp")))==18
 for i in range(1,19):
     with Image.open(folder/f"{i:02d}.webp") as artwork:
@@ -68,7 +74,8 @@ def test(browser_type,section,reduced):
     assert leaf.evaluate("e=>getComputedStyle(e.closest('.hero,#companies')).backgroundImage==='none'")
     assert leaf.evaluate("e=>getComputedStyle(e.closest('.hero,#companies')).backgroundColor==='rgb(8, 9, 11)'")
     assert leaf.get_attribute("data-gallery-count")=="18"
-    assert leaf.get_attribute("data-gallery-scene")=="first-horizon"
+    # The shared persistent clock can start on any scene in later browser sessions.
+    assert leaf.get_attribute("data-gallery-scene") in [f["id"] for f in manifest["films"]]
     assert leaf.get_attribute("data-gallery-timeline")=="shared-v2"
     assert leaf.evaluate("e=>Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-1030/600)<.04")
     art=page.locator(".cg-art-image.is-active")

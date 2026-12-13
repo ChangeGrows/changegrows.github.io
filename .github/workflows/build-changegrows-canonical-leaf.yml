@@ -1,6 +1,11 @@
-name: Build approved artwork inside the real ChangeGrows leaf
+name: Build crisp approved artwork inside the real ChangeGrows leaf
 on:
   push:
+    branches: [main]
+    paths:
+      - 'scripts/build-changegrows-canonical-leaf.py'
+      - '.github/workflows/build-changegrows-canonical-leaf.yml'
+  pull_request:
     branches: [main]
     paths:
       - 'scripts/build-changegrows-canonical-leaf.py'
@@ -21,7 +26,7 @@ jobs:
           python-version: '3.12'
       - name: Install deterministic image tooling
         run: python -m pip install 'Pillow>=11,<13' 'numpy>=2,<3' 'cairosvg>=2.7,<3' 'scipy>=1.14,<2' 'opencv-python-headless>=4.10,<5'
-      - name: Replace first person with painted landscape; preserve official silhouette
+      - name: Regenerate all 18 approved leaf compositions without baked blur
         run: python scripts/build-changegrows-canonical-leaf.py
       - name: Save rendered gallery QA contact sheet
         run: |
@@ -43,16 +48,17 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: official-leaf-v13-contact-sheet
+          name: official-leaf-v13-crisp-contact-sheet
           path: canonical-leaf-v13-qa.jpg
           retention-days: 14
-      - name: Publish 18 canonical compositions, delete unused seated-character foreground
+      - name: Publish 18 sharp canonical compositions, preserve original approved sources
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A assets/leaf-gallery/canonical/
           if ! git diff --cached --quiet; then
-            git commit -m "Render all 18 full-bleed approved artworks inside unchanged official leaf"
+            git commit -m "Render sharp full-bleed approved artworks without baked Gaussian smears"
             git fetch origin main
             git rebase origin/main
             git push origin HEAD:main
