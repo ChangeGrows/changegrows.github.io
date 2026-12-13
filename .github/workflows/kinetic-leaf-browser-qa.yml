@@ -46,7 +46,7 @@ jobs:
         run: |
           python -m pip install playwright==1.56.0 Pillow
           python -m playwright install --with-deps chromium webkit
-      - name: Test official logo silhouette, shoe overhang, reduced motion and desktop/mobile
+      - name: Test people-free painted landscape, fast transitions, exact leaf, reduced motion and desktop/mobile
         run: python scripts/kinetic-leaf-browser-qa.py
       - name: Save browser screenshots and timings
         if: always()
