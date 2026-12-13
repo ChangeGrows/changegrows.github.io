@@ -8,15 +8,15 @@
   host.dataset.materialStudio='loading';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const W=1030,H=600,TAU=Math.PI*2;
-  const duration=1250, blendMs=430;
+  const duration=1000, blendMs=460;
   const canvas=document.createElement('canvas');
   canvas.className='cg-material-studio';
   canvas.width=W;canvas.height=H;canvas.setAttribute('aria-hidden','true');
   const front=canvas.getContext('2d',{alpha:true,desynchronized:true});
   if(!front)return;
   const make=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
-  const a=make(),b=make(),mask=make();
-  const ac=a.getContext('2d'),bc=b.getContext('2d'),mc=mask.getContext('2d',{willReadFrequently:true});
+  const a=make(),b=make();
+  const ac=a.getContext('2d'),bc=b.getContext('2d');
   const scenes=['liquid-chrome','refractive-glass','pigment-flow','folded-paper'];
   const colors=[
     ['#111827','#a9c1d3','#ffffff','#354960','#f1f8ff','#0f1729'],
@@ -138,20 +138,27 @@
     mesh(ac,seconds,nextScene);
     front.clearRect(0,0,W,H);
     if(phase>0 && progress<blendMs){
-      // Pixel-stable material morph: preceding texture is warped into the new
-      // material before fully resolving. No whole-leaf fade, wipe or blur.
+      // Refract source and destination through the same moving material mesh.
+      // Each strip switches at a different wavefront; no full-image opacity
+      // fade, curtain wipe, or whole-leaf scaling.
       mesh(bc,seconds,prevScene);
       const v=smooth(progress/blendMs);
-      const strips=30,band=H/strips;
-      for(let row=0;row<strips;row++){
-        const y=row*band,twist=Math.sin(row*.58+seconds*2)*(1-v)*18;
-        front.globalAlpha=1;
-        front.drawImage(b,0,y,W,band+1,twist,y,W,band+1);
+      const strips=70,band=W/strips;
+      const refract=Math.sin(v*Math.PI)*16;
+      for(let col=0;col<strips;col++){
+        const x=col*band;
+        const phase=col/strips;
+        const wave=(Math.sin(phase*TAU*2.6+seconds*8)+Math.sin(phase*TAU*.9-seconds*5))*.064;
+        const reveal=smooth((v-phase*.53-wave)*2.2);
+        const offset=Math.sin(phase*32+seconds*11)*refract;
+        front.drawImage(b,x,0,band+1,H,x+offset,0,band+1,H);
+        if(reveal>.001){
+          front.save();front.beginPath();
+          front.rect(x+offset-.5,0,band+2,H);front.clip();
+          front.globalAlpha=reveal;
+          front.drawImage(a,0,0);front.restore();
+        }
       }
-      front.globalAlpha=v;
-      front.globalCompositeOperation='source-over';
-      front.drawImage(a,0,0);
-      front.globalAlpha=1;
     }else front.drawImage(a,0,0);
     host.dataset.galleryScene=scenes[nextScene];
     host.dataset.galleryTitle=['Liquid Chrome','Refractive Glass','Pigment Flow','Folded Paper'][nextScene];
@@ -169,7 +176,6 @@
   // The sole mask is the site's existing official SVG. Never regenerate paths.
   const logo=new Image();
   logo.onload=()=>{
-    mc.drawImage(logo,0,0,W,H);
     // Markup + style mask both reference the same SVG, not generated geometry.
     host.appendChild(canvas);
     loaded=true;host.classList.add('cg-gallery-ready','is-ready');
