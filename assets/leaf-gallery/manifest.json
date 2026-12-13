@@ -6,13 +6,20 @@
   "films": [
     {
       "id": "01-liquid-chrome",
-      "title": "Liquid chrome — tides of silver",
+      "title": "Luminous silk petals",
       "kind": "material",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/01-liquid-chrome.svg",
+      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
       "webm": "/assets/leaf-gallery/renders/01-liquid-chrome.webm",
       "mp4": "/assets/leaf-gallery/renders/01-liquid-chrome.mp4",
-      "rendered": true
+      "rendered": true,
+      "motion": 18,
+      "colors": [
+        "#101426",
+        "#ffce82",
+        "#f78ca8",
+        "#8bcfff"
+      ]
     },
     {
       "id": "02-opal-refraction",
@@ -382,6 +389,174 @@
         "#36bdb4"
       ],
       "glow": "#70ffab"
+    },
+    {
+      "id": "31-velvet-folds",
+      "title": "Velvet folds",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/02-opal-refraction.svg",
+      "motion": 19,
+      "colors": [
+        "#321b32",
+        "#f6b66e",
+        "#ef7d9b",
+        "#f9e6c8"
+      ]
+    },
+    {
+      "id": "32-polished-enamel",
+      "title": "Polished enamel",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/03-kintsugi-porcelain.svg",
+      "motion": 20,
+      "colors": [
+        "#10293b",
+        "#84c8ff",
+        "#f8f2dd",
+        "#8a91ee"
+      ]
+    },
+    {
+      "id": "33-golden-crescents",
+      "title": "Golden crescents",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/04-rose-copper.svg",
+      "motion": 21,
+      "colors": [
+        "#321b32",
+        "#f6b66e",
+        "#ef7d9b",
+        "#f9e6c8"
+      ]
+    },
+    {
+      "id": "34-orchid-petals",
+      "title": "Orchid petals",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/05-cathedral-glass.svg",
+      "motion": 22,
+      "colors": [
+        "#10293b",
+        "#84c8ff",
+        "#f8f2dd",
+        "#8a91ee"
+      ]
+    },
+    {
+      "id": "35-diamond-rain",
+      "title": "Diamond rain",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
+      "motion": 23,
+      "colors": [
+        "#321b32",
+        "#f6b66e",
+        "#ef7d9b",
+        "#f9e6c8"
+      ]
+    },
+    {
+      "id": "36-moonlit-silk",
+      "title": "Moonlit silk",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/07-first-bloom.svg",
+      "motion": 24,
+      "colors": [
+        "#10293b",
+        "#84c8ff",
+        "#f8f2dd",
+        "#8a91ee"
+      ]
+    },
+    {
+      "id": "37-coral-folds",
+      "title": "Coral folds",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/08-city-awakens.svg",
+      "motion": 25,
+      "colors": [
+        "#321b32",
+        "#f6b66e",
+        "#ef7d9b",
+        "#f9e6c8"
+      ]
+    },
+    {
+      "id": "38-porcelain-tiles",
+      "title": "Porcelain tiles",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/09-lights-at-home.svg",
+      "motion": 26,
+      "colors": [
+        "#10293b",
+        "#84c8ff",
+        "#f8f2dd",
+        "#8a91ee"
+      ]
+    },
+    {
+      "id": "39-silver-crescents",
+      "title": "Silver crescents",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/10-constellation.svg",
+      "motion": 27,
+      "colors": [
+        "#321b32",
+        "#f6b66e",
+        "#ef7d9b",
+        "#f9e6c8"
+      ]
+    },
+    {
+      "id": "40-spring-petals",
+      "title": "Spring petals",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/11-crystal-prism.svg",
+      "motion": 28,
+      "colors": [
+        "#10293b",
+        "#84c8ff",
+        "#f8f2dd",
+        "#8a91ee"
+      ]
+    },
+    {
+      "id": "41-sapphire-rain",
+      "title": "Sapphire rain",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/12-family-tree.svg",
+      "motion": 29,
+      "colors": [
+        "#321b32",
+        "#f6b66e",
+        "#ef7d9b",
+        "#f9e6c8"
+      ]
+    },
+    {
+      "id": "42-sunlit-silk",
+      "title": "Sunlit silk",
+      "kind": "motion",
+      "seconds": 2.5,
+      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
+      "motion": 30,
+      "colors": [
+        "#10293b",
+        "#84c8ff",
+        "#f8f2dd",
+        "#8a91ee"
+      ]
     }
   ]
 }
