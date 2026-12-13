@@ -1,562 +1,243 @@
 {
-  "version": "gallery-4-thirty",
+  "version": "art-of-change-v1",
+  "title": "The Art of Change",
   "leaf": "/assets/changegrows-leaf.svg",
-  "loop": true,
   "transitionMs": 300,
+  "loop": true,
   "films": [
     {
-      "id": "01-liquid-chrome",
-      "title": "Luminous silk petals",
-      "kind": "material",
+      "id": "paper-poetry",
+      "title": "Paper Poetry",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
-      "webm": "/assets/leaf-gallery/renders/01-liquid-chrome.webm",
-      "mp4": "/assets/leaf-gallery/renders/01-liquid-chrome.mp4",
-      "rendered": true,
-      "motion": 18,
-      "colors": [
-        "#101426",
-        "#ffce82",
-        "#f78ca8",
-        "#8bcfff"
-      ]
-    },
-    {
-      "id": "02-opal-refraction",
-      "title": "Opal — light suspended in glass",
-      "kind": "material",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/02-opal-refraction.svg",
-      "webm": "/assets/leaf-gallery/renders/02-opal-refraction.webm",
-      "mp4": "/assets/leaf-gallery/renders/02-opal-refraction.mp4"
-    },
-    {
-      "id": "03-kintsugi-porcelain",
-      "title": "Kintsugi — the beauty of repair",
-      "kind": "material",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/03-kintsugi-porcelain.svg",
-      "webm": "/assets/leaf-gallery/renders/03-kintsugi-porcelain.webm",
-      "mp4": "/assets/leaf-gallery/renders/03-kintsugi-porcelain.mp4"
-    },
-    {
-      "id": "04-rose-copper",
-      "title": "Copper — molten warmth and shadow",
-      "kind": "material",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/04-rose-copper.svg",
-      "webm": "/assets/leaf-gallery/renders/04-rose-copper.webm",
-      "mp4": "/assets/leaf-gallery/renders/04-rose-copper.mp4"
-    },
-    {
-      "id": "05-cathedral-glass",
-      "title": "Cathedral — luminous stained glass",
-      "kind": "material",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/05-cathedral-glass.svg",
-      "webm": "/assets/leaf-gallery/renders/05-cathedral-glass.webm",
-      "mp4": "/assets/leaf-gallery/renders/05-cathedral-glass.mp4"
-    },
-    {
-      "id": "06-silk-origami",
-      "title": "Origami — folds of light and silk",
-      "kind": "material",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
-      "webm": "/assets/leaf-gallery/renders/06-silk-origami.webm",
-      "mp4": "/assets/leaf-gallery/renders/06-silk-origami.mp4"
-    },
-    {
-      "id": "07-first-bloom",
-      "title": "The first bloom — life finding light",
-      "kind": "story",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/07-first-bloom.svg",
-      "webm": "/assets/leaf-gallery/renders/07-first-bloom.webm",
-      "mp4": "/assets/leaf-gallery/renders/07-first-bloom.mp4"
-    },
-    {
-      "id": "08-city-awakens",
-      "title": "A city wakes — from one light to many",
-      "kind": "story",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/08-city-awakens.svg",
-      "webm": "/assets/leaf-gallery/renders/08-city-awakens.webm",
-      "mp4": "/assets/leaf-gallery/renders/08-city-awakens.mp4"
-    },
-    {
-      "id": "09-lights-at-home",
-      "title": "A light left on — belonging",
-      "kind": "story",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/09-lights-at-home.svg",
-      "webm": "/assets/leaf-gallery/renders/09-lights-at-home.webm",
-      "mp4": "/assets/leaf-gallery/renders/09-lights-at-home.mp4"
-    },
-    {
-      "id": "10-constellation",
-      "title": "Constellation — we grow together",
-      "kind": "story",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/10-constellation.svg",
-      "webm": "/assets/leaf-gallery/renders/10-constellation.webm",
-      "mp4": "/assets/leaf-gallery/renders/10-constellation.mp4"
-    },
-    {
-      "id": "11-crystal-prism",
-      "title": "Crystal — a spectrum held in space",
-      "kind": "material",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/11-crystal-prism.svg",
-      "webm": "/assets/leaf-gallery/renders/11-crystal-prism.webm",
-      "mp4": "/assets/leaf-gallery/renders/11-crystal-prism.mp4"
-    },
-    {
-      "id": "12-family-tree",
-      "title": "Family tree — every branch a possibility",
-      "kind": "story",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/12-family-tree.svg",
-      "webm": "/assets/leaf-gallery/renders/12-family-tree.webm",
-      "mp4": "/assets/leaf-gallery/renders/12-family-tree.mp4"
-    },
-    {
-      "id": "13-orbit-pearls",
-      "title": "Orbit pearls",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/01-liquid-chrome.svg",
-      "motion": 0,
-      "colors": [
-        "#101832",
-        "#70dfff",
-        "#f8b5ff",
-        "#fff"
+      "palette": [
+        "#f2dfc8",
+        "#d2483f",
+        "#e9a24b",
+        "#386b64"
       ],
-      "glow": "#70dfff"
+      "scene": 0
     },
     {
-      "id": "14-pixel-mosaic",
-      "title": "Pixel mosaic",
-      "kind": "motion",
+      "id": "ink-on-water",
+      "title": "Ink on Water",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/02-opal-refraction.svg",
-      "motion": 1,
-      "colors": [
-        "#26102c",
-        "#ff8b64",
-        "#f9d23c",
-        "#a18aff"
+      "palette": [
+        "#e9e4d7",
+        "#191b2d",
+        "#566e83",
+        "#b39d84"
       ],
-      "glow": "#ff8b64"
+      "scene": 1
     },
     {
-      "id": "15-orbital-rings",
-      "title": "Orbital rings",
-      "kind": "motion",
+      "id": "the-impressionist",
+      "title": "The Impressionist",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/03-kintsugi-porcelain.svg",
-      "motion": 2,
-      "colors": [
-        "#071d26",
-        "#20d8bd",
-        "#a8f7ff",
-        "#4b78ff"
+      "palette": [
+        "#e1e6cb",
+        "#648c77",
+        "#c57559",
+        "#f2c973"
       ],
-      "glow": "#20d8bd"
+      "scene": 2
     },
     {
-      "id": "16-prism-fragments",
-      "title": "Prism fragments",
-      "kind": "motion",
+      "id": "human-threads",
+      "title": "Human Threads",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/04-rose-copper.svg",
-      "motion": 3,
-      "colors": [
-        "#31152d",
-        "#ff74a5",
-        "#ffba68",
-        "#f6e4ff"
+      "palette": [
+        "#1b2331",
+        "#cf8f74",
+        "#efc69c",
+        "#6f99a9"
       ],
-      "glow": "#ff74a5"
+      "scene": 3
     },
     {
-      "id": "17-ribbon-currents",
-      "title": "Ribbon currents",
-      "kind": "motion",
+      "id": "somewhere-else",
+      "title": "Somewhere Else",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/05-cathedral-glass.svg",
-      "motion": 4,
-      "colors": [
-        "#13112e",
-        "#b7a1ff",
-        "#ff77bb",
-        "#68d8ff"
+      "palette": [
+        "#aaa3c4",
+        "#675c9e",
+        "#f2caa1",
+        "#e9e6d1"
       ],
-      "glow": "#b7a1ff"
+      "scene": 4
     },
     {
-      "id": "18-light-circuitry",
-      "title": "Light circuitry",
-      "kind": "motion",
+      "id": "artists-hand",
+      "title": "The Artist's Hand",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
-      "motion": 5,
-      "colors": [
-        "#08231b",
-        "#70ffab",
-        "#e9ffae",
-        "#36bdb4"
+      "palette": [
+        "#e7ded0",
+        "#34312e",
+        "#a2553a",
+        "#a69b84"
       ],
-      "glow": "#70ffab"
+      "scene": 5
     },
     {
-      "id": "19-honeycomb-lattice",
-      "title": "Honeycomb lattice",
-      "kind": "motion",
+      "id": "suspended-color",
+      "title": "Suspended Color",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/07-first-bloom.svg",
-      "motion": 6,
-      "colors": [
-        "#101832",
-        "#70dfff",
-        "#f8b5ff",
-        "#fff"
+      "palette": [
+        "#111d32",
+        "#eb8e9f",
+        "#69c3bf",
+        "#d8bc74"
       ],
-      "glow": "#70dfff"
+      "scene": 6
     },
     {
-      "id": "20-flower-burst",
-      "title": "Flower burst",
-      "kind": "motion",
+      "id": "balance",
+      "title": "Balance",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/08-city-awakens.svg",
-      "motion": 7,
-      "colors": [
-        "#26102c",
-        "#ff8b64",
-        "#f9d23c",
-        "#a18aff"
+      "palette": [
+        "#191c24",
+        "#ccb590",
+        "#f4ddaa",
+        "#6e818e"
       ],
-      "glow": "#ff8b64"
+      "scene": 7
     },
     {
-      "id": "21-neon-arcs",
-      "title": "Neon arcs",
-      "kind": "motion",
+      "id": "glass-garden",
+      "title": "Glass Garden",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/09-lights-at-home.svg",
-      "motion": 8,
-      "colors": [
-        "#071d26",
-        "#20d8bd",
-        "#a8f7ff",
-        "#4b78ff"
+      "palette": [
+        "#19263c",
+        "#74c7bf",
+        "#ecb0c5",
+        "#bcb1e7"
       ],
-      "glow": "#20d8bd"
+      "scene": 8
     },
     {
-      "id": "22-solar-beads",
-      "title": "Solar beads",
-      "kind": "motion",
+      "id": "sculpting-silence",
+      "title": "Sculpting Silence",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/10-constellation.svg",
-      "motion": 9,
-      "colors": [
-        "#31152d",
-        "#ff74a5",
-        "#ffba68",
-        "#f6e4ff"
+      "palette": [
+        "#ddd7c9",
+        "#c0b5a1",
+        "#fff4df",
+        "#8d8176"
       ],
-      "glow": "#ff74a5"
+      "scene": 9
     },
     {
-      "id": "23-candy-blocks",
-      "title": "Candy blocks",
-      "kind": "motion",
+      "id": "made-by-hand",
+      "title": "Made by Hand",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/11-crystal-prism.svg",
-      "motion": 10,
-      "colors": [
-        "#13112e",
-        "#b7a1ff",
-        "#ff77bb",
-        "#68d8ff"
+      "palette": [
+        "#29223b",
+        "#e49a66",
+        "#a7a0d4",
+        "#83bea6"
       ],
-      "glow": "#b7a1ff"
+      "scene": 10
     },
     {
-      "id": "24-glass-loops",
-      "title": "Glass loops",
-      "kind": "motion",
+      "id": "color-of-light",
+      "title": "The Color of Light",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/12-family-tree.svg",
-      "motion": 11,
-      "colors": [
-        "#08231b",
-        "#70ffab",
-        "#e9ffae",
-        "#36bdb4"
+      "palette": [
+        "#1b1830",
+        "#6ae0cc",
+        "#f6a0b9",
+        "#f5d9a3"
       ],
-      "glow": "#70ffab"
+      "scene": 11
     },
     {
-      "id": "25-paper-geometry",
-      "title": "Paper geometry",
-      "kind": "motion",
+      "id": "a-thousand-lives",
+      "title": "A Thousand Lives",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/01-liquid-chrome.svg",
-      "motion": 12,
-      "colors": [
-        "#101832",
-        "#70dfff",
-        "#f8b5ff",
-        "#fff"
+      "palette": [
+        "#151f30",
+        "#e9a65c",
+        "#efdfb7",
+        "#617991"
       ],
-      "glow": "#70dfff"
+      "scene": 12
     },
     {
-      "id": "26-ocean-ribbons",
-      "title": "Ocean ribbons",
-      "kind": "motion",
+      "id": "possibility",
+      "title": "Possibility",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/02-opal-refraction.svg",
-      "motion": 13,
-      "colors": [
-        "#26102c",
-        "#ff8b64",
-        "#f9d23c",
-        "#a18aff"
+      "palette": [
+        "#d8cbda",
+        "#998cb9",
+        "#f4dec4",
+        "#faf1e7"
       ],
-      "glow": "#ff8b64"
+      "scene": 13
     },
     {
-      "id": "27-fiber-optics",
-      "title": "Fiber optics",
-      "kind": "motion",
+      "id": "living-sketchbook",
+      "title": "A Living Sketchbook",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/03-kintsugi-porcelain.svg",
-      "motion": 14,
-      "colors": [
-        "#071d26",
-        "#20d8bd",
-        "#a8f7ff",
-        "#4b78ff"
+      "palette": [
+        "#e8e1cb",
+        "#47684d",
+        "#a66052",
+        "#d2ad66"
       ],
-      "glow": "#20d8bd"
+      "scene": 14
     },
     {
-      "id": "28-crystal-lattice",
-      "title": "Crystal lattice",
-      "kind": "motion",
+      "id": "passing-tide",
+      "title": "The Passing Tide",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/04-rose-copper.svg",
-      "motion": 15,
-      "colors": [
-        "#31152d",
-        "#ff74a5",
-        "#ffba68",
-        "#f6e4ff"
+      "palette": [
+        "#e4e6df",
+        "#28566a",
+        "#7caeb6",
+        "#bdd2c6"
       ],
-      "glow": "#ff74a5"
+      "scene": 15
     },
     {
-      "id": "29-midnight-blossoms",
-      "title": "Midnight blossoms",
-      "kind": "motion",
+      "id": "the-imagination",
+      "title": "The Imagination",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/05-cathedral-glass.svg",
-      "motion": 16,
-      "colors": [
-        "#13112e",
-        "#b7a1ff",
-        "#ff77bb",
-        "#68d8ff"
+      "palette": [
+        "#e3cbb7",
+        "#ae8ac7",
+        "#e2a16d",
+        "#7893ad"
       ],
-      "glow": "#b7a1ff"
+      "scene": 16
     },
     {
-      "id": "30-aurora-arcs",
-      "title": "Aurora arcs",
-      "kind": "motion",
+      "id": "what-we-grow",
+      "title": "What We Grow",
+      "kind": "art",
       "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
-      "motion": 17,
-      "colors": [
-        "#08231b",
-        "#70ffab",
-        "#e9ffae",
-        "#36bdb4"
+      "palette": [
+        "#1e2930",
+        "#a1be84",
+        "#edbe79",
+        "#db8d80"
       ],
-      "glow": "#70ffab"
-    },
-    {
-      "id": "31-velvet-folds",
-      "title": "Velvet folds",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/02-opal-refraction.svg",
-      "motion": 19,
-      "colors": [
-        "#321b32",
-        "#f6b66e",
-        "#ef7d9b",
-        "#f9e6c8"
-      ]
-    },
-    {
-      "id": "32-polished-enamel",
-      "title": "Polished enamel",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/03-kintsugi-porcelain.svg",
-      "motion": 20,
-      "colors": [
-        "#10293b",
-        "#84c8ff",
-        "#f8f2dd",
-        "#8a91ee"
-      ]
-    },
-    {
-      "id": "33-golden-crescents",
-      "title": "Golden crescents",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/04-rose-copper.svg",
-      "motion": 21,
-      "colors": [
-        "#321b32",
-        "#f6b66e",
-        "#ef7d9b",
-        "#f9e6c8"
-      ]
-    },
-    {
-      "id": "34-orchid-petals",
-      "title": "Orchid petals",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/05-cathedral-glass.svg",
-      "motion": 22,
-      "colors": [
-        "#10293b",
-        "#84c8ff",
-        "#f8f2dd",
-        "#8a91ee"
-      ]
-    },
-    {
-      "id": "35-diamond-rain",
-      "title": "Diamond rain",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
-      "motion": 23,
-      "colors": [
-        "#321b32",
-        "#f6b66e",
-        "#ef7d9b",
-        "#f9e6c8"
-      ]
-    },
-    {
-      "id": "36-moonlit-silk",
-      "title": "Moonlit silk",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/07-first-bloom.svg",
-      "motion": 24,
-      "colors": [
-        "#10293b",
-        "#84c8ff",
-        "#f8f2dd",
-        "#8a91ee"
-      ]
-    },
-    {
-      "id": "37-coral-folds",
-      "title": "Coral folds",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/08-city-awakens.svg",
-      "motion": 25,
-      "colors": [
-        "#321b32",
-        "#f6b66e",
-        "#ef7d9b",
-        "#f9e6c8"
-      ]
-    },
-    {
-      "id": "38-porcelain-tiles",
-      "title": "Porcelain tiles",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/09-lights-at-home.svg",
-      "motion": 26,
-      "colors": [
-        "#10293b",
-        "#84c8ff",
-        "#f8f2dd",
-        "#8a91ee"
-      ]
-    },
-    {
-      "id": "39-silver-crescents",
-      "title": "Silver crescents",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/10-constellation.svg",
-      "motion": 27,
-      "colors": [
-        "#321b32",
-        "#f6b66e",
-        "#ef7d9b",
-        "#f9e6c8"
-      ]
-    },
-    {
-      "id": "40-spring-petals",
-      "title": "Spring petals",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/11-crystal-prism.svg",
-      "motion": 28,
-      "colors": [
-        "#10293b",
-        "#84c8ff",
-        "#f8f2dd",
-        "#8a91ee"
-      ]
-    },
-    {
-      "id": "41-sapphire-rain",
-      "title": "Sapphire rain",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/12-family-tree.svg",
-      "motion": 29,
-      "colors": [
-        "#321b32",
-        "#f6b66e",
-        "#ef7d9b",
-        "#f9e6c8"
-      ]
-    },
-    {
-      "id": "42-sunlit-silk",
-      "title": "Sunlit silk",
-      "kind": "motion",
-      "seconds": 2.5,
-      "poster": "/assets/leaf-gallery/06-silk-origami.svg",
-      "motion": 30,
-      "colors": [
-        "#10293b",
-        "#84c8ff",
-        "#f8f2dd",
-        "#8a91ee"
-      ]
+      "scene": 17
     }
   ]
 }

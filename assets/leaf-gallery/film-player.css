@@ -1,16 +1,11 @@
-/* Independent, asset-driven cinematic gallery. Confined to corporate leaf surfaces. */
+/* The Art of Change — independently scoped to Companies, Careers, Investors. */
 .cg-living-leaf{isolation:isolate;overflow:visible}
-.cg-gallery-layer{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity;transition:opacity .3s cubic-bezier(.24,.67,.25,1)}
-.cg-gallery-layer.is-active{opacity:1}
- .cg-gallery-artwork{width:100%;height:100%;display:block;object-fit:contain;object-position:center;-webkit-mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;filter:drop-shadow(0 18px 15px rgba(0,0,0,.25));}
-.cg-living-leaf.cg-gallery-ready::before{opacity:.19;filter:blur(33px);transition:background 1.4s ease,opacity 1.4s ease}
+.cg-art-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;-webkit-mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;mask:url('/assets/changegrows-leaf.svg') center/contain no-repeat;pointer-events:none}
 .cg-living-leaf.cg-gallery-ready>.cg-leaf-fallback{opacity:0}
 .cg-living-leaf:not(.cg-gallery-ready)>.cg-leaf-fallback{opacity:1}
-@media(prefers-reduced-motion:reduce){.cg-gallery-layer{display:none!important}.cg-leaf-fallback{opacity:1!important}}
-
-.cg-gallery-layer.is-active img.cg-gallery-artwork{animation:cg-art-motion 2.5s ease-in-out both}@keyframes cg-art-motion{from{object-position:48% 50%;filter:brightness(.85) saturate(1.1)}to{object-position:52% 50%;filter:brightness(1.15) saturate(1.2)}}
-@media(prefers-reduced-motion:reduce){.cg-gallery-artwork{animation:none!important}}
-
-/* Independent CSS playback if the gallery script or manifest is unavailable. */
-@media(prefers-reduced-motion:no-preference){.cg-living-leaf:not(.cg-gallery-ready)>.cg-leaf-fallback{background-size:contain;background-position:center;background-repeat:no-repeat;animation:cg-rescue-gallery 30s steps(1,end) infinite;}
-@keyframes cg-rescue-gallery{0.00000%{background-image:url('/assets/leaf-gallery/01-liquid-chrome.svg')}8.33333%{background-image:url('/assets/leaf-gallery/02-opal-refraction.svg')}16.66667%{background-image:url('/assets/leaf-gallery/03-kintsugi-porcelain.svg')}25.00000%{background-image:url('/assets/leaf-gallery/04-rose-copper.svg')}33.33333%{background-image:url('/assets/leaf-gallery/05-cathedral-glass.svg')}41.66667%{background-image:url('/assets/leaf-gallery/06-silk-origami.svg')}50.00000%{background-image:url('/assets/leaf-gallery/07-first-bloom.svg')}58.33333%{background-image:url('/assets/leaf-gallery/08-city-awakens.svg')}66.66667%{background-image:url('/assets/leaf-gallery/09-lights-at-home.svg')}75.00000%{background-image:url('/assets/leaf-gallery/10-constellation.svg')}83.33333%{background-image:url('/assets/leaf-gallery/11-crystal-prism.svg')}91.66667%{background-image:url('/assets/leaf-gallery/12-family-tree.svg')}100%{background-image:url('/assets/leaf-gallery/01-liquid-chrome.svg')}}}
+.cg-living-leaf.cg-gallery-ready::before{opacity:.13;filter:blur(32px)}
+.cg-art-controls{position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:2;display:flex;justify-content:center;margin-top:4px}
+.cg-art-pause{font:500 11px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.025em;color:#eee9e1;background:rgba(16,18,26,.76);border:1px solid rgba(255,255,255,.27);border-radius:16px;min-width:68px;min-height:28px;cursor:pointer;transition:background .2s}
+.cg-art-pause:hover{background:rgba(55,57,70,.85)}
+.cg-art-pause:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.cg-art-canvas{animation:none!important}.cg-art-pause{transition:none!important}}
