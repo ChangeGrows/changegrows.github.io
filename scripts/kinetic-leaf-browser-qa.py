@@ -35,7 +35,7 @@ motion=(ROOT/"assets/leaf-gallery/artwork-motion.js").read_text()
 motion_css=(ROOT/"assets/leaf-gallery/artwork-motion.css").read_text()
 assert "first-horizon" in motion and "the-next-chapter" in motion
 assert "globalAlpha=.56" in motion
-assert "changegrows-leaf.svg" in motion_css
+assert "-webkit-mask:none!important;mask:none!important" in motion_css
 for section in ("companies","careers","investors"):
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
