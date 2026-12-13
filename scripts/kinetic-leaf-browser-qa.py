@@ -33,6 +33,7 @@ assert "mask-image:url('/assets/changegrows-leaf.svg')" in css
 assert css.count("mask-image:url('/assets/changegrows-leaf.svg')")==2
 assert "-webkit-mask:none!important;mask:none!important" in css
 assert "stage.appendChild(img)" in js
+assert "crisp-original-fill-20261212" in js
 assert "margin-bottom" not in css
 living_css=(ROOT/"assets/living-leaf.css").read_text()
 assert "filter:blur(30px)" not in living_css and "filter:blur(31px)" not in living_css
@@ -45,7 +46,7 @@ assert "-webkit-mask:none!important;mask:none!important" in motion_css
 for section in ("companies","careers","investors"):
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
-    assert f"film-player.js?v={VERSION}-single-mask-v1" in html
+    assert f"film-player.js?v={VERSION}-single-mask-v2-crisp" in html
     assert f"living-leaf.css?v={VERSION}-crisp-source-v2" in html
     assert f"film-player.css?v={VERSION}-single-mask-v1" in html
     assert f"artwork-motion.js?v={VERSION}-single-mask-v1" in html
