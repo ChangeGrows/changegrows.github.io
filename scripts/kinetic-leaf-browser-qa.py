@@ -56,6 +56,7 @@ def test(browser_type, page_name, reduce):
     assert pg.locator(".cg-art-image.is-active").evaluate("e=>e.complete&&e.naturalWidth>0")
     assert pg.locator(".cg-art-pause").count() == 1
     assert pg.locator(".cg-art-mascot-layer img").count() == 2
+    pg.wait_for_timeout(850) # capture settled full-color art, not the initial CSS crossfade
     pg.screenshot(path=str(report / f"{page_name}-{browser_type.name}-{'reduced' if reduce else 'normal'}.png"),full_page=False)
     if reduce:
         assert pg.locator(".cg-art-pause").get_attribute("aria-pressed") == "true"
