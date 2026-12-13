@@ -62,6 +62,8 @@ def test(browser_type,section,reduced):
     leaf.scroll_into_view_if_needed()
     page.wait_for_function(
         "document.querySelector('[data-living-leaf]').dataset.artChangeReady==='yes'",timeout=15000)
+    assert leaf.evaluate("e=>getComputedStyle(e.closest('.hero,#companies')).backgroundImage==='none'")
+    assert leaf.evaluate("e=>getComputedStyle(e.closest('.hero,#companies')).backgroundColor==='rgb(8, 9, 11)'")
     assert leaf.get_attribute("data-gallery-count")=="18"
     assert leaf.get_attribute("data-gallery-scene")=="first-horizon"
     assert leaf.get_attribute("data-gallery-timeline")=="shared-v2"
