@@ -1,0 +1,56 @@
+name: Build The Art of Change material artwork
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build-art-of-change-artworks.py
+      - .github/workflows/build-art-of-change-artwork.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: art-of-change-material-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install material artwork image tools
+        run: python -m pip install --disable-pip-version-check requests Pillow cairosvg
+      - name: Fetch public-domain artwork and mask into real leaf silhouette
+        run: python scripts/build-art-of-change-artworks.py
+      - name: Verify finished assets
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          files=sorted(Path("assets/leaf-gallery/artworks").glob("*.webp"))
+          assert len(files)==18, files
+          meta=json.loads(Path("assets/leaf-gallery/artworks/SOURCES.json").read_text())
+          assert len(meta["sources"])==18
+          for f in files:
+              with Image.open(f) as img:
+                  assert img.size==(1030,600), f
+                  assert img.mode in ("RGBA","RGB"), f
+          print("PASS 18 official-silhouette artwork files")
+          PY
+      - name: Commit generated material artwork assets
+        run: |
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add assets/leaf-gallery/artworks
+          if git diff --cached --quiet; then
+            echo 'Artworks already up to date'
+            exit 0
+          fi
+          git commit -m "art: add 18 material artworks to The Art of Change"
+          git pull --rebase origin main
+          git push origin HEAD:main
