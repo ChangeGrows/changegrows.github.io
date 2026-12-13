@@ -33,9 +33,9 @@ assert "changegrows-leaf.svg" in motion_css
 for section in ("companies","careers","investors"):
     html=(ROOT/section/"index.html").read_text()
     assert html.count("data-living-leaf")==1
-    assert f"film-player.js?v={VERSION}-continuous-3" in html
-    assert f"film-player.css?v={VERSION}-continuous-3" in html
-    assert f"artwork-motion.js?v={VERSION}-motion-3" in html
+    assert f"film-player.js?v={VERSION}-continuous-4-crisp" in html
+    assert f"film-player.css?v={VERSION}-continuous-4-crisp" in html
+    assert f"artwork-motion.js?v={VERSION}-motion-4-crisp" in html
     assert "material-studio.js" not in html
     assert "material-studio.css" not in html
 
@@ -66,10 +66,16 @@ def test(browser_type,section,reduced):
     assert art.count()==1
     assert art.evaluate("e=>e.complete && e.naturalWidth===1030")
     assert art.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
+    # No blurred halo or soft focus is allowed around the official silhouette.
+    assert leaf.evaluate("e=>getComputedStyle(e,'::before').display==='none'")
+    assert art.evaluate("e=>getComputedStyle(e).filter==='none'")
+    assert art.evaluate("e=>getComputedStyle(e).boxShadow==='none'")
     assert page.locator(".cg-material-studio").count()==0
     overlay=page.locator(".cg-art-motion")
     assert overlay.count()==1
     assert overlay.evaluate("e=>getComputedStyle(e).maskImage.includes('changegrows-leaf.svg')")
+    assert overlay.evaluate("e=>getComputedStyle(e).filter==='none'")
+    assert overlay.evaluate("e=>getComputedStyle(e).boxShadow==='none'")
     bounds=leaf.bounding_box()
     page.wait_for_timeout(100)
     assert abs(leaf.bounding_box()["y"]-bounds["y"])<1,section
