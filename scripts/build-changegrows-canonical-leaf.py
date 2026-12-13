@@ -6,7 +6,7 @@ Never recreates the design, replaces the official logo, or redraws the person.
 The first illustration receives a separately composited foreground shoe layer.
 """
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 import io
 import numpy as np
 import cairosvg
@@ -33,12 +33,29 @@ for number in range(1, 19):
     # The leaf occupies the first 181 source pixels, so scale it independently.
     leaf_content = approved.crop((0, 0, approved.width, 181)) if number == 1 else approved
 
-    # The poster itself has a warm paper substrate beyond each painted cutout.
-    # Fill those source-alpha gaps with matching paper; do not extrapolate
-    # unrelated colors or redraw artwork outside its actual source region.
-    paper = Image.new("RGBA", leaf_content.size, (248, 235, 216, 255))
-    paper.alpha_composite(leaf_content)
-    composition = paper.convert("RGB").resize((1030, 600), Image.Resampling.LANCZOS).convert("RGBA")
+    # Remove the old poster silhouette and its dark ink border. Extend nearby
+    # painted colors into every uncovered pixel before applying the official mask.
+    rgb = np.asarray(leaf_content.convert("RGB"), dtype=np.float32).copy()
+    valid = np.asarray(leaf_content.getchannel("A").filter(ImageFilter.MinFilter(9))) >= 245
+    assert valid.any()
+    rgb[~valid] = 0
+    for _ in range(max(valid.shape)):
+        if valid.all():
+            break
+        padded = np.pad(rgb, ((1,1),(1,1),(0,0)), mode="constant")
+        flags = np.pad(valid, 1, mode="constant")
+        h,w = valid.shape
+        total = np.zeros_like(rgb)
+        count = np.zeros((h,w), dtype=np.float32)
+        for dy,dx in ((0,1),(2,1),(1,0),(1,2),(0,0),(0,2),(2,0),(2,2)):
+            neighbor = flags[dy:dy+h,dx:dx+w]
+            total += padded[dy:dy+h,dx:dx+w] * neighbor[:,:,None]
+            count += neighbor
+        new = (~valid) & (count>0)
+        rgb[new] = total[new] / count[new,None]
+        valid |= new
+    assert valid.all(), "Full bleed artwork must cover every pixel"
+    composition = Image.fromarray(np.uint8(np.clip(rgb,0,255)), "RGB").resize((1030,600), Image.Resampling.LANCZOS).convert("RGBA")
     composition.putalpha(leaf)
     output = TARGET / f"{number:02d}.webp"
     composition.save(output, "WEBP", quality=84, method=3)
