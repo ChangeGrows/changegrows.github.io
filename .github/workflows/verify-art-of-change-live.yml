@@ -1,10 +1,10 @@
-name: Verify live Art of Change deployment
+name: Verify live Living Gradients deployment
 on:
   push:
     branches: [main]
     paths:
-      - 'assets/leaf-gallery/**'
-      - 'assets/living-leaf.css'
+      - 'assets/living-gradient.js'
+      - 'assets/living-gradient.css'
       - 'companies/index.html'
       - 'careers/index.html'
       - 'investors/index.html'
@@ -13,66 +13,54 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: art-of-change-live-qa
+  group: changegrows-live-gradient-verification
   cancel-in-progress: true
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
-      - name: Verify all 18 restored approved artworks and subtle animation
+      - name: Verify new gradients on all three public pages
         run: |
           python - <<'PY'
-          import json
-          import os
-          import time
-          import urllib.request
-          from pathlib import Path
-          from urllib.parse import quote
-          manifest=json.loads(Path('assets/leaf-gallery/manifest.json').read_text())
-          version='art-of-change-approved-v13'
-          motion='art-of-change-approved-v13-single-mask-v2-no-bloom'
-          player='art-of-change-approved-v13-single-mask-v4-lossless'
-          living='art-of-change-approved-v13-crisp-source-v2'
-          films=manifest['films']
-          assert len(films)==18
-          assert manifest['leaf']=='/assets/changegrows-leaf.svg'
+          import time, urllib.request, urllib.parse, os
           origin='https://changegrowsinc.com'
-          def get(path):
-              req=urllib.request.Request(origin+path,headers={'User-Agent':'ChangeGrows-ArtOfChange-QA/3.0','Cache-Control':'no-cache'})
-              with urllib.request.urlopen(req,timeout=25) as response:
-                  if response.status!=200: raise RuntimeError(f'{path} HTTP {response.status}')
+          revision=os.environ.get('GITHUB_SHA','')[:12]
+          def fetch(path):
+              req=urllib.request.Request(origin+path,headers={
+                  'User-Agent':'ChangeGrows-LivingGradients-QA/1.0',
+                  'Cache-Control':'no-cache, no-store'})
+              with urllib.request.urlopen(req,timeout=20) as response:
+                  assert response.status==200, (path,response.status)
                   return response.read()
-          for page in ['companies','careers','investors']:
-              for attempt in range(24):
+          for attempt in range(42):
+              all_good=True
+              for page in ('companies','careers','investors'):
                   try:
-                      html=get(f'/{page}/?art_qa={quote(motion)}-{os.environ.get("GITHUB_SHA","")[:7]}-{attempt}').decode()
-                      if f'artwork-motion.js?v={motion}' in html and f'film-player.js?v={player}' in html and f'living-leaf.css?v={living}' in html:
-                          assert 'material-studio.js' not in html
-                          print(f'PASS live {page}: restored original gallery + scene animation',flush=True)
-                          break
-                  except Exception as e:
-                      print(f'Live {page} attempt {attempt+1}: {e}',flush=True)
-                  time.sleep(8)
-              else: raise AssertionError(f'Live {page} not updated to {motion}')
-          js=get(f'/assets/leaf-gallery/film-player.js?v={quote(player)}')
-          overlay=get(f'/assets/leaf-gallery/artwork-motion.js?v={quote(motion)}')
-          css=get(f'/assets/leaf-gallery/film-player.css?v={quote(player)}')
-          living_css=get(f'/assets/living-leaf.css?v={quote(living)}')
-          assert version.encode() in js and b'localStorage' in js and b'transitionNames' in js
-          assert b'lossless-sharp-originals-20261212' in js
-          assert b'first-horizon' in overlay and b'the-next-chapter' in overlay
-          assert b'changegrows-leaf.svg' in css and b'cg-leaf-art-stage' in css
-          assert b'stage.appendChild(img)' in js
-          assert b'cg-leaf-art-stage' in overlay
-          assert b'content:none!important' in living_css and b'filter:blur(30px)' not in living_css
-          assert b'filter:blur(31px)' not in living_css and b'filter:drop-shadow(' not in living_css
-          live_manifest=json.loads(get(f'/assets/leaf-gallery/manifest.json?v={quote(version)}'))
-          assert live_manifest['version']==version and len(live_manifest['films'])==18
-          for i in range(1,19):
-              path=f'/assets/leaf-gallery/canonical/{i:02d}.webp?v={quote(version)}'
-              data=get(path)
-              assert data[:4]==b'RIFF' and data[8:12]==b'WEBP' and len(data)>3000,path
-          print('PASS: three live art-first pages, all 18 approved artworks and subtle scene motion',flush=True)
+                      html=fetch(f'/{page}/?gradient_live={revision}-{attempt}').decode('utf-8')
+                      if not (
+                          'living-gradient.js?v=living-gradients-v1' in html
+                          and 'living-gradient.css?v=living-gradients-v1' in html
+                          and 'data-living-leaf' in html
+                          and 'film-player.js' not in html
+                          and 'artwork-motion.js' not in html
+                      ):
+                          all_good=False
+                          print(f'PENDING live {page}: old page still served',flush=True)
+                      else:
+                          print(f'PASS live {page}: new gradient referenced',flush=True)
+                  except Exception as exc:
+                      all_good=False
+                      print(f'PENDING live {page}: {exc}',flush=True)
+              if all_good: break
+              time.sleep(10)
+          else:
+              raise AssertionError('Live domain still serves old leaf HTML')
+          js=fetch('/assets/living-gradient.js?v=living-gradients-v1')
+          css=fetch('/assets/living-gradient.css?v=living-gradients-v1')
+          assert b'const DURATION = 4000' in js
+          assert b'const palette = [' in js and b'toLab' in js
+          assert b'changegrows-leaf.svg' in css and b'filter:none!important' in css
+          print('PASS: all three public pages serve ChangeGrows Living Gradients',flush=True)
           PY
