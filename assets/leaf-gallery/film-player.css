@@ -28,3 +28,17 @@
 @media(prefers-reduced-motion:reduce) {
   .cg-art-image {transition:none!important;animation:none!important}
 }
+
+/* The approved first leaf has a character whose feet deliberately extend beyond
+   the silhouette. Reserve consistent space for all scenes so the artwork never
+   overlaps the Companies, Careers or Investors headline when it cycles. */
+html body main .hero .cg-living-leaf[data-living-leaf],
+html body main #companies > .cg-living-leaf[data-living-leaf] {
+  margin-bottom:98px!important;
+}
+@media(max-width:650px) {
+  html body main .hero .cg-living-leaf[data-living-leaf],
+  html body main #companies > .cg-living-leaf[data-living-leaf] {
+    margin-bottom:78px!important;
+  }
+}

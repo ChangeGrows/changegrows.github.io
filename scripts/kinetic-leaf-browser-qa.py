@@ -53,6 +53,13 @@ def test(browser_type,page_name,reduce):
     assert page.locator(".cg-art-pause,.cg-art-controls").count()==0,"Pause UI must not exist"
     assert page.locator(".cg-art-image.is-active").count()==1
     assert page.locator(".cg-art-image.is-active").evaluate("e=>e.complete && e.naturalWidth>0")
+    # The seated person's shoes extend beyond the logo; they must not overlap the heading.
+    gap=page.evaluate("""() => {
+        const art=document.querySelector('.cg-art-image.is-active');
+        const heading=document.querySelector('#companies > h2') || document.querySelector('main .hero h1');
+        return heading.getBoundingClientRect().top - art.getBoundingClientRect().bottom;
+    }""")
+    assert gap>=12, f"Approved leaf touches the heading on {page_name}: gap={gap:.1f}px"
     assert page.locator(".cg-art-mascot-layer img").count()==0
     assert page.locator(".cg-art-image.is-active").evaluate("e=>getComputedStyle(e).maskImage==='none'")
     page.wait_for_timeout(450)
