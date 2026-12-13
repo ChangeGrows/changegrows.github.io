@@ -71,6 +71,7 @@
     img.dataset.transition='none';
     img.classList.add('is-active','is-initial');
     img.src=url(index);
+    root.dataset.galleryTransition='none';
     current=index;describe(index);
   };
   function setTransition(img,index){
