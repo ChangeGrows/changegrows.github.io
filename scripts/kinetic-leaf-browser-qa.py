@@ -9,7 +9,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "art-of-change-approved-v10"
+VERSION = "art-of-change-approved-v11"
 manifest = json.loads((ROOT/"assets/leaf-gallery/manifest.json").read_text())
 assert manifest["version"] == VERSION
 assert manifest["leaf"] == "/assets/changegrows-leaf.svg"
@@ -38,6 +38,7 @@ css=(ROOT/"assets/leaf-gallery/film-player.css").read_text()
 js=(ROOT/"assets/leaf-gallery/film-player.js").read_text()
 assert "changegrows-leaf.svg" in css and "aspect-ratio:1030/600!important" in css
 assert ".cg-art-foreground" in css and "cg-art-foreground" in js
+assert "height:100%" in css and "margin-bottom:clamp" not in css
 assert "cg-art-pause" not in js and "cg-art-controls" not in js
 for page in ("companies","careers","investors"):
     html=(ROOT/page/"index.html").read_text()
@@ -78,7 +79,7 @@ def test(browser_type,page_name,reduce):
         const heading=document.querySelector('#companies > h2')||document.querySelector('main .hero h1');
         return heading.getBoundingClientRect().top - art.getBoundingClientRect().bottom;
     }""")
-    assert gap>=4,(page_name,gap)
+    assert gap>=8,(page_name,gap)
     page.wait_for_timeout(350)
     page.screenshot(path=str(report/f"{page_name}-{browser_type.name}-{'reduced' if reduce else 'normal'}.png"))
     old=host.get_attribute("data-gallery-scene")

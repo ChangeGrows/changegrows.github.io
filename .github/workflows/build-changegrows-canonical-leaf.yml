@@ -23,6 +23,31 @@ jobs:
         run: python -m pip install 'Pillow>=11,<13' 'numpy>=2,<3' 'cairosvg>=2.7,<3' 'scipy>=1.14,<2' 'opencv-python-headless>=4.10,<5'
       - name: Eliminate source poster silhouette; remap painted interiors to original SVG; isolate seated character
         run: python scripts/build-changegrows-canonical-leaf.py
+      - name: Save rendered gallery QA contact sheet
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw
+          from pathlib import Path
+          gallery=Path('assets/leaf-gallery/canonical')
+          panel=Image.new('RGB',(1200,1000),(17,24,35))
+          d=ImageDraw.Draw(panel)
+          for k in range(18):
+              frame=Image.open(gallery/f'{k+1:02d}.webp').convert('RGBA')
+              if k==0:
+                  frame.alpha_composite(Image.open(gallery/'01-foreground.webp').convert('RGBA'))
+              frame.thumbnail((365,250))
+              x=22+(k%3)*400
+              y=17+(k//3)*164
+              frame.thumbnail((372,138))
+              panel.paste(frame,(x,y),frame)
+              d.text((x,y+140),f'{k+1:02d}',fill='white')
+          panel.save('canonical-leaf-v11-qa.jpg',quality=92)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-leaf-v11-contact-sheet
+          path: canonical-leaf-v11-qa.jpg
+          retention-days: 14
       - name: Publish 18 canonical compositions and transparent overhang
         run: |
           git config user.name "github-actions[bot]"
@@ -30,5 +55,7 @@ jobs:
           git add assets/leaf-gallery/canonical/
           if ! git diff --cached --quiet; then
             git commit -m "Render all 18 full-bleed approved artworks inside unchanged official leaf"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi

@@ -6,7 +6,7 @@
   const root = document.querySelector('[data-living-leaf]');
   if (!root || root.dataset.artChangeReady) return;
   root.dataset.artChangeReady = 'loading';
-  const version = 'art-of-change-approved-v10';
+  const version = 'art-of-change-approved-v11';
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const layers = [new Image(), new Image()];
   layers.forEach((img, i) => {
