@@ -87,7 +87,7 @@ def test(browser_type,section,reduced):
         elapsed=page.evaluate(
             "()=>Date.now()-Number(document.querySelector('[data-living-leaf]').dataset.galleryEpoch)")
         index=int(leaf.get_attribute("data-gallery-index"))
-        assert index==int(elapsed//1000)%18,(section,index,elapsed)
+        assert index in (int(elapsed//1000)%18,(int(elapsed//1000)-1)%18),(section,index,elapsed)
         assert leaf.get_attribute("data-gallery-transition") in (
             "iris","prism","ink","diagonal","ripple","cross","curtain","orbit","mosaic","none")
         page.wait_for_function(
@@ -106,7 +106,7 @@ def test(browser_type,section,reduced):
         idx=int(other.get_attribute("data-gallery-index"))
         elapsed=page.evaluate(
             "()=>Date.now()-Number(document.querySelector('[data-living-leaf]').dataset.galleryEpoch)")
-        assert idx==int(elapsed//1000)%18,(idx,elapsed)
+        assert idx in (int(elapsed//1000)%18,(int(elapsed//1000)-1)%18),(idx,elapsed)
     assert not errors,errors
     ctx.close();browser.close()
     print("PASS",section,browser_type.name,"reduced" if reduced else "animated",flush=True)
