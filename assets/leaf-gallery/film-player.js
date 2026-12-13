@@ -6,7 +6,7 @@
   const root = document.querySelector('[data-living-leaf]');
   if (!root || root.dataset.artChangeReady) return;
   root.dataset.artChangeReady = 'loading';
-  const version = 'art-of-change-approved-v11';
+  const version = 'art-of-change-approved-v12';
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const layers = [new Image(), new Image()];
   layers.forEach((img, i) => {
@@ -46,7 +46,7 @@
   function schedule() {
     stopTimer();
     if(canPlay() && gallery.length && !changing)
-      timer = setTimeout(next, (gallery[current].seconds || 2.5) * 1000);
+      timer = setTimeout(next, (gallery[current].seconds || 1.6) * 1000);
   }
   async function next() {
     stopTimer();
@@ -57,6 +57,9 @@
     try {
       const src=await load(srcFor(nextIndex));
       if(!canPlay())return;
+      // One uninterrupted morphing blend; preloaded art keeps the beat steady.
+      // Remove the initial no-transition flag after its first display.
+      layers[visibleLayer].classList.remove('is-initial');
       layers[alternate].src=src;
       layers[alternate].classList.add('is-active');
       layers[visibleLayer].classList.remove('is-active');
