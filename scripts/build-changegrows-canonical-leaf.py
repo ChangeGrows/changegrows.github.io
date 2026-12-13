@@ -146,11 +146,13 @@ def full_bleed(original, number):
             cv2.cvtColor(paint, cv2.COLOR_RGB2BGR),
             erase, 12, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB)
         sprite = Image.fromarray(person, "RGBA").resize(
-            (round(original.shape[1]*2.62), round(original.shape[0]*2.62)),
+            (round(original.shape[1]*2.36), round(original.shape[0]*2.36)),
             Image.Resampling.LANCZOS)
-        # The shoe extends across the logo boundary but not below the gallery.
+        # Seat the character within the left blade; keep the complete ankle/shoe
+        # on a connected foreground, just over the lower-right silhouette.
+        # Scale uniformly, without changing the artwork's proportions.
         layer = Image.new("RGBA", (W, H))
-        layer.alpha_composite(sprite, (80,26))
+        layer.alpha_composite(sprite, (100,10))
         assert np.asarray(layer.getchannel("A"))[200:, 600:].max() > 0
         layer.save(TARGET/"01-foreground.webp", "WEBP", quality=92, method=4)
 
