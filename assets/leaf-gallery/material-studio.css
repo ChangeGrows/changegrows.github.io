@@ -1,0 +1,11 @@
+/* Material Studio keeps the exact original SVG silhouette and corporate layout. */
+.cg-living-leaf[data-living-leaf] > .cg-material-studio{
+ position:absolute;inset:0;display:block;width:100%;height:100%;z-index:2;
+ pointer-events:none;opacity:1;
+ -webkit-mask:url('/assets/changegrows-leaf.svg') center/100% 100% no-repeat;
+ mask:url('/assets/changegrows-leaf.svg') center/100% 100% no-repeat;
+}
+.cg-living-leaf[data-living-leaf].cg-gallery-ready > .cg-leaf-fallback{opacity:0}
+@media(prefers-reduced-motion:reduce){
+ .cg-living-leaf[data-living-leaf] > .cg-material-studio{animation:none;transition:none}
+}
