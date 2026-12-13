@@ -5,7 +5,7 @@
   aspect-ratio:1030/600!important;
   isolation:isolate;
   overflow:visible!important;
-  margin-bottom:clamp(42px,5.5vw,56px)!important;
+  margin-bottom:clamp(90px,8vw,110px)!important;
 }
 .cg-living-leaf[data-living-leaf]::before {opacity:0!important}
 .cg-art-image {
@@ -29,4 +29,10 @@
 .cg-living-leaf:not(.cg-gallery-ready) > .cg-leaf-fallback {opacity:1}
 @media(prefers-reduced-motion:reduce) {
   .cg-art-image,.cg-art-foreground {transition:none!important;animation:none!important}
+}
+
+/* Higher specificity than corporate-unified.css, which otherwise resets the gap. */
+#companies > .cg-living-leaf[data-living-leaf],
+main .hero .cg-living-leaf[data-living-leaf]{
+  margin-bottom:clamp(94px,8vw,112px)!important;
 }
