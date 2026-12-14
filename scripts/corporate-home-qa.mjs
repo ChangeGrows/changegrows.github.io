@@ -47,6 +47,8 @@ assert.doesNotMatch(about,/<img\b/,"Warm spectrum uses CSS color, not synthetic 
 
 // Verify Tranquify is fully absent from the public homepage and company directory.
 const companiesPage=readFileSync("companies/index.html","utf8");
+assert.match(home, /href="https:\/\/wellness\.changegrowsinc\.com\/" title="Explore ChangeGrows Wellness">Wellness<\/a>/, 'Wellness is linked in the visible homepage company strip');
+assert.match(companiesPage, /<h3>Wellness<\/h3>[\s\S]*?href="https:\/\/wellness\.changegrowsinc\.com\/">Visit Wellness<\/a>/, 'Companies directory links the public Wellness app');
 const featured=[...home.matchAll(/data-company="([0-9]+)"/g)].map(match=>match[1]);
 assert.deepEqual(featured,["0","1","2","3","4","5"],"Six public featured companies remain");
 assert.ok(home.includes('data-company="2" href="https://convert.changegrowsinc.com/"'),"Convert stays in the featured carousel");
