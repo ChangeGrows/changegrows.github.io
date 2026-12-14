@@ -59,6 +59,9 @@ assert.match(botanicalScene, /ChangeGrows/,"Botanical scene contains the ChangeG
 assert.match(botanicalScene, /Wellness/,"Botanical scene contains the Wellness sign");
 assert.match(botanicalScene, /plant-breeze/,"Botanical leaves sway independently");
 assert.match(botanicalScene, /prefers-reduced-motion/,"Plant motion respects reduced-motion settings");
+assert.ok(home.includes('<a data-company="1" href="/marketplace">Marketplace</a>'),"Marketplace homepage carousel must open the independent storefront, not Companies");
+assert.ok(!home.includes('<a data-company="1" href="/companies/">Marketplace</a>'),"Marketplace must not route to the corporate Companies directory");
+assert.ok(home.includes("touchMode&&a.dataset.company!=='1'&&active!==+a.dataset.company"),"Marketplace must navigate on the first touch instead of using the touch-preview handler");
 assert.ok(home.includes('data-company="2" href="https://convert.changegrowsinc.com/"'),"Convert stays in the featured carousel");
 assert.ok(home.includes('data-company="3" href="https://buzzi.changegrowsinc.com/"'),"Buzzi stays in the featured carousel");
 assert.ok(home.includes('data-company="5" href="https://boho.chat/"'),"Boho stays in the featured carousel");
