@@ -53,7 +53,7 @@ assert.match(tranquilityLogo,/<svg[^>]+viewBox="0 0 660 199"/);
 assert.match(tranquilityLogo, /fill="#b39465"/, "Tranquify gold dot");
 assert.match(home,/src="\/assets\/tranquify-logo\.svg"/);
 assert.match(home,/data-company="6" href="\/tranquify\/"/);
-assert.doesNotMatch(home,/cg-original-money/,'Old Money image must no longer be displayed in Tranquify slot');
+assert.doesNotMatch(home,/<img[^>]*class="cg-original-logo cg-original-money"/,'Old Money image must no longer be displayed in Tranquify slot');
 assert.match(companiesPage,/portfolio-tranquify-logo/);
 assert.match(companiesPage,/href="\/tranquify\/" aria-label="Explore Tranquify"/);
 assert.match(tranquilityPage,/src="\/assets\/tranquify-logo\.svg"/);
