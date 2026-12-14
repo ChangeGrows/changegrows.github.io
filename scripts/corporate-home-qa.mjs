@@ -44,4 +44,18 @@ for(const color of ["#1b1830","#25201e","#162826","#152537","#2a1b2b"]) assert.o
 assert.match(about,/data-living-leaf/,"Original animated ChangeGrows leaf must remain");
 assert.doesNotMatch(about,/<img\b/,"Warm spectrum uses CSS color, not synthetic photography");
 
+
+// Tranquify keeps the approved wordmark throughout the independent corporate site.
+const tranquilityPage=readFileSync("tranquify/index.html","utf8");
+const companiesPage=readFileSync("companies/index.html","utf8");
+const tranquilityLogo=readFileSync("assets/tranquify-logo.svg","utf8");
+assert.match(tranquilityLogo,/<svg[^>]+viewBox="0 0 660 199"/);
+assert.match(tranquilityLogo, /fill="#b39465"/, "Tranquify gold dot");
+assert.match(home,/src="\/assets\/tranquify-logo\.svg"/);
+assert.match(home,/data-company="6" href="\/tranquify\/"/);
+assert.doesNotMatch(home,/<img[^>]*class="cg-original-logo cg-original-money"/,'Old Money image must no longer be displayed in Tranquify slot');
+assert.match(companiesPage,/portfolio-tranquify-logo/);
+assert.match(companiesPage,/href="\/tranquify\/" aria-label="Explore Tranquify"/);
+assert.match(tranquilityPage,/src="\/assets\/tranquify-logo\.svg"/);
+
 console.log("PASS: Independent corporate homepage assets, Boho animation, Buzzi and brandmark");
