@@ -47,10 +47,18 @@ assert.doesNotMatch(about,/<img\b/,"Warm spectrum uses CSS color, not synthetic 
 
 // Verify Tranquify is fully absent from the public homepage and company directory.
 const companiesPage=readFileSync("companies/index.html","utf8");
-assert.match(home, /href="https:\/\/wellness\.changegrowsinc\.com\/" title="Explore ChangeGrows Wellness">Wellness<\/a>/, 'Wellness is linked in the visible homepage company strip');
+assert.match(home, /data-company="6" href="https:\/\/wellness\.changegrowsinc\.com\/" title="Explore ChangeGrows Wellness">Wellness<\/a>/, 'Wellness is linked in the visible homepage company strip');
 assert.match(companiesPage, /<h3>Wellness<\/h3>[\s\S]*?href="https:\/\/wellness\.changegrowsinc\.com\/">Visit Wellness<\/a>/, 'Companies directory links the public Wellness app');
 const featured=[...home.matchAll(/data-company="([0-9]+)"/g)].map(match=>match[1]);
-assert.deepEqual(featured,["0","1","2","3","4","5"],"Six public featured companies remain");
+assert.deepEqual(featured,["6","0","1","2","3","4","5"],"Wellness hover and the six established company scenes remain");
+const botanicalScene=readFileSync("assets/wellness-hover-garden.svg","utf8");
+assert.match(home, /cg-company-6 cg-wellness-hover-scene/,"Wellness gets its own hover artwork layer");
+assert.match(home, /cg-wellness-scene-active/,"Wellness hover state activates its scene styling");
+assert.match(home, /--a:#f4e2c8;--b:#d4b88f;--c:#7a8d68/,"Wellness gradient remains isolated");
+assert.match(botanicalScene, /ChangeGrows/,"Botanical scene contains the ChangeGrows sign");
+assert.match(botanicalScene, /Wellness/,"Botanical scene contains the Wellness sign");
+assert.match(botanicalScene, /plant-breeze/,"Botanical leaves sway independently");
+assert.match(botanicalScene, /prefers-reduced-motion/,"Plant motion respects reduced-motion settings");
 assert.ok(home.includes('data-company="2" href="https://convert.changegrowsinc.com/"'),"Convert stays in the featured carousel");
 assert.ok(home.includes('data-company="3" href="https://buzzi.changegrowsinc.com/"'),"Buzzi stays in the featured carousel");
 assert.ok(home.includes('data-company="5" href="https://boho.chat/"'),"Boho stays in the featured carousel");
