@@ -45,18 +45,20 @@ assert.match(about,/data-living-leaf/,"Original animated ChangeGrows leaf must r
 assert.doesNotMatch(about,/<img\b/,"Warm spectrum uses CSS color, not synthetic photography");
 
 
-// Shelved Tranquify is absent from every public discovery surface.
-// Preserve the other six brands and the original art/hover functionality.
+// Verify Tranquify is fully absent from the public homepage and company directory.
 const companiesPage=readFileSync("companies/index.html","utf8");
-assert.equal((home.match(/data-company="\\d+"/g)||[]).length,6,"All six active companies remain");
-assert.match(home,/data-company="2" href="https:\\/\\/convert\\.changegrowsinc\\.com\\//);
-assert.match(home,/data-company="3" href="https:\\/\\/buzzi\\.changegrowsinc\\.com\\//);
-assert.match(home,/data-company="5" href="https:\\/\\/boho\\.chat\\//);
-assert.doesNotMatch(home,/data-company="6"|href="\\/tranquify\\/"|alt="Tranquify original/i);
-assert.doesNotMatch(companiesPage,/portfolio-tranquify-logo|href="\\/tranquify\\/"|<h3>Tranquify<\\/h3>/i);
+const featured=[...home.matchAll(/data-company="([0-9]+)"/g)].map(match=>match[1]);
+assert.deepEqual(featured,["0","1","2","3","4","5"],"Six public featured companies remain");
+assert.ok(home.includes('data-company="2" href="https://convert.changegrowsinc.com/"'),"Convert stays in the featured carousel");
+assert.ok(home.includes('data-company="3" href="https://buzzi.changegrowsinc.com/"'),"Buzzi stays in the featured carousel");
+assert.ok(home.includes('data-company="5" href="https://boho.chat/"'),"Boho stays in the featured carousel");
+assert.ok(!home.includes('href="/tranquify/"'),"Homepage must not advertise Tranquify");
+assert.ok(!home.includes('alt="Tranquify original'),"Homepage must not render the archived Tranquify wordmark");
+assert.ok(!companiesPage.includes('Tranquify'),"Public directory must not advertise Tranquify");
+assert.ok(!companiesPage.includes('href="/tranquify/"'),"Public directory must not link to Tranquify");
 assert.equal(existsSync("tranquify/index.html"),false,"Shelved landing page must not be published");
 assert.equal(existsSync("assets/tranquify-logo.svg"),false,"Shelved logo must not be publicly served");
-assert.match(companiesPage,/<h3>Robić<\\/h3>/);
-assert.match(companiesPage,/<h3>Pages<\\/h3>/);
+assert.ok(companiesPage.includes('<h3>Robić</h3>'));
+assert.ok(companiesPage.includes('<h3>Pages</h3>'));
 
 console.log("PASS: Independent corporate homepage assets, Boho animation, Buzzi and brandmark");
